@@ -37,12 +37,12 @@
 
         <h1 class="animate-focus text-5xl md:text-7xl font-extrabold tracking-tighter mb-10 max-w-4xl font-serif-zh leading-tight md:leading-tight">
           <span class="bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-800 to-slate-500">
-            重塑您的学术生产力。
+            重塑您的学术生产力
           </span>
         </h1>
         
         <p class="animate-fade-up-2 text-lg md:text-xl text-slate-500 max-w-3xl mb-16 leading-relaxed font-medium">
-          抛弃碎片的传统工具链。我们将强大的全能大模型、沉浸式文献解析、动态知识图谱与专业的 LaTeX 写作环境无缝交织，为您构建真正私密、高效的本地化科研避风港。
+          抛弃碎片的传统工具链。强大的全能大模型、沉浸式文献解析、动态知识图谱与专业的 LaTeX 写作环境无缝交织，为您构建真正私密、高效的本地化科研避风港。
         </p>
 
         <div class="animate-fade-up-3 flex flex-col sm:flex-row items-center gap-6">
@@ -184,7 +184,7 @@
                 </div>
                 
                 <div class="absolute left-[25%] top-[35%] -translate-x-1/2 -translate-y-1/2 bg-slate-800 border border-slate-600 text-slate-200 px-3 py-1.5 rounded-lg text-[10px] font-medium z-10 hover:border-indigo-400 hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5">
-                  <div class="w-2 h-2 rounded-full bg-indigo-400"></div> 引自: Snell et al. (2017)
+                  <div class="w-2 h-2 rounded-full bg-indigo-400"></div> 引自: Snell et al. (2023)
                 </div>
                 <div class="absolute left-[75%] top-[30%] -translate-x-1/2 -translate-y-1/2 bg-slate-800 border border-slate-600 text-slate-200 px-3 py-1.5 rounded-lg text-[10px] font-medium z-10 hover:border-cyan-400 hover:bg-slate-700 transition-colors cursor-pointer flex items-center gap-1.5">
                   <div class="w-2 h-2 rounded-full bg-cyan-400"></div> 概念: 测地线距离 (Geodesic)
@@ -335,7 +335,7 @@
             <div>
               <h3 class="text-2xl font-bold text-slate-900 mb-1">v1.0.2 核心更新</h3>
               <p class="text-sm font-medium text-slate-500 flex items-center gap-1.5">
-                <Calendar class="w-4 h-4" /> 2026年08月12日
+                <Calendar class="w-4 h-4" /> 2026年08月20日
               </p>
             </div>
             <a href="https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors">
