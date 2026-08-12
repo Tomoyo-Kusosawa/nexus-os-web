@@ -46,7 +46,7 @@
         </p>
 
         <div class="animate-fade-up-3 flex flex-col sm:flex-row items-center gap-6">
-          <a href="https://github.com/YourName/NexusOS/releases/latest/download/NexusOS-Setup.exe" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all">
+          <a href="https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all">
             <Download class="w-4 h-4" /> Windows 版下载
           </a>
           <button @click="showToast('Mac 与 Linux 跨平台版本正在火热开发中，敬请期待后续更新！')" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/60 backdrop-blur-md px-8 py-3.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-white hover:border-slate-300 transition-all cursor-pointer">
@@ -338,7 +338,7 @@
                 <Calendar class="w-4 h-4" /> 2026年08月12日
               </p>
             </div>
-            <a href="https://github.com/YourName/NexusOS/releases/download/v1.0.2/NexusOS-v1.0.2.zip" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors">
+            <a href="https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors">
               <Download class="w-4 h-4" /> 下载 v1.0.2
             </a>
           </div>
@@ -350,7 +350,7 @@
               </li>
               <li class="flex items-start gap-3">
                 <CheckCircle2 class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
-                <span><b>真实云端余额打通：</b>新增 API 鉴权状态侦测，精准显示 DeepSeek 等云端账户 CNY 余额。</span>
+                <span><b>AI Agent Super模式：</b>新增 Super 模式，支持一体化生成学术期刊论文。</span>
               </li>
               <li class="flex items-start gap-3">
                 <CheckCircle2 class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
