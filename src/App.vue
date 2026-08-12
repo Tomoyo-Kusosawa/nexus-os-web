@@ -16,7 +16,7 @@
         
         <!-- 右侧操作区 -->
         <div class="flex items-center gap-4">
-          <a href="https://github.com/YourName/NexusOS" target="_blank" class="text-slate-400 hover:text-slate-900 transition-colors">
+          <a href="https://github.com/Tomoyo-Kusosawa/Nexus" target="_blank" class="text-slate-400 hover:text-slate-900 transition-colors">
             <Github class="w-5 h-5" />
           </a>
           <a href="#releases" class="flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-[0_4px_14px_0_rgba(0,0,0,0.1)] hover:bg-slate-800 transition-all hover:-translate-y-0.5">
