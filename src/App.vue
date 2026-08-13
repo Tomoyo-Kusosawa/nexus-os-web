@@ -72,7 +72,7 @@
           </div>
           
           <div class="flex flex-col md:flex-row h-[650px] md:h-[550px] bg-white rounded-b-[1.25rem] overflow-hidden">
-            <!-- 左侧交互导航 (移动端自适应为横向滚动) -->
+            <!-- 左侧交互导航 -->
             <nav class="w-full md:w-56 shrink-0 bg-slate-50 border-b md:border-b-0 md:border-r border-slate-200 p-3 md:p-4 flex flex-row md:flex-col gap-2 relative z-20 overflow-x-auto items-center md:items-stretch" style="scrollbar-width: none;">
               <p class="hidden md:block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 pl-2">Feature Showcase</p>
               
@@ -94,19 +94,14 @@
 
             <!-- 右侧动态内容区 -->
             <div class="flex-1 relative bg-white overflow-hidden">
-              
-              <!-- Reader Tab (自适应上下堆叠) -->
+              <!-- Reader Tab -->
               <div class="absolute inset-0 flex flex-col md:flex-row transition-opacity duration-500 z-10" :style="{ opacity: activeTab === 'reader' ? 1 : 0, pointerEvents: activeTab === 'reader' ? 'auto' : 'none', zIndex: activeTab === 'reader' ? 10 : 0 }">
                 <div class="flex-1 p-5 md:p-8 border-b md:border-b-0 md:border-r border-slate-100 overflow-y-auto">
                   <h2 class="text-xl md:text-2xl font-bold text-slate-800 mb-6 font-serif">Adaptive prototype network with geodesic distance...</h2>
                   <div class="space-y-4 text-[13px] text-slate-600 leading-relaxed text-justify">
                     <p>In few-shot fault diagnosis, prototype networks have demonstrated remarkable performance. However, traditional Euclidean distance metrics often fail to capture the true underlying manifold structure of the feature space.</p>
-                    
-                    <!-- 优化后的文本选择与悬浮工具栏 -->
                     <p class="bg-indigo-50/80 text-indigo-900 px-1 py-0.5 rounded relative cursor-text group transition-colors hover:bg-indigo-100/60">
                       To address this limitation, we propose an adaptive generic prototype network (AGPN) that integrates geodesic distance.
-                      
-                      <!-- 悬浮的轻量化多功能菜单 -->
                       <span class="absolute top-full left-0 md:left-4 mt-1.5 bg-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.15)] border border-slate-200/80 rounded-lg p-1 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-all duration-200 z-20 translate-y-1 group-hover:translate-y-0 pointer-events-none group-hover:pointer-events-auto">
                         <button class="px-2.5 py-1.5 hover:bg-slate-50 rounded-md text-[11px] font-semibold text-slate-700 flex items-center gap-1.5 transition-colors">
                           <Languages class="w-3.5 h-3.5 text-indigo-500" /> 翻译
@@ -121,7 +116,6 @@
                         </button>
                       </span>
                     </p>
-
                     <p>This approach allows the model to learn a more robust representation by considering the intrinsic geometry of the data distribution, thereby improving cross-domain generalization capabilities significantly.</p>
                   </div>
                 </div>
@@ -141,7 +135,7 @@
                 </div>
               </div>
 
-              <!-- Studio Tab (自适应上下堆叠) -->
+              <!-- Studio Tab -->
               <div class="absolute inset-0 flex flex-col md:flex-row transition-opacity duration-500" :style="{ opacity: activeTab === 'studio' ? 1 : 0, pointerEvents: activeTab === 'studio' ? 'auto' : 'none' }">
                 <div class="w-full md:w-1/2 h-1/2 md:h-full bg-[#0b1120] p-4 md:p-6 text-slate-300 font-mono text-[13px] leading-relaxed relative flex flex-col overflow-y-auto border-b md:border-b-0 md:border-r border-slate-800">
                   <div class="text-[10px] text-slate-500 mb-4 flex items-center justify-between shrink-0">
@@ -182,14 +176,10 @@
                 </div>
               </div>
 
-              <!-- Graph Tab (复杂多核心图谱结构) -->
+              <!-- Graph Tab -->
               <div class="absolute inset-0 bg-slate-900 transition-opacity duration-500 overflow-hidden" :style="{ opacity: activeTab === 'graph' ? 1 : 0, pointerEvents: activeTab === 'graph' ? 'auto' : 'none' }">
-                <!-- 基础网格背景 -->
                 <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+CjxwYXRoIGQ9Ik0wIDBMMDAgNDBNNDAgMEwwIDAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIi8+Cjwvc3ZnPg==')] opacity-50"></div>
-                
-                <!-- 复杂的底层 SVG 连线与星系节点点阵 -->
                 <svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
-                  <!-- 弱关联背景次级连线 -->
                   <g stroke="#334155" stroke-width="1" class="opacity-40">
                     <line x1="10%" y1="20%" x2="25%" y2="30%" />
                     <line x1="25%" y1="30%" x2="15%" y2="50%" />
@@ -202,16 +192,12 @@
                     <line x1="50%" y1="10%" x2="25%" y2="30%" />
                     <line x1="50%" y1="10%" x2="75%" y2="35%" />
                   </g>
-                  
-                  <!-- 跨聚类贝塞尔曲线 (模拟高级流形关系) -->
                   <g fill="none" stroke-width="1.5" stroke-dasharray="4 4" class="opacity-30">
                     <path d="M 25% 30% Q 50% 0% 75% 35%" stroke="#0ea5e9" />
                     <path d="M 20% 70% Q 45% 100% 70% 75%" stroke="#f59e0b" />
                     <path d="M 25% 30% Q 10% 50% 20% 70%" stroke="#10b981" />
                     <path d="M 75% 35% Q 95% 55% 70% 75%" stroke="#8b5cf6" />
                   </g>
-
-                  <!-- 核心主干连线 (高亮) -->
                   <g stroke-width="2">
                     <line x1="45%" y1="55%" x2="25%" y2="30%" stroke="#06b6d4" class="opacity-60" stroke-dasharray="6 3" />
                     <line x1="45%" y1="55%" x2="75%" y2="35%" stroke="#6366f1" class="opacity-70" />
@@ -221,8 +207,6 @@
                     <line x1="75%" y1="35%" x2="70%" y2="75%" stroke="#6366f1" stroke-width="1.5" class="opacity-40" />
                     <line x1="25%" y1="30%" x2="20%" y2="70%" stroke="#06b6d4" stroke-width="1.5" class="opacity-40" />
                   </g>
-
-                  <!-- 散落的星点卫星节点 -->
                   <circle cx="10%" cy="20%" r="3" fill="#475569" />
                   <circle cx="15%" cy="50%" r="4" fill="#64748b" />
                   <circle cx="50%" cy="10%" r="3" fill="#475569" />
@@ -233,61 +217,42 @@
                   <circle cx="60%" cy="60%" r="6" fill="#8b5cf6" class="opacity-30" />
                 </svg>
 
-                <!-- ============ 核心聚类节点 ============ -->
-                <!-- 中心网络 1 -->
                 <div class="absolute left-[45%] top-[55%] -translate-x-1/2 -translate-y-1/2 bg-indigo-600 text-white px-3 py-2 rounded-xl text-xs font-bold shadow-[0_0_30px_rgba(79,70,229,0.7)] z-20 hover:scale-110 transition-transform cursor-pointer whitespace-nowrap border border-indigo-400">
                   <span class="block text-[9px] text-indigo-200 font-normal mb-0.5 uppercase tracking-widest">Target Paper</span>
                   AGPN 测地线原型网络
                 </div>
-
-                <!-- 聚类核心 2 (右上) -->
                 <div class="absolute left-[75%] top-[35%] -translate-x-1/2 -translate-y-1/2 bg-cyan-900/90 border-2 border-cyan-500 text-cyan-100 px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-[0_0_20px_rgba(6,182,212,0.4)] z-20 hover:scale-110 transition-transform cursor-pointer whitespace-nowrap">
                   流形拓扑 (Manifold Topology)
                 </div>
-
-                <!-- 聚类核心 3 (左上) -->
                 <div class="absolute left-[25%] top-[30%] -translate-x-1/2 -translate-y-1/2 bg-emerald-900/90 border-2 border-emerald-500 text-emerald-100 px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-[0_0_20px_rgba(16,185,129,0.4)] z-20 hover:scale-110 transition-transform cursor-pointer whitespace-nowrap">
                   少样本学习 (Few-Shot)
                 </div>
-
-                <!-- 聚类核心 4 (右下) -->
                 <div class="absolute left-[70%] top-[75%] -translate-x-1/2 -translate-y-1/2 bg-amber-900/90 border-2 border-amber-500 text-amber-100 px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-[0_0_20px_rgba(245,158,11,0.4)] z-20 hover:scale-110 transition-transform cursor-pointer whitespace-nowrap">
                   元学习综述 (Meta-Learning)
                 </div>
-
-                <!-- 聚类核心 5 (左下) -->
                 <div class="absolute left-[20%] top-[70%] -translate-x-1/2 -translate-y-1/2 bg-slate-800 border-2 border-slate-500 text-slate-200 px-3 py-1.5 rounded-lg text-[11px] font-bold shadow-[0_0_20px_rgba(100,116,139,0.4)] z-20 hover:scale-110 transition-transform cursor-pointer whitespace-nowrap">
                   对比损失 (Contrastive Loss)
                 </div>
 
-
-                <!-- ============ 关联文献与笔记节点 ============ -->
                 <div class="absolute left-[60%] top-[45%] -translate-x-1/2 -translate-y-1/2 bg-slate-800/90 border border-slate-600 text-slate-300 px-2.5 py-1 rounded-md text-[10px] z-10 hover:border-indigo-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap group">
                   <div class="w-2 h-2 rounded-full bg-indigo-400 group-hover:animate-ping"></div> 引自: Snell et al. (2017)
                 </div>
-
                 <div class="absolute left-[35%] top-[65%] -translate-x-1/2 -translate-y-1/2 bg-slate-800/90 border border-slate-600 text-slate-300 px-2.5 py-1 rounded-md text-[10px] z-10 hover:border-emerald-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap group">
                   <div class="w-2 h-2 rounded-full bg-emerald-400"></div> 实验 Baseline: ResNet-12
                 </div>
-
                 <div class="absolute left-[85%] top-[50%] -translate-x-1/2 -translate-y-1/2 bg-slate-800/90 border border-slate-600 text-slate-300 px-2.5 py-1 rounded-md text-[10px] z-10 hover:border-cyan-400 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
                   <div class="w-2 h-2 rounded-full bg-cyan-400"></div> 数据集: miniImageNet
                 </div>
-                
                 <div class="absolute left-[30%] top-[45%] -translate-x-1/2 -translate-y-1/2 bg-indigo-900/50 border border-indigo-500/50 text-indigo-300 px-2.5 py-1 rounded-md text-[10px] z-10 hover:bg-indigo-800 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
                   <FileText class="w-3 h-3" /> 我的批注: 距离度量改进
                 </div>
 
-
-                <!-- ============ 悬浮数据标识 (增加复杂感) ============ -->
                 <div class="absolute left-[58%] top-[35%] text-[8px] text-cyan-400/80 font-mono rotate-[-15deg]">similarity: 0.94</div>
                 <div class="absolute left-[32%] top-[40%] text-[8px] text-emerald-400/80 font-mono rotate-[25deg]">cites: 1,402</div>
                 <div class="absolute left-[56%] top-[65%] text-[8px] text-amber-400/80 font-mono rotate-[10deg]">extends</div>
-                
                 <div class="absolute left-[15%] top-[40%] bg-slate-900/80 text-slate-500 text-[8px] px-1.5 py-0.5 rounded border border-slate-800">Cluster_A</div>
                 <div class="absolute left-[80%] top-[25%] bg-slate-900/80 text-slate-500 text-[8px] px-1.5 py-0.5 rounded border border-slate-800">Cluster_B</div>
 
-                <!-- 浮窗控件面板 -->
                 <div class="absolute top-4 right-4 bg-slate-800/80 backdrop-blur-md border border-slate-700 rounded-lg p-3 flex flex-col gap-2 z-30 shadow-xl">
                   <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mb-1">Graph Density</div>
                   <div class="flex items-center gap-3 text-xs text-slate-200">
@@ -304,7 +269,7 @@
                 </div>
               </div>
 
-              <!-- Agent Tab (自适应上下堆叠) -->
+              <!-- Agent Tab -->
               <div class="absolute inset-0 flex flex-col md:flex-row transition-opacity duration-500 bg-white" :style="{ opacity: activeTab === 'agent' ? 1 : 0, pointerEvents: activeTab === 'agent' ? 'auto' : 'none' }">
                 <div class="w-full md:w-1/2 h-1/2 md:h-full flex flex-col border-b md:border-b-0 md:border-r border-slate-200 relative bg-slate-50/50">
                    <div class="p-4 md:p-6 flex-1 overflow-y-auto space-y-6 md:space-y-8">
@@ -408,7 +373,7 @@
       </div>
     </section>
 
-    <!-- 版本与更新公告区 (基于动态数据渲染) -->
+    <!-- 版本与更新公告区 -->
     <section id="releases" class="relative z-10 py-24 px-6 max-w-4xl mx-auto scroll-mt-16 border-t border-slate-200/50">
       <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
@@ -417,6 +382,7 @@
           </h2>
           <p class="text-slate-500">获取 NexusOS 的最新核心架构版本。</p>
         </div>
+        <!-- 恢复“查看全部历史版本”按钮 -->
         <button @click="showModal = true" class="shrink-0 flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors group">
           查看全部历史版本 <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </button>
@@ -452,18 +418,75 @@
       </div>
     </section>
 
-    <!-- 底部 Footer -->
+    <!-- ================= 修改后的多列多功能底部 Footer ================= -->
     <footer class="border-t border-slate-200/60 bg-white/30 backdrop-blur-lg relative z-10">
-      <div class="max-w-7xl mx-auto px-6 py-12 text-center flex flex-col items-center">
-        <div class="flex items-center gap-2.5 mb-5 opacity-70">
-          <NexusLogo customClass="w-6 h-6" />
-          <span class="font-bold text-sm tracking-tight text-slate-600">NexusOS</span>
+      <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+          
+          <!-- 品牌与愿景展示区 -->
+          <div class="lg:col-span-2 flex flex-col items-start">
+            <div class="flex items-center gap-2.5 mb-4 cursor-pointer" @click="scrollToTop">
+              <NexusLogo customClass="w-7 h-7" />
+              <span class="font-extrabold text-lg tracking-tight text-slate-800">NexusOS</span>
+            </div>
+            <p class="text-sm text-slate-500 mb-6 max-w-sm leading-relaxed">
+              重塑您的学术生产力。<br>告别工具碎片，一站式打造私密、高效的本地化科研避风港。
+            </p>
+            <div class="text-[13px] font-medium text-slate-400">&copy; 2026 NexusOS. Crafted for Researchers.</div>
+          </div>
+
+          <!-- 社区与反馈 -->
+          <div>
+            <h4 class="font-bold text-slate-800 mb-5 text-sm uppercase tracking-wide">社区与反馈</h4>
+            <ul class="space-y-3.5 text-sm text-slate-500">
+              <li>
+                <a href="https://github.com/Tomoyo-Kusosawa/Nexus/issues" target="_blank" class="hover:text-indigo-600 transition-colors">Bug 报告与建议</a>
+              </li>
+              <li>
+                <a href="mailto:support@nexusos.top" class="hover:text-indigo-600 transition-colors">联系我们 (Email)</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 支持与资源 -->
+          <div>
+            <h4 class="font-bold text-slate-800 mb-5 text-sm uppercase tracking-wide">支持与资源</h4>
+            <ul class="space-y-3.5 text-sm text-slate-500">
+              <!-- <li>
+                <a href="https://afdian.net" target="_blank" class="hover:text-indigo-600 transition-colors flex items-center gap-1.5 group">
+                  <Heart class="w-3.5 h-3.5 text-pink-400 group-hover:scale-110 transition-transform" /> 赞助开发者
+                </a>
+              </li> -->
+              <li>
+                <a href="https://github.com/Tomoyo-Kusosawa/Nexus/pulls" target="_blank" class="hover:text-indigo-600 transition-colors">成为贡献者 (PR)</a>
+              </li>
+              <li>
+                <button @click="showFaqModal = true" class="hover:text-indigo-600 transition-colors text-left">常见问题 (FAQ)</button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 法律与声明 -->
+          <div>
+            <h4 class="font-bold text-slate-800 mb-5 text-sm uppercase tracking-wide">法律与声明</h4>
+            <ul class="space-y-3 text-sm text-slate-500">
+              <li>
+                <button @click="showPrivacyModal = true" class="hover:text-indigo-600 transition-colors block group text-left">
+                  隐私政策 & EULA
+                  <span class="mt-1 flex items-center gap-1 text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 w-fit group-hover:bg-emerald-100 transition-colors">
+                    <ShieldCheck class="w-3 h-3" /> 100% 核心数据本地隔离
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
         </div>
-        <div class="text-sm font-medium text-slate-400">&copy; 2026 NexusOS. Crafted for Researchers.</div>
       </div>
     </footer>
+    <!-- ========================================================================= -->
 
-    <!-- ================= 历史版本模态框 (动态数据列表) ================= -->
+    <!-- ================= 历史版本模态框 ================= -->
     <Teleport defer to="body">
       <div v-if="showModal" class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
         <div class="bg-white rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[80vh] scale-100">
@@ -474,7 +497,6 @@
           
           <div class="overflow-y-auto p-6 space-y-8 flex-1">
             <div v-for="release in releaseHistory" :key="release.version" class="border-l-2 border-slate-200 pl-6 relative">
-              <!-- 节点样式区分：是否最新 -->
               <div class="absolute -left-[5px] top-1 w-2 h-2 rounded-full" 
                    :class="release.isLatest ? 'bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.6)]' : 'bg-slate-300'"></div>
               
@@ -495,7 +517,6 @@
                 </button>
               </div>
               
-              <!-- 渲染完整的更新公告日志 -->
               <ul class="text-sm text-slate-600 leading-relaxed space-y-2">
                 <li v-for="(note, i) in release.fullNotes" :key="i" class="flex items-start gap-2">
                   <span class="w-1.5 h-1.5 rounded-full bg-slate-400 mt-2 shrink-0"></span>
@@ -503,6 +524,161 @@
                 </li>
               </ul>
             </div>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
+    <!-- ================= 隐私政策与 EULA 模态框 ================= -->
+    <Teleport defer to="body">
+      <div v-if="showPrivacyModal" class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl w-full max-w-3xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[85vh] scale-100">
+          <header class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl shrink-0">
+            <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2"><ShieldCheck class="w-5 h-5 text-emerald-500" /> NexusOS 用户许可协议与隐私政策</h3>
+            <button @click="showPrivacyModal = false" class="p-2 bg-white border border-slate-200 hover:bg-slate-100 rounded-md text-slate-500 transition-colors"><X class="w-4 h-4" /></button>
+          </header>
+          
+          <div class="overflow-y-auto p-6 md:p-8 space-y-6 text-[13px] text-slate-600 leading-relaxed flex-1">
+            <p>欢迎使用 NexusOS 个人科研学习工作区（以下简称“本软件”）。在安装、复制或使用本软件之前，请务必仔细阅读本《用户许可协议》（以下简称“本协议”）。<br>
+            <strong class="text-slate-800">重要提示：</strong>您一旦安装、复制或以任何方式使用本软件，即表示您已充分阅读、完全理解并无条件接受本协议的所有条款。如果您不同意本协议的任何条款，请立即停止安装并彻底删除本软件。</p>
+
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-2">1. 授权许可与使用限制</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-slate-700">许可范围：</strong>本软件按“原样”与“可用状态”提供。开发者授予您一项个人的、非排他性的、不可转让的、有限的使用许可，仅限于个人科研、学习及学术管理等合法用途。</li>
+                <li><strong class="text-slate-700">行为限制：</strong>您不得对本软件进行逆向工程、反编译或反汇编；不得修改、篡改本软件的核心代码或绕过其安全机制；不得将本软件用于商业牟利、非法分发或任何违反法律法规的用途。</li>
+                <li><strong class="text-slate-700">高危用途禁止：</strong>本软件并非为需要极高安全性的环境（如医疗急救、核设施、航空导航等）设计。因在此类环境中使用本软件造成的任何后果，开发者概不负责。</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-2">2. 数据安全与绝对免责</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-slate-700">本地架构声明：</strong>本软件为纯本地化架构，核心数据（如 PDF 文献、数据库、缓存）存储于您的设备本地硬盘。本软件不会主动备份您的数据至云端。</li>
+                <li><strong class="text-slate-700">数据灭失风险：</strong>受限于操作系统、第三方安全软件、硬件故障或计算机病毒（如勒索软件），开发者不对任何形式的数据泄露、损坏、格式化或丢失承担任何直接或间接责任。 您负有完全的、定期的自行备份义务。</li>
+                <li><strong class="text-slate-700">零遥测声明：</strong>本软件未内置主动窃取或上传用户数据的后门。但对于因系统底层机制、第三方输入法、剪贴板监控工具或网络代理软件造成的数据外泄，开发者概不负责。</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-2">3. 硬件损耗与性能免责</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-slate-700">性能占用：</strong>本软件的某些功能（如大规模 PDF 渲染、LaTeX 本地实时编译、调用本地大模型等）可能会高强度占用您的 CPU、GPU 或内存。</li>
+                <li><strong class="text-slate-700">硬件免责：</strong>开发者不对因运行本软件导致的设备过热、死机、电池加速老化、硬件损耗或任何物理损坏承担任何责任。</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-2">4. 第三方 API、AI 服务与网络合规</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-slate-700">密钥自带：</strong>本软件支持接入第三方人工智能服务（如 OpenAI、DeepSeek 等）。您必须自行提供并保管 API Key。因配置错误、密钥泄露或代码被恶意篡改导致的任何巨额 Token 消耗及计费，由您全额自行承担。</li>
+                <li><strong class="text-slate-700">AI 输出免责：</strong>开发者对第三方 AI 模型生成的回答之准确性、合法性、不侵权性、逻辑性及可用性不提供任何形式的担保，不对“AI 幻觉（Hallucination）”引发的任何后果负责。</li>
+                <li><strong class="text-slate-700">网络环境合规：</strong>在使用需跨国连接的 API 时，您必须自行确保您的网络访问行为符合您所在国家或地区的法律法规。因违规联网导致的封号、法律制裁或行政处罚，开发者概不负责。</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-2">5. 学术诚信与风险自担</h4>
+              <p class="mb-2">本软件提供的 AI 翻译、润色、总结、盲审模拟、代码映射及排版工坊（含 Beta 功能）等仅为辅助工具。您在此承诺并知悉：</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-slate-700">独立审查义务：</strong>您必须对本软件及 AI 生成的任何学术内容进行严格的独立审查与事实核查。</li>
+                <li><strong class="text-slate-700">学术后果自负：</strong>对于因依赖本软件或 AI 辅助功能导致的任何学术错误、数据造假指控、学术不端、查重违规、侵犯版权、被期刊拒稿、学位被撤销、职业生涯中断或学术声誉受损，开发者在任何情况、任何司法管辖区下均不承担任何连带责任。</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-2">6. 绝对免责条款与责任上限</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-slate-700">放弃所有明示或暗示的担保：</strong>开发者明确拒绝提供任何形式的担保，包括但不限于适销性、针对特定用途的适用性、无侵权性、抗攻击性以及无 Bug、无中断运行的暗示担保。</li>
+                <li><strong class="text-slate-700">拒绝任何间接损害赔偿：</strong>在适用法律允许的最大范围内，开发者在任何情况下均不对由于使用、无法使用或滥用本软件引起的任何直接的、间接的、特殊的、惩罚性的、附带的或后果性的损害负责。</li>
+                <li><strong class="text-slate-700">责任上限：</strong>无论因何种原因，开发者对您承担的全部累计最高法定赔偿责任仅为人民币零元（￥0.00）。</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-2">7. 用户的补偿义务</h4>
+              <p>若因您违反本协议、滥用本软件、侵犯第三方知识产权或违反适用法律，导致任何第三方对开发者（或其团队成员）提出索赔、诉讼或行政处罚，您同意全额赔偿开发者因此遭受的所有损失（包括但不限于赔偿金、罚款、合理的律师费及诉讼费），并为开发者进行辩护。</p>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-2">8. 效力存续与争议解决</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-slate-700">终止：</strong>若您违反本协议任何条款，本授权许可立即终止，您必须立即销毁本软件的所有副本。</li>
+                <li><strong class="text-slate-700">可分性：</strong>如果本协议的任何条款被具管辖权的法院裁定为无效或不可执行，该条款将被视为在最接近原意的范围内被修改并执行，本协议的其余条款将继续完全有效。</li>
+                <li><strong class="text-slate-700">争议解决：</strong>如因本软件引发任何争议，您不可撤销地同意放弃提起或参与任何形式的集体诉讼的权利。</li>
+              </ul>
+            </div>
+
+            <div class="mt-8 p-5 bg-slate-50 border border-slate-200 rounded-xl text-center space-y-1">
+              <p class="font-bold text-slate-700">感谢您信任并使用 NexusOS。</p>
+              <p class="text-slate-500">科研道路漫长，愿本工具能为您分担些许重负。</p>
+              <p class="text-xs text-slate-400 pt-2">Copyright &copy; NexusOS. All rights reserved.</p>
+            </div>
+          </div>
+          
+          <footer class="px-6 py-4 border-t border-slate-100 flex justify-end bg-slate-50/50 rounded-b-2xl shrink-0">
+            <button @click="showPrivacyModal = false" class="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg shadow-sm hover:bg-indigo-700 transition-colors">我已经阅读并知晓</button>
+          </footer>
+        </div>
+      </div>
+    </Teleport>
+
+    <!-- ================= 常见问题 (FAQ) 模态框 ================= -->
+    <Teleport defer to="body">
+      <div v-if="showFaqModal" class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[85vh] scale-100">
+          <header class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl shrink-0">
+            <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2"><HelpCircle class="w-5 h-5 text-indigo-500" /> 常见问题与解答 (FAQ)</h3>
+            <button @click="showFaqModal = false" class="p-2 bg-white border border-slate-200 hover:bg-slate-100 rounded-md text-slate-500 transition-colors"><X class="w-4 h-4" /></button>
+          </header>
+          
+          <div class="overflow-y-auto p-6 md:p-8 space-y-8 flex-1">
+            
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-800 flex items-start gap-2 text-[15px]">
+                <span class="text-indigo-500 font-black">Q.</span> NexusOS 真的是完全本地运行的吗？我的数据会上传到云端吗？
+              </h4>
+              <p class="text-[13px] text-slate-600 pl-6 leading-relaxed">
+                <span class="text-slate-400 font-bold mr-1">A.</span> 是的。NexusOS 采用纯本地架构，所有您的 PDF 文献、笔记记录和工作区数据库均保存在您的本地硬盘中，没有任何主动上传机制。您可以完全断网使用（除联网检索和云端 AI 功能外）。
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-800 flex items-start gap-2 text-[15px]">
+                <span class="text-indigo-500 font-black">Q.</span> 如何配置 AI 助手？支持哪些大模型？
+              </h4>
+              <p class="text-[13px] text-slate-600 pl-6 leading-relaxed">
+                <span class="text-slate-400 font-bold mr-1">A.</span> 在软件的“设置 - 全局 AI 配置中心”中，您可以填入您购买或部署的 API Key 与 Base URL。目前原生支持 OpenAI、DeepSeek 等标准的对话接口，同时也完美支持使用 Ollama 部署的纯本地离线大模型。
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-800 flex items-start gap-2 text-[15px]">
+                <span class="text-indigo-500 font-black">Q.</span> 支持多台电脑之间的数据同步吗？
+              </h4>
+              <p class="text-[13px] text-slate-600 pl-6 leading-relaxed">
+                <span class="text-slate-400 font-bold mr-1">A.</span> 由于物理隔离的安全设定，NexusOS 目前不提供官方云同步服务。但您可以将工作区目录（包含 SQLite 数据库文件和 PDF 文件夹）存放在坚果云、OneDrive 等第三方网盘的同步文件夹中，从而实现多端漫游。
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-800 flex items-start gap-2 text-[15px]">
+                <span class="text-indigo-500 font-black">Q.</span> 为什么导入的大型 PDF 有时解析会比较慢？
+              </h4>
+              <p class="text-[13px] text-slate-600 pl-6 leading-relaxed">
+                <span class="text-slate-400 font-bold mr-1">A.</span> 为了保证数据绝对不离线，我们使用了前端本地的解析引擎。如果您导入的 PDF 包含极多高清图片或扫描版复杂公式，系统需要分配更多本地 CPU 资源进行渲染。
+              </p>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="font-bold text-slate-800 flex items-start gap-2 text-[15px]">
+                <span class="text-indigo-500 font-black">Q.</span> 论文工坊 (Paper Studio) 导出的格式是什么？
+              </h4>
+              <p class="text-[13px] text-slate-600 pl-6 leading-relaxed">
+                <span class="text-slate-400 font-bold mr-1">A.</span> 论文工坊能够将您的草稿实时双向转换为标准的 LaTeX 源码。定稿后，您可以直接一键复制或导出为 `.tex` 格式文件，无缝投递至 arXiv 或具体期刊的编辑系统。
+              </p>
+            </div>
+
           </div>
         </div>
       </div>
@@ -521,7 +697,7 @@ import { ref, computed, onMounted, watch, onUnmounted } from 'vue'
 import { 
   Github, ArrowRight, Download, BookOpen, FileText, Network, Sparkles, 
   Languages, Bot, RefreshCw, ZoomIn, ZoomOut, Paperclip, Loader2, CheckCircle2,
-  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info
+  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, Heart, HelpCircle
 } from 'lucide-vue-next'
 import NexusLogo from './components/NexusLogo.vue'
 
@@ -590,6 +766,8 @@ const latestRelease = computed(() => {
 
 // --- 状态控制 ---
 const showModal = ref(false)
+const showPrivacyModal = ref(false)
+const showFaqModal = ref(false)
 const toastVisible = ref(false)
 const toastMsg = ref('')
 const mockupVisible = ref(false)
@@ -630,7 +808,7 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toastVisible.value = false;
-  }, 6000);
+  }, 9000);
 }
 
 function tabBtnClass(tabId) {
