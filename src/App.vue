@@ -46,9 +46,9 @@
         </p>
 
         <div class="animate-fade-up-3 flex flex-col sm:flex-row items-center gap-6">
-          <a :href="latestRelease.downloadUrl" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all">
-            <Download class="w-4 h-4" /> Windows 版下载
-          </a>
+            <a :href="latestAvailableRelease.downloadUrl" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all">
+              <Download class="w-4 h-4" /> Windows 版下载
+            </a>
           <button @click="showToast('Mac 与 Linux 跨平台版本正在火热开发中，敬请期待后续更新！')" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/60 backdrop-blur-md px-8 py-3.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-white hover:border-slate-300 transition-all cursor-pointer">
             Mac / Linux 版本
           </button>
@@ -402,9 +402,16 @@
                 <Calendar class="w-4 h-4" /> {{ latestRelease.date }}
               </p>
             </div>
-            <a :href="latestRelease.downloadUrl" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors">
-              <Download class="w-4 h-4" /> 下载 {{ latestRelease.version }}
-            </a>
+            <template v-if="isReleaseAvailable(latestRelease)">
+              <a :href="latestRelease.downloadUrl" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors">
+                <Download class="w-4 h-4" /> 下载 {{ latestRelease.version }}
+              </a>
+            </template>
+            <template v-else>
+              <button @click="showToast(`${latestRelease.version} 尚未到开放下载时间，敬请期待！`)" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-400 px-6 py-2.5 text-sm font-semibold text-white shadow-md cursor-not-allowed">
+                <Download class="w-4 h-4" /> 敬请期待 {{ latestRelease.version }}
+              </button>
+            </template>
           </div>
           <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
             <ul class="space-y-3">
@@ -508,12 +515,14 @@
                   </h4>
                   <span class="text-xs text-slate-400">{{ release.date }}</span>
                 </div>
-                
-                <a v-if="release.available" :href="release.downloadUrl" class="text-[11px] font-bold text-slate-500 hover:text-indigo-600 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-pointer">
+                <a v-if="release.available && isReleaseAvailable(release)" :href="release.downloadUrl" class="text-[11px] font-bold text-slate-500 hover:text-indigo-600 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-pointer">
                   下载安装包
                 </a>
+                <button v-else-if="release.available && !isReleaseAvailable(release)" @click="showToast(`${release.version} 尚未到开放下载时间，敬请期待！`)" class="text-[11px] font-bold text-slate-400 hover:text-indigo-500 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-not-allowed">
+                  敬请期待
+                </button>
                 <button v-else @click="showToast('该历史版本的安装包已归档，不再提供公开下载，请获取最新版本。')" class="text-[11px] font-bold text-slate-500 hover:text-indigo-600 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors">
-                  下载安装包
+                  已归档
                 </button>
               </div>
               
@@ -707,6 +716,7 @@ const releaseHistory = ref([
   {
     version: 'v1.0.2',
     date: '2026-08-20',
+    releaseTime: '2026-08-20T12:00:00+08:00', // 新增：设定开放下载的具体时间 (ISO 8601 格式)
     downloadUrl: 'https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe',
     isLatest: true,
     available: true,
@@ -726,9 +736,9 @@ const releaseHistory = ref([
   {
     version: 'v1.0.1',
     date: '2026-08-01',
-    downloadUrl: '',
+    downloadUrl: 'https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/NexusOS/NexusOS_Setup_v1.0.1.exe',
     isLatest: false,
-    available: false,
+    available: true,
     highlights: [
       '<b>系统级 Agent 助手：</b>初步引入 Agent 学术写作管家。',
       '<b>工坊编译增强：</b>论文工坊底层编译器深度集成。'
@@ -758,11 +768,22 @@ const releaseHistory = ref([
   }
 ])
 
-// 自动计算并返回最新的发行版本，供外部主界面直接绑定
+// 新增：检查是否到达开放下载时间
+const isReleaseAvailable = (release) => {
+  if (!release.releaseTime) return release.available;
+  return new Date() >= new Date(release.releaseTime);
+}
+
+// 自动计算并返回最新的发行版本（无论是否到期，用于展示最新版公告）
 const latestRelease = computed(() => {
   return releaseHistory.value.find(r => r.isLatest) || releaseHistory.value[0]
 })
-// =============================================================
+
+// 新增：计算当前【已开放下载】的最新版本（用于首页顶部的实际下载按钮）
+const latestAvailableRelease = computed(() => {
+  return releaseHistory.value.find(r => isReleaseAvailable(r) && r.available) || releaseHistory.value[0]
+})
+
 
 // --- 状态控制 ---
 const showModal = ref(false)
