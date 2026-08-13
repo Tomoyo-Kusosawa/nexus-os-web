@@ -717,7 +717,7 @@ const releaseHistory = ref([
     version: 'v1.0.2',
     date: '2026-08-20',
     releaseTime: '2026-08-20T12:00:00+08:00', // 新增：设定开放下载的具体时间 (ISO 8601 格式)
-    downloadUrl: 'https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe',
+    downloadUrl: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe',
     isLatest: true,
     available: true,
     highlights: [
@@ -736,7 +736,7 @@ const releaseHistory = ref([
   {
     version: 'v1.0.1',
     date: '2026-08-01',
-    downloadUrl: 'https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/NexusOS/NexusOS_Setup_v1.0.1.exe',
+    downloadUrl: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/NexusOS/NexusOS_Setup_v1.0.1.exe',
     isLatest: false,
     available: true,
     highlights: [
