@@ -29,43 +29,119 @@
     <!-- 首屏视差区 -->
     <main class="relative z-10 px-6 max-w-7xl mx-auto flex flex-col items-center text-center">
       
-      <div class="w-full flex flex-col items-center justify-center min-h-screen pt-20 pb-12">
-        <a href="#releases" class="animate-fade-up-1 mb-14 inline-flex items-center gap-2 rounded-full border border-slate-200/60 bg-white/50 px-3 py-1 text-xs font-semibold tracking-wide text-slate-600 shadow-sm backdrop-blur-md hover:bg-white transition-colors cursor-pointer">
-          <span class="flex h-2 w-2 rounded-full bg-cyan-400"></span>
-          NexusOS {{ latestRelease.version }} 现已发布 <ArrowRight class="w-3.5 h-3.5 ml-1 text-slate-400" />
-        </a>
-
-        <h1 class="animate-focus text-5xl md:text-7xl font-extrabold tracking-tighter mb-10 max-w-4xl font-serif-zh leading-tight md:leading-tight">
-          <span class="bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-800 to-slate-500">
-            重塑您的学术生产力
-          </span>
-        </h1>
+      <!-- 首屏区域 -->
+      <div class="w-full flex flex-col items-center justify-center min-h-screen pt-24 pb-16 relative overflow-hidden">
         
-        <p class="animate-fade-up-2 text-lg md:text-xl text-slate-500 max-w-3xl mb-16 leading-relaxed font-medium">
-          告别工具碎片，一站式打造私密、高效的本地化科研避风港。
-        </p>
+        <!-- 粒子发射背景层 -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+          <div v-for="p in particles" :key="p.id" 
+              class="particle-bg"
+              :style="p.style">
+          </div>
+        </div>
 
-        <div class="animate-fade-up-3 flex flex-col sm:flex-row items-center gap-6">
-            <a :href="latestAvailableRelease.downloadUrl" @click="recordDownload" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all">
-              <Download class="w-4 h-4" /> Windows 版下载
-            </a>
-          <button @click="showToast('Mac 与 Linux 跨平台版本正在火热开发中，敬请期待后续更新！')" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/60 backdrop-blur-md px-8 py-3.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-white hover:border-slate-300 transition-all cursor-pointer">
-            Mac / Linux 版本
-          </button>
+        <!-- 内容区域 -->
+        <div class="relative z-10 flex flex-col items-center max-w-4xl">
+          <!-- 预发版微胶囊通知 -->
+          <a 
+            v-if="hasUpcomingRelease" 
+            href="#releases" 
+            class="animate-fade-up-1 mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50/70 px-3.5 py-1 text-xs font-semibold tracking-wide text-indigo-700 shadow-sm backdrop-blur-md hover:bg-indigo-100/80 transition-all cursor-pointer group"
+          >
+            <span class="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></span>
+            NexusOS {{ upcomingRelease.version }} 即将于 8.20 正式上线
+            <ArrowRight class="w-3.5 h-3.5 text-indigo-400 group-hover:translate-x-0.5 transition-transform" />
+          </a>
+
+          <h1 class="animate-fade-in text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-8 font-serif-zh leading-tight text-slate-900">
+            重塑您的学术生产力
+          </h1>
+          
+          <p class="animate-fade-up-2 text-lg md:text-xl text-slate-500 max-w-2xl mb-10 leading-relaxed font-medium">
+            告别工具碎片，一站式打造跨平台、私密、高效的本地化科研避风港。
+          </p>
+          
+          <!-- 极简平台切换胶囊 -->
+          <div class="animate-fade-up-3 mb-8 p-1 bg-slate-100/80 border border-slate-200/70 backdrop-blur-md rounded-2xl flex items-center gap-1 shadow-sm">
+            <button 
+              v-for="plat in platforms" 
+              :key="plat.id"
+              @click="selectedPlatform = plat.id"
+              :class="[
+                'px-4 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-1.5',
+                selectedPlatform === plat.id 
+                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200/40' 
+                  : 'text-slate-500 hover:text-slate-800'
+              ]"
+            >
+              <component :is="plat.icon" class="w-3.5 h-3.5 opacity-80" />
+              {{ plat.name }}
+            </button>
+          </div>
+
+          <!-- 双轨下载与行动按钮组 -->
+          <div class="animate-fade-up-3 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+            
+            <!-- 1. 立即下载按钮 (始终为当前平台最新可用版本) -->
+            <div class="relative group w-full sm:w-auto">
+              <div class="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full blur opacity-0 group-hover:opacity-100 transition duration-300"></div>
+              
+              <template v-if="latestAvailableRelease && getDownloadUrl(latestAvailableRelease, selectedPlatform)">
+                <a 
+                  :href="getDownloadUrl(latestAvailableRelease, selectedPlatform)" 
+                  @click="recordDownload" 
+                  target="_blank" 
+                  class="relative w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all"
+                >
+                  <Download class="w-4 h-4" /> 立即下载 {{ getPlatformName(selectedPlatform) }} 版
+                  <span class="text-[11px] opacity-60 font-mono">({{ latestAvailableRelease.version }})</span>
+                </a>
+              </template>
+              <template v-else>
+                <button 
+                  @click="showToast(`${getPlatformName(selectedPlatform)} 版首发于 ${latestRelease.version}，将于 8.20 开放下载！`)" 
+                  class="relative w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-slate-800 transition-all cursor-pointer"
+                >
+                  <Download class="w-4 h-4" /> 预约 {{ getPlatformName(selectedPlatform) }} 版 (8.20)
+                </button>
+              </template>
+            </div>
+
+            <!-- 2. 预约新版 / 特性探索按钮 -->
+            <template v-if="hasUpcomingRelease">
+              <a 
+                href="#releases" 
+                class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-indigo-200/80 bg-white/80 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-indigo-600 shadow-sm hover:bg-indigo-50/50 hover:border-indigo-300 transition-all cursor-pointer"
+              >
+                <Sparkles class="w-4 h-4 text-indigo-500" />
+                预约 {{ upcomingRelease.version }} (8.20)
+              </a>
+            </template>
+            <template v-else>
+              <a 
+                href="#features" 
+                class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/60 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-white hover:border-slate-300 transition-all cursor-pointer"
+              >
+                探索核心特性
+              </a>
+            </template>
+
+          </div>
+
         </div>
       </div>
 
       <!-- 交互式 Live Mockup 区域 -->
-      <div ref="mockupSection" class="w-full max-w-5xl relative group perspective text-left transition-all duration-1000 ease-out mt-24 mb-24" :class="mockupVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-24'">
+      <div ref="mockupSection" class="w-full max-w-5xl relative group perspective text-left transition-all duration-1000 ease-out mb-24" :class="mockupVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-24'">
         <div class="absolute -inset-1 bg-gradient-to-r from-cyan-100 to-indigo-100 rounded-[2rem] blur-2xl opacity-50 group-hover:opacity-70 transition duration-1000"></div>
         
         <div class="relative rounded-[1.5rem] border border-slate-200/60 bg-[#FAFAFA] shadow-2xl p-1.5 ring-1 ring-white/50 flex flex-col overflow-hidden">
           <!-- Mac 假边框 -->
           <div class="h-10 bg-white border-b border-slate-200 flex items-center px-4 gap-2 rounded-t-[1.25rem] shrink-0">
             <div class="flex gap-2 w-20">
-              <div class="w-3 h-3 rounded-full bg-slate-200"></div>
-              <div class="w-3 h-3 rounded-full bg-slate-200"></div>
-              <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+              <div class="w-3 h-3 rounded-full bg-rose-400/80"></div>
+              <div class="w-3 h-3 rounded-full bg-amber-400/80"></div>
+              <div class="w-3 h-3 rounded-full bg-emerald-400/80"></div>
             </div>
             <div class="flex-1 text-center text-[11px] font-medium text-slate-400">NexusOS - 学术研究工作站</div>
             <div class="w-20"></div>
@@ -336,7 +412,7 @@
         <p class="text-slate-500">抛弃在数十个软件间来回切换的枯燥，我们为您提供了一体化解法。</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-[250px]">
         <div class="md:col-span-2 rounded-3xl border border-slate-200/60 bg-white/50 backdrop-blur-xl p-8 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group overflow-hidden relative">
           <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><Cpu class="w-40 h-40" /></div>
           <div class="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600 mb-6"><Cpu class="w-6 h-6" /></div>
@@ -377,15 +453,35 @@
     <section id="releases" class="relative z-10 py-24 px-6 max-w-4xl mx-auto scroll-mt-16 border-t border-slate-200/50">
       <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 mb-4 flex items-center gap-3 font-serif-zh">
+          <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 mb-2 flex items-center gap-3 font-serif-zh">
             <Rocket class="text-indigo-500 w-8 h-8" /> 发行日志
           </h2>
-          <p class="text-slate-500">获取 NexusOS 的最新核心架构版本。</p>
+          <p class="text-slate-500">获取 NexusOS 的最新核心架构版本，提供全平台原生支持。</p>
         </div>
-        <!-- 恢复“查看全部历史版本”按钮 -->
-        <button @click="showModal = true" class="shrink-0 flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors group">
-          查看全部历史版本 <ArrowRight class="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </button>
+
+        <!-- 平台选择 Switcher (发行区) -->
+        <div class="flex items-center gap-3">
+          <div class="p-1 bg-slate-100/90 rounded-xl flex items-center gap-1 border border-slate-200/80">
+            <button 
+              v-for="plat in platforms" 
+              :key="plat.id"
+              @click="selectedPlatform = plat.id"
+              :class="[
+                'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5',
+                selectedPlatform === plat.id 
+                  ? 'bg-white text-indigo-600 shadow-sm' 
+                  : 'text-slate-500 hover:text-slate-800'
+              ]"
+            >
+              <component :is="plat.icon" class="w-3.5 h-3.5" />
+              {{ plat.name }}
+            </button>
+          </div>
+
+          <button @click="showModal = true" class="shrink-0 flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors group px-3 py-2 rounded-xl hover:bg-slate-100">
+            历史版本 <ArrowRight class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+          </button>
+        </div>
       </div>
 
       <!-- 仅留 LATEST 核心大版本展示 -->
@@ -395,24 +491,47 @@
         </div>
         <div class="rounded-2xl border border-cyan-200/60 bg-cyan-50/30 backdrop-blur-md p-6 md:p-8 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
           <div class="absolute top-0 right-0 px-3 py-1 bg-cyan-500 text-white text-[10px] font-bold rounded-bl-lg">LATEST</div>
+          
           <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
             <div>
-              <h3 class="text-2xl font-bold text-slate-900 mb-1">{{ latestRelease.version }} 核心更新</h3>
+              <div class="flex items-center gap-2 mb-1">
+                <h3 class="text-2xl font-bold text-slate-900">{{ latestRelease.version }} 跨平台核心更新</h3>
+                <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">Win / Mac / Linux</span>
+              </div>
               <p class="text-sm font-medium text-slate-500 flex items-center gap-1.5">
-                <Calendar class="w-4 h-4" /> {{ latestRelease.date }}
+                <Calendar class="w-4 h-4" /> 开放下载时间：{{ latestRelease.date }}
               </p>
             </div>
-            <template v-if="isReleaseAvailable(latestRelease)">
-              <a :href="latestRelease.downloadUrl" @click="recordDownload" target="_blank" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors">
-                <Download class="w-4 h-4" /> 下载 {{ latestRelease.version }}
+
+            <!-- 当前平台下载通道 -->
+            <template v-if="isReleaseAvailable(latestRelease) && getDownloadUrl(latestRelease, selectedPlatform)">
+              <a 
+                :href="getDownloadUrl(latestRelease, selectedPlatform)" 
+                @click="recordDownload" 
+                target="_blank" 
+                class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors"
+              >
+                <Download class="w-4 h-4" /> 下载 {{ latestRelease.version }} ({{ getPlatformName(selectedPlatform) }})
               </a>
             </template>
+            <template v-else-if="!isReleaseAvailable(latestRelease)">
+              <button 
+                @click="showToast(`${latestRelease.version} 将于 8 月 20 日开放全平台下载，敬请期待！`)" 
+                class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-400 px-6 py-2.5 text-sm font-semibold text-white shadow-md cursor-not-allowed"
+              >
+                <Download class="w-4 h-4" /> 敬请期待 {{ latestRelease.version }} (8.20 开放)
+              </button>
+            </template>
             <template v-else>
-              <button @click="showToast(`${latestRelease.version} 尚未到开放下载时间，敬请期待！`)" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-400 px-6 py-2.5 text-sm font-semibold text-white shadow-md cursor-not-allowed">
-                <Download class="w-4 h-4" /> 敬请期待 {{ latestRelease.version }}
+              <button 
+                @click="showToast(`当前版本未提供 ${getPlatformName(selectedPlatform)} 安装包`)" 
+                class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-300 px-6 py-2.5 text-sm font-semibold text-white shadow-sm cursor-not-allowed"
+              >
+                <Download class="w-4 h-4" /> 暂无该平台安装包
               </button>
             </template>
           </div>
+
           <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
             <ul class="space-y-3">
               <li v-for="(highlight, index) in latestRelease.highlights" :key="index" class="flex items-start gap-3">
@@ -425,8 +544,7 @@
       </div>
     </section>
 
-    <!-- ================= 修改后的多列多功能底部 Footer ================= -->
-<!-- ================= 修改后的紧凑型多列底部 Footer ================= -->
+    <!-- 紧凑型多列底部 Footer -->
     <footer class="border-t border-slate-200/60 bg-white/30 backdrop-blur-lg relative z-10">
       <div class="max-w-7xl mx-auto px-6 py-16">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
@@ -483,14 +601,16 @@
               </li>
             </ul>
             
-            <!-- 统计数据追加在列的底部 -->
             <div class="mt-auto flex flex-col gap-2.5 text-[11px] font-medium text-slate-400">
-              <div class="flex items-center gap-1.5 hover:text-slate-600 transition-colors cursor-default" title="累计访问人次">
-                <Eye class="w-3.5 h-3.5 opacity-70" />
-                <span>浏览量: <span class="font-mono tracking-tight text-slate-500">{{ visitCount }}</span></span>
-                 
-                <Download class="w-3.5 h-3.5 opacity-70" />
-                <span>   下载量: <span class="font-mono tracking-tight text-slate-500">{{ downloadCount }}</span></span>
+              <div class="flex items-center gap-3 hover:text-slate-600 transition-colors cursor-default">
+                <div class="flex items-center gap-1.5">
+                  <Eye class="w-3.5 h-3.5 opacity-70" />
+                  <span>浏览量: <span class="font-mono tracking-tight text-slate-500">{{ visitCount }}</span></span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <Download class="w-3.5 h-3.5 opacity-70" />
+                  <span>下载量: <span class="font-mono tracking-tight text-slate-500">{{ downloadCount }}</span></span>
+                </div>
               </div>
             </div>
           </div>
@@ -498,15 +618,32 @@
         </div>
       </div>
     </footer>
-    <!-- ========================================================================= -->
 
     <!-- ================= 历史版本模态框 ================= -->
     <Teleport defer to="body">
       <div v-if="showModal" class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
         <div class="bg-white rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[80vh] scale-100">
           <header class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl shrink-0">
-            <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2"><History class="w-5 h-5 text-indigo-500" /> 所有历史版本公告</h3>
-            <button @click="showModal = false" class="p-2 bg-white border border-slate-200 hover:bg-slate-100 rounded-md text-slate-500 transition-colors"><X class="w-4 h-4" /></button>
+            <div class="flex items-center gap-3">
+              <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2"><History class="w-5 h-5 text-indigo-500" /> 所有历史版本公告</h3>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <div class="p-0.5 bg-slate-100 rounded-lg flex items-center border border-slate-200 text-[11px]">
+                <button 
+                  v-for="plat in platforms" 
+                  :key="plat.id"
+                  @click="selectedPlatform = plat.id"
+                  :class="[
+                    'px-2 py-1 rounded-md font-semibold transition-all',
+                    selectedPlatform === plat.id ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500'
+                  ]"
+                >
+                  {{ plat.name }}
+                </button>
+              </div>
+              <button @click="showModal = false" class="p-2 bg-white border border-slate-200 hover:bg-slate-100 rounded-md text-slate-500 transition-colors"><X class="w-4 h-4" /></button>
+            </div>
           </header>
           
           <div class="overflow-y-auto p-6 space-y-8 flex-1">
@@ -522,15 +659,24 @@
                   </h4>
                   <span class="text-xs text-slate-400">{{ release.date }}</span>
                 </div>
-                <a v-if="release.available && isReleaseAvailable(release)" :href="release.downloadUrl" class="text-[11px] font-bold text-slate-500 hover:text-indigo-600 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-pointer">
-                  下载安装包
-                </a>
-                <button v-else-if="release.available && !isReleaseAvailable(release)" @click="showToast(`${release.version} 尚未到开放下载时间，敬请期待！`)" class="text-[11px] font-bold text-slate-400 hover:text-indigo-500 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-not-allowed">
-                  敬请期待
-                </button>
-                <button v-else @click="showToast('该历史版本的安装包已归档，不再提供公开下载，请获取最新版本。')" class="text-[11px] font-bold text-slate-500 hover:text-indigo-600 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors">
-                  已归档
-                </button>
+
+                <div class="flex items-center gap-2">
+                  <template v-if="getDownloadUrl(release, selectedPlatform) && isReleaseAvailable(release)">
+                    <a :href="getDownloadUrl(release, selectedPlatform)" class="text-[11px] font-bold text-slate-700 hover:text-indigo-600 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-pointer flex items-center gap-1">
+                      <Download class="w-3 h-3" /> 下载 {{ getPlatformName(selectedPlatform) }} 包
+                    </a>
+                  </template>
+                  <template v-else-if="getDownloadUrl(release, selectedPlatform) && !isReleaseAvailable(release)">
+                    <button @click="showToast(`${release.version} 尚未到开放下载时间 (8.20)，敬请期待！`)" class="text-[11px] font-bold text-slate-400 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-not-allowed">
+                      敬请期待 (8.20)
+                    </button>
+                  </template>
+                  <template v-else>
+                    <button @click="showToast(`该版本仅提供 Windows 版本或安装包已归档`)" class="text-[11px] font-bold text-slate-400 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors">
+                      {{ selectedPlatform === 'windows' ? '已归档' : '无该平台包' }}
+                    </button>
+                  </template>
+                </div>
               </div>
               
               <ul class="text-sm text-slate-600 leading-relaxed space-y-2">
@@ -713,25 +859,44 @@ import { ref, computed, onMounted, watch, onUnmounted } from 'vue'
 import { 
   Github, ArrowRight, Download, BookOpen, FileText, Network, Sparkles, 
   Languages, Bot, RefreshCw, ZoomIn, ZoomOut, Paperclip, Loader2, CheckCircle2,
-  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, Heart, HelpCircle, Eye
+  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, Heart, HelpCircle, Eye,
+  Monitor, Laptop, Terminal
 } from 'lucide-vue-next'
 import NexusLogo from './components/NexusLogo.vue'
+
+// ==================== 平台支持配置 ====================
+const platforms = [
+  { id: 'windows', name: 'Windows', icon: Monitor },
+  { id: 'macos', name: 'macOS', icon: Laptop },
+  { id: 'linux', name: 'Linux', icon: Terminal }
+]
+const selectedPlatform = ref('windows')
+
+function getPlatformName(id) {
+  return platforms.find(p => p.id === id)?.name || 'Windows'
+}
+
 // ==================== 核心数据层：发版历史记录 ====================
-// 在此管理各个版本，最上面的为最新版本
 const releaseHistory = ref([
   {
     version: 'v1.0.2',
     date: '2026-08-20',
-    releaseTime: '2026-08-20T12:00:00+08:00', // 新增：设定开放下载的具体时间 (ISO 8601 格式)
-    downloadUrl: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe',
+    releaseTime: '2026-08-20T12:00:00+08:00', // 未到期预发布版本
+    downloads: {
+      windows: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe',
+      macos: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2_macOS.dmg',
+      linux: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2_Linux.tar.gz'
+    },
     isLatest: true,
     available: true,
     highlights: [
+      '<b>全新三端原生支持：</b>全面适配 macOS (DMG) 与 Linux (x64) 桌面生态，具备完整的跨平台代码沙箱。',
       '<b>全局 Token 精准统计：</b>重构拦截器，支持多模型计费与实时动态呼吸进度条反馈。',
-      '<b>AI Agent Super模式：</b>新增 Super 模式，支持一体化生成学术期刊论文。',
+      '<b>AI Agent Super 模式：</b>新增 Super 模式，支持一体化生成学术期刊论文。',
       '<b>UI 美学大幅升级：</b>首页仪表盘全面采用 Modern Glassmorphism 设计，解决深浅色模式适配问题。'
     ],
     fullNotes: [
+      '<b>全平台生态破壁：</b>正式交付 <b>macOS 与 Linux 专属版本</b>，完成 WebKit/Gtk 渲染内核适配与跨平台 Node.js 环境探针。',
       '新增全局 Token 精准统计机制，重构请求拦截器，完美支持 OpenAI/Ollama 多模型计费与界面实时反馈。',
       '全新上线 <b>AI Agent Super 模式</b>，实现从论文构思、多模态图表解析到 LaTeX 源码生成的一体化深度工作流。',
       'UI 视觉美学大幅升级，首页仪表盘全面采用 <i>Modern Glassmorphism</i> 设计，彻底解决长期存在的深浅色模式适配问题。',
@@ -742,7 +907,9 @@ const releaseHistory = ref([
   {
     version: 'v1.0.1',
     date: '2026-08-01',
-    downloadUrl: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/NexusOS/NexusOS_Setup_v1.0.1.exe',
+    downloads: {
+      windows: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/NexusOS/NexusOS_Setup_v1.0.1.exe'
+    },
     isLatest: false,
     available: true,
     highlights: [
@@ -758,7 +925,7 @@ const releaseHistory = ref([
   {
     version: 'v1.0.0',
     date: '2026-07-15',
-    downloadUrl: '',
+    downloads: {},
     isLatest: false,
     available: false,
     highlights: [
@@ -774,22 +941,38 @@ const releaseHistory = ref([
   }
 ])
 
-// 新增：检查是否到达开放下载时间
+// 检查是否到达开放下载时间
 const isReleaseAvailable = (release) => {
+  if (!release) return false;
   if (!release.releaseTime) return release.available;
   return new Date() >= new Date(release.releaseTime);
 }
 
-// 自动计算并返回最新的发行版本（无论是否到期，用于展示最新版公告）
+// 获取指定平台下载链接
+function getDownloadUrl(release, platformId) {
+  if (!release || !release.downloads) return '';
+  return release.downloads[platformId] || '';
+}
+
+// 核心版本计算：
+// 1. 最新版本（包含预告）
 const latestRelease = computed(() => {
   return releaseHistory.value.find(r => r.isLatest) || releaseHistory.value[0]
 })
 
-// 新增：计算当前【已开放下载】的最新版本（用于首页顶部的实际下载按钮）
+// 2. 当前【已开放直接下载】的最新稳定版 (如 1.0.1)
 const latestAvailableRelease = computed(() => {
-  return releaseHistory.value.find(r => isReleaseAvailable(r) && r.available) || releaseHistory.value[0]
+  return releaseHistory.value.find(r => isReleaseAvailable(r) && r.available) || null
 })
 
+// 3. 是否存在尚未到期的预告新版本 (如 1.0.2)
+const hasUpcomingRelease = computed(() => {
+  return latestRelease.value && !isReleaseAvailable(latestRelease.value)
+})
+
+const upcomingRelease = computed(() => {
+  return hasUpcomingRelease.value ? latestRelease.value : null
+})
 
 // --- 状态控制 ---
 const showModal = ref(false)
@@ -806,7 +989,7 @@ const activeTab = ref('reader')
 const studioTypedContent = ref('')
 const agentTypedContent = ref('')
 const agentThinkingOpacity = ref(0)
-const agentStep = ref(0) // 1, 2, 3
+const agentStep = ref(0)
 const agentStep1 = ref('<i class="lucide-loader-2 w-4 h-4 animate-spin inline-block text-indigo-500"></i> <span class="text-indigo-600 align-middle">意图分析与文献 RAG 检索</span>')
 const agentStep2 = ref('<div class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white inline-block align-middle"></div> <span class="align-middle">多智能体深度推理</span>')
 const agentStep3 = ref('<div class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white inline-block align-middle"></div> <span class="align-middle">实时生成 LaTeX 源码并下发编译</span>')
@@ -819,20 +1002,25 @@ let agentTimeout1, agentTimeout2, agentTypingTimeout = null
 let studioCharIndex = 0
 let agentCharIndex = 0
 
+// 粒子数据生成
+const particles = Array.from({ length: 50 }, (_, i) => ({
+  id: i,
+  style: {
+    left: `${Math.random() * 100}%`,
+    animationDelay: `${Math.random() * 8}s`,
+    animationDuration: `${Math.random() * 10 + 8}s`
+  }
+}))
+
 // 内容文本
 const studioTextRaw = "Recent advances in contrastive learning have significantly enhanced the performance of prototype networks in few-shot scenarios.\n\nIn this paper, we propose a novel framework that integrates geodesic distance modeling into the prototype learning pipeline... \n\n% Cursor 同步修改成功";
 const agentTextRaw = "\\section{Introduction}\n\nExisting metric learning methods based on Euclidean distance often distort the intrinsic manifold of features. \n\nBy leveraging Geodesic distance as extracted from the provided baseline, our method accurately captures the shortest path on the non-linear feature surface, achieving state-of-the-art results on standard benchmarks.\n\n\\begin{figure}[h]\n\\centering\n\\includegraphics{framework}\n\\end{figure}";
 
-// --- 方法 ---
-
-// --- 网站统计数据 ---
+// 网站统计数据
 const visitCount = ref('...')
 const downloadCount = ref('...')
-
-// ⚠️ 将这里替换为你刚才记录的 Cloudflare Worker 域名
 const API_URL = 'https://www.nexusos.top/api/stats'
 
-// 记录访问量并获取最新数据
 async function recordVisit() {
   try {
     const response = await fetch(API_URL, {
@@ -841,23 +1029,19 @@ async function recordVisit() {
       body: JSON.stringify({ action: 'visit' })
     })
     const data = await response.json()
-    visitCount.value = data.visits.toLocaleString() // 格式化为带逗号的数字，如 1,234
+    visitCount.value = data.visits.toLocaleString()
     downloadCount.value = data.downloads.toLocaleString()
   } catch (error) {
-    console.error('统计数据加载失败:', error)
     visitCount.value = 'N/A'
     downloadCount.value = 'N/A'
   }
 }
 
-// 记录下载量
 async function recordDownload() {
   try {
-    // 立即在前端+1，让用户感觉反应很快 (乐观更新)
     const currentDownloads = parseInt(downloadCount.value.replace(/,/g, '')) || 0
     downloadCount.value = (currentDownloads + 1).toLocaleString()
 
-    // 异步发送请求给后端
     await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -878,7 +1062,7 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toastVisible.value = false;
-  }, 9000);
+  }, 6000);
 }
 
 function tabBtnClass(tabId) {
@@ -944,7 +1128,6 @@ function startAgentTyping() {
   }
 }
 
-// 监听 Tab 切换执行动画
 watch(activeTab, (newTab) => {
   if (newTab === 'studio') {
     clearTimeout(studioTypingTimeout);
@@ -957,7 +1140,6 @@ watch(activeTab, (newTab) => {
   }
 })
 
-// 监听滚动显示 Mockup
 let observer = null;
 onMounted(() => {
   recordVisit()
@@ -981,3 +1163,52 @@ onUnmounted(() => {
   }
 })
 </script>
+
+<style scoped>
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.98);
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.5s ease-out forwards;
+  font-smooth: always;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.particle-bg {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  background: linear-gradient(135deg, #06b6d4, #6366f1);
+  border-radius: 50%;
+  opacity: 0;
+  animation: float-up linear infinite;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
+</style>
