@@ -46,7 +46,7 @@
         </p>
 
         <div class="animate-fade-up-3 flex flex-col sm:flex-row items-center gap-6">
-            <a :href="latestAvailableRelease.downloadUrl" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all">
+            <a :href="latestAvailableRelease.downloadUrl" @click="recordDownload" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.2)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all">
               <Download class="w-4 h-4" /> Windows 版下载
             </a>
           <button @click="showToast('Mac 与 Linux 跨平台版本正在火热开发中，敬请期待后续更新！')" class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/60 backdrop-blur-md px-8 py-3.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-white hover:border-slate-300 transition-all cursor-pointer">
@@ -403,7 +403,7 @@
               </p>
             </div>
             <template v-if="isReleaseAvailable(latestRelease)">
-              <a :href="latestRelease.downloadUrl" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors">
+              <a :href="latestRelease.downloadUrl" @click="recordDownload" target="_blank" class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 transition-colors">
                 <Download class="w-4 h-4" /> 下载 {{ latestRelease.version }}
               </a>
             </template>
@@ -426,6 +426,7 @@
     </section>
 
     <!-- ================= 修改后的多列多功能底部 Footer ================= -->
+<!-- ================= 修改后的紧凑型多列底部 Footer ================= -->
     <footer class="border-t border-slate-200/60 bg-white/30 backdrop-blur-lg relative z-10">
       <div class="max-w-7xl mx-auto px-6 py-16">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
@@ -459,11 +460,6 @@
           <div>
             <h4 class="font-bold text-slate-800 mb-5 text-sm uppercase tracking-wide">支持与资源</h4>
             <ul class="space-y-3.5 text-sm text-slate-500">
-              <!-- <li>
-                <a href="https://afdian.net" target="_blank" class="hover:text-indigo-600 transition-colors flex items-center gap-1.5 group">
-                  <Heart class="w-3.5 h-3.5 text-pink-400 group-hover:scale-110 transition-transform" /> 赞助开发者
-                </a>
-              </li> -->
               <li>
                 <a href="https://github.com/Tomoyo-Kusosawa/Nexus/pulls" target="_blank" class="hover:text-indigo-600 transition-colors">成为贡献者 (PR)</a>
               </li>
@@ -473,10 +469,10 @@
             </ul>
           </div>
 
-          <!-- 法律与声明 -->
-          <div>
+          <!-- 法律与声明 & 网站统计 -->
+          <div class="flex flex-col h-full">
             <h4 class="font-bold text-slate-800 mb-5 text-sm uppercase tracking-wide">法律与声明</h4>
-            <ul class="space-y-3 text-sm text-slate-500">
+            <ul class="space-y-3 text-sm text-slate-500 mb-8">
               <li>
                 <button @click="showPrivacyModal = true" class="hover:text-indigo-600 transition-colors block group text-left">
                   隐私政策 & EULA
@@ -486,6 +482,17 @@
                 </button>
               </li>
             </ul>
+            
+            <!-- 统计数据追加在列的底部 -->
+            <div class="mt-auto flex flex-col gap-2.5 text-[11px] font-medium text-slate-400">
+              <div class="flex items-center gap-1.5 hover:text-slate-600 transition-colors cursor-default" title="累计访问人次">
+                <Eye class="w-3.5 h-3.5 opacity-70" />
+                <span>浏览量: <span class="font-mono tracking-tight text-slate-500">{{ visitCount }}</span></span>
+                 
+                <Download class="w-3.5 h-3.5 opacity-70" />
+                <span>   下载量: <span class="font-mono tracking-tight text-slate-500">{{ downloadCount }}</span></span>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -706,10 +713,9 @@ import { ref, computed, onMounted, watch, onUnmounted } from 'vue'
 import { 
   Github, ArrowRight, Download, BookOpen, FileText, Network, Sparkles, 
   Languages, Bot, RefreshCw, ZoomIn, ZoomOut, Paperclip, Loader2, CheckCircle2,
-  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, Heart, HelpCircle
+  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, Heart, HelpCircle, Eye
 } from 'lucide-vue-next'
 import NexusLogo from './components/NexusLogo.vue'
-
 // ==================== 核心数据层：发版历史记录 ====================
 // 在此管理各个版本，最上面的为最新版本
 const releaseHistory = ref([
@@ -819,6 +825,49 @@ const agentTextRaw = "\\section{Introduction}\n\nExisting metric learning method
 
 // --- 方法 ---
 
+// --- 网站统计数据 ---
+const visitCount = ref('...')
+const downloadCount = ref('...')
+
+// ⚠️ 将这里替换为你刚才记录的 Cloudflare Worker 域名
+const API_URL = 'https://www.nexusos.top/api/stats'
+
+// 记录访问量并获取最新数据
+async function recordVisit() {
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'visit' })
+    })
+    const data = await response.json()
+    visitCount.value = data.visits.toLocaleString() // 格式化为带逗号的数字，如 1,234
+    downloadCount.value = data.downloads.toLocaleString()
+  } catch (error) {
+    console.error('统计数据加载失败:', error)
+    visitCount.value = 'N/A'
+    downloadCount.value = 'N/A'
+  }
+}
+
+// 记录下载量
+async function recordDownload() {
+  try {
+    // 立即在前端+1，让用户感觉反应很快 (乐观更新)
+    const currentDownloads = parseInt(downloadCount.value.replace(/,/g, '')) || 0
+    downloadCount.value = (currentDownloads + 1).toLocaleString()
+
+    // 异步发送请求给后端
+    await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'download' })
+    })
+  } catch (error) {
+    console.error('下载量记录失败:', error)
+  }
+}
+
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -911,6 +960,7 @@ watch(activeTab, (newTab) => {
 // 监听滚动显示 Mockup
 let observer = null;
 onMounted(() => {
+  recordVisit()
   observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
