@@ -42,15 +42,29 @@
 
         <!-- 内容区域 -->
         <div class="relative z-10 flex flex-col items-center max-w-4xl">
-          <!-- 预发版微胶囊通知 -->
+          
+          <!-- 动态智能微胶囊通知（自动判断预告中 / 已上线） -->
           <a 
-            v-if="hasUpcomingRelease" 
             href="#releases" 
-            class="animate-fade-up-1 mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50/70 px-3.5 py-1 text-xs font-semibold tracking-wide text-indigo-700 shadow-sm backdrop-blur-md hover:bg-indigo-100/80 transition-all cursor-pointer group"
+            class="animate-fade-up-1 mb-8 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold tracking-wide shadow-sm backdrop-blur-md transition-all cursor-pointer group"
+            :class="hasUpcomingRelease 
+              ? 'border-indigo-100 bg-indigo-50/80 text-indigo-700 hover:bg-indigo-100/90' 
+              : 'border-emerald-100 bg-emerald-50/80 text-emerald-800 hover:bg-emerald-100/90 ring-2 ring-emerald-500/20'"
           >
-            <span class="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></span>
-            NexusOS {{ upcomingRelease.version }} 即将于 8.20 正式上线
-            <ArrowRight class="w-3.5 h-3.5 text-indigo-400 group-hover:translate-x-0.5 transition-transform" />
+            <!-- 预发期闪烁蓝点 vs 上线期常亮翡翠绿点 -->
+            <span 
+              class="flex h-2 w-2 rounded-full"
+              :class="hasUpcomingRelease ? 'bg-indigo-500 animate-pulse' : 'bg-emerald-500 animate-ping'"
+            ></span>
+            
+            <span v-if="hasUpcomingRelease">
+              NexusOS {{ latestRelease?.version }} 跨平台新版将于 8.20 开放下载
+            </span>
+            <span v-else class="flex items-center gap-1">
+              ✨ <b>NexusOS {{ latestRelease?.version }}</b> 跨平台正式版现已全面上线！
+            </span>
+
+            <ArrowRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" :class="hasUpcomingRelease ? 'text-indigo-400' : 'text-emerald-500'" />
           </a>
 
           <h1 class="animate-fade-in text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-8 font-serif-zh leading-tight text-slate-900">
@@ -79,10 +93,10 @@
             </button>
           </div>
 
-          <!-- 双轨下载与行动按钮组 -->
+          <!-- 双轨下载与行动按钮组（到期后“预约”自动消失并变为立即下载） -->
           <div class="animate-fade-up-3 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
             
-            <!-- 1. 立即下载按钮 -->
+            <!-- 1. 立即下载 / 预约主按钮 -->
             <div class="relative group w-full sm:w-auto">
               <div class="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full blur opacity-0 group-hover:opacity-100 transition duration-300"></div>
               
@@ -94,12 +108,12 @@
                   class="relative w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-slate-800 hover:-translate-y-0.5 transition-all"
                 >
                   <Download class="w-4 h-4" /> 立即下载 {{ getPlatformName(selectedPlatform) }} 版
-                  <span class="text-[11px] opacity-60 font-mono">({{ latestAvailableRelease.version }})</span>
+                  <span class="text-[11px] opacity-70 font-mono">({{ latestAvailableRelease.version }})</span>
                 </a>
               </template>
               <template v-else>
                 <button 
-                  @click="showToast(`${getPlatformName(selectedPlatform)} 版首发于 ${latestRelease.version}，将于 8.20 开放下载！`)" 
+                  @click="showToast(`${getPlatformName(selectedPlatform)} 版将于 8.20 开放下载！`)" 
                   class="relative w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-slate-900 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:bg-slate-800 transition-all cursor-pointer"
                 >
                   <Download class="w-4 h-4" /> 预约 {{ getPlatformName(selectedPlatform) }} 版 (8.20)
@@ -107,20 +121,20 @@
               </template>
             </div>
 
-            <!-- 2. 预约新版 / 特性探索按钮 -->
+            <!-- 2. 特性探索 / 预发版本入口 -->
             <template v-if="hasUpcomingRelease">
               <a 
                 href="#releases" 
                 class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-indigo-200/80 bg-white/80 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-indigo-600 shadow-sm hover:bg-indigo-50/50 hover:border-indigo-300 transition-all cursor-pointer"
               >
                 <Sparkles class="w-4 h-4 text-indigo-500" />
-                预约 {{ upcomingRelease.version }} (8.20)
+                查看 {{ upcomingRelease.version }} 更新亮点
               </a>
             </template>
             <template v-else>
               <a 
                 href="#features" 
-                class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/60 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-white hover:border-slate-300 transition-all cursor-pointer"
+                class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/80 backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-all cursor-pointer"
               >
                 探索核心特性
               </a>
@@ -484,7 +498,7 @@
         </div>
       </div>
 
-      <!-- 仅留 LATEST 核心大版本展示 -->
+      <!-- 核心最新大版本展示 -->
       <div v-if="latestRelease" class="relative pl-8 md:pl-12">
         <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-cyan-100 border-4 border-white shadow-sm flex items-center justify-center">
           <div class="w-2 h-2 rounded-full bg-cyan-500"></div>
@@ -499,7 +513,9 @@
                 <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">Win / Mac / Linux</span>
               </div>
               <p class="text-sm font-medium text-slate-500 flex items-center gap-1.5">
-                <Calendar class="w-4 h-4" /> 开放下载时间：{{ latestRelease.date }}
+                <Calendar class="w-4 h-4" /> 
+                <span v-if="isReleaseAvailable(latestRelease)">正式上线时间：{{ latestRelease.date }}</span>
+                <span v-else>开放下载时间：{{ latestRelease.date }} 00:00 (北京时间)</span>
               </p>
             </div>
 
@@ -516,7 +532,7 @@
             </template>
             <template v-else-if="!isReleaseAvailable(latestRelease)">
               <button 
-                @click="showToast(`${latestRelease.version} 将于 8 月 20 日开放全平台下载，敬请期待！`)" 
+                @click="showToast(`${latestRelease.version} 将于 8 月 20 日 00:00 开放全平台下载，敬请期待！`)" 
                 class="shrink-0 flex items-center justify-center gap-2 rounded-full bg-slate-400 px-6 py-2.5 text-sm font-semibold text-white shadow-md cursor-not-allowed"
               >
                 <Download class="w-4 h-4" /> 敬请期待 {{ latestRelease.version }} (8.20 开放)
@@ -541,8 +557,7 @@
             </ul>
           </div>
 
-          <!-- 右下角轻量级查看 Bug 按钮（替代原有大框） -->
-          <!-- 右下角轻量级查看 Bug 按钮（无已知 Bug 时自动隐藏） -->
+          <!-- 查看 Bug 按钮 -->
           <div v-if="filteredBugs.length > 0" class="mt-8 pt-4 border-t border-cyan-200/40 flex justify-end items-center">
             <button 
               @click.stop="showBugsModal = true"
@@ -554,14 +569,14 @@
               <span class="px-1.5 py-0.2 bg-amber-50 text-amber-700 text-[10px] rounded-full font-bold border border-amber-200/60">
                 {{ filteredBugs.length }}
               </span>
-              <ArrowRight class="w-3 primary h-3 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+              <ArrowRight class="w-3 h-3 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 紧凑型多列底部 Footer -->
+    <!-- 底部 Footer -->
     <footer class="border-t border-slate-200/60 bg-white/30 backdrop-blur-lg relative z-10">
       <div class="max-w-7xl mx-auto px-6 py-16">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
@@ -644,7 +659,7 @@
       </div>
     </footer>
 
-    <!-- ================= 已知 Bug 与问题清单模态框 ================= -->
+    <!-- ================= 已知 Bug 模态框 ================= -->
     <Teleport defer to="body">
       <div 
         v-if="showBugsModal" 
@@ -790,7 +805,7 @@
                     </a>
                   </template>
                   <template v-else-if="getDownloadUrl(release, selectedPlatform) && !isReleaseAvailable(release)">
-                    <button @click="showToast(`${release.version} 尚未到开放下载时间 (8.20)，敬请期待！`)" class="text-[11px] font-bold text-slate-400 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-not-allowed">
+                    <button @click="showToast(`${release.version} 将于 8.20 00:00 开放下载，敬请期待！`)" class="text-[11px] font-bold text-slate-400 border border-slate-200 px-3 py-1 rounded bg-slate-50 transition-colors cursor-not-allowed">
                       敬请期待 (8.20)
                     </button>
                   </template>
@@ -926,7 +941,6 @@
           </header>
           
           <div class="overflow-y-auto p-6 md:p-8 space-y-8 flex-1">
-            
             <div class="space-y-2">
               <h4 class="font-bold text-slate-800 flex items-start gap-2 text-[15px]">
                 <span class="text-indigo-500 font-black">Q.</span> NexusOS 真的是完全本地运行的吗？我的数据会上传到云端吗？
@@ -971,7 +985,6 @@
                 <span class="text-slate-400 font-bold mr-1">A.</span> 论文工坊能够将您的草稿实时双向转换为标准的 LaTeX 源码。定稿后，您可以直接一键复制或导出为 `.tex` 格式文件，无缝投递至 arXiv 或具体期刊的编辑系统。
               </p>
             </div>
-
           </div>
         </div>
       </div>
@@ -989,9 +1002,9 @@
 import { ref, computed, onMounted, watch, onUnmounted } from 'vue'
 import { 
   Github, ArrowRight, Download, BookOpen, FileText, Network, Sparkles, 
-  Languages, Bot, RefreshCw, ZoomIn, ZoomOut, Paperclip, Loader2, CheckCircle2,
-  AlertCircle, Wrench, Clock,
-  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, Heart, HelpCircle, Eye,
+  Languages, Bot, RefreshCw, ZoomIn, ZoomOut, Paperclip, CheckCircle2,
+  AlertCircle,
+  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, HelpCircle, Eye,
   Monitor, Laptop, Terminal
 } from 'lucide-vue-next'
 import NexusLogo from './components/NexusLogo.vue'
@@ -1013,7 +1026,8 @@ const releaseHistory = ref([
   {
     version: 'v1.0.2',
     date: '2026-08-20',
-    releaseTime: '2026-08-20T12:00:00+00:00', // 未到期预发布版本
+    // 设定为 8月20日 00:00 (北京时间)，对应 UTC 8月19日 16:00
+    releaseTime: '2026-08-20T00:00:00+08:00',
     visibleTime: '2026-08-17T00:00:00+08:00',
     downloads: {
       windows: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe',
@@ -1030,11 +1044,10 @@ const releaseHistory = ref([
     ],
     fullNotes: [
       '<b>全平台生态破壁：</b>正式交付 <b>macOS 与 Linux 专属版本</b>，完成 WebKit/Gtk 渲染内核适配与跨平台 Node.js 环境探针。',
-      '新增全局 Token 精准统计机制，重构请求拦截器，完美支持 OpenAI/Ollama 多模型计费与界面实时反馈。',
       '全新上线 <b>AI Agent Super 模式</b>，实现从论文构思、多模态图表解析到 LaTeX 源码生成的一体化深度工作流。',
-      'UI 视觉美学大幅升级，首页仪表盘全面采用 <i>Modern Glassmorphism</i> 设计，彻底解决长期存在的深浅色模式适配问题。',
-      '修复了阅读器中 PDF 拖拽缩放可能导致文本高亮选区错位的问题。',
-      '深度优化了文献知识图谱的底层节点渲染性能，目前已支持 1000+ 引用节点时的丝滑缩放操作。'
+      '重构资产图谱体系，升级为聚光灯交互拓扑，支持毫秒级无感知切换与关系漫游。',
+      'UI 视觉美学大幅升级，首页仪表盘全面采用 <i>Modern Glassmorphism</i> 设计，彻底解决深浅色模式适配问题。',
+      '优化 LaTeX 编译管线，隐藏 Windows 后台子进程黑框，并提供独立全屏阅读视窗。'
     ]
   },
   {
@@ -1074,18 +1087,15 @@ const releaseHistory = ref([
   }
 ])
 
-// 确保声明了弹窗的开关变量
 const showBugsModal = ref(false)
 
-// 确保 bug 状态和数据已配置
 const bugStatusMap = {
   investigating: { label: '调查中', color: 'bg-amber-50 text-amber-600 border-amber-200' },
   fixing: { label: '修复中', color: 'bg-indigo-50 text-indigo-600 border-indigo-200' },
   planned: { label: '预计下版本修复', color: 'bg-blue-50 text-blue-600 border-blue-200' }
 }
 
-const currentKnownBugs = ref([
-])
+const currentKnownBugs = ref([])
 
 const filteredBugs = computed(() => {
   return currentKnownBugs.value.filter(bug => 
@@ -1095,41 +1105,35 @@ const filteredBugs = computed(() => {
 
 // 检查是否到达开放下载时间
 const isReleaseAvailable = (release) => {
-  if (!release) return false;
-  if (!release.releaseTime) return release.available;
-  return new Date() >= new Date(release.releaseTime);
+  if (!release) return false
+  if (!release.releaseTime) return release.available
+  return new Date() >= new Date(release.releaseTime)
 }
 
-// 获取指定平台下载链接
 function getDownloadUrl(release, platformId) {
-  if (!release || !release.downloads) return '';
-  return release.downloads[platformId] || '';
+  if (!release || !release.downloads) return ''
+  return release.downloads[platformId] || ''
 }
 
-// 核心版本计算：
-// 1. 判断该版本是否已经到了对用户公开展示的时间
 const isReleaseVisible = (release) => {
   if (!release) return false
-  if (!release.visibleTime) return true // 未设置则默认直接可见
+  if (!release.visibleTime) return true
   return new Date() >= new Date(release.visibleTime)
 }
 
-// 2. 对外可见的发布历史列表（用于历史弹窗和版本计算）
 const visibleReleaseHistory = computed(() => {
   return releaseHistory.value.filter(r => isReleaseVisible(r))
 })
 
-// 3. 当前对外展示的“最新版本”（如果在8.18前，latestRelease 会自动变成 v1.0.1）
 const latestRelease = computed(() => {
   return visibleReleaseHistory.value.find(r => r.isLatest) || visibleReleaseHistory.value[0] || null
 })
 
-// 4. 当前【已开放直接下载】的最新版本
 const latestAvailableRelease = computed(() => {
   return visibleReleaseHistory.value.find(r => isReleaseAvailable(r) && r.available) || null
 })
 
-// 5. 是否有待上线的预告版本（必须同时满足：已到展示期 + 尚未到正式开放下载时间）
+// 是否处于“预告期”（已展示但未到下载时间）
 const hasUpcomingRelease = computed(() => {
   return latestRelease.value && !isReleaseAvailable(latestRelease.value)
 })
@@ -1137,7 +1141,6 @@ const hasUpcomingRelease = computed(() => {
 const upcomingRelease = computed(() => {
   return hasUpcomingRelease.value ? latestRelease.value : null
 })
-
 
 // --- 状态控制 ---
 const showModal = ref(false)
@@ -1167,7 +1170,7 @@ let agentTimeout1, agentTimeout2, agentTypingTimeout = null
 let studioCharIndex = 0
 let agentCharIndex = 0
 
-// 粒子数据生成
+// 粒子生成
 const particles = Array.from({ length: 50 }, (_, i) => ({
   id: i,
   style: {
@@ -1177,11 +1180,10 @@ const particles = Array.from({ length: 50 }, (_, i) => ({
   }
 }))
 
-// 内容文本
-const studioTextRaw = "Recent advances in contrastive learning have significantly enhanced the performance of prototype networks in few-shot scenarios.\n\nIn this paper, we propose a novel framework that integrates geodesic distance modeling into the prototype learning pipeline... \n\n% Cursor 同步修改成功";
-const agentTextRaw = "\\section{Introduction}\n\nExisting metric learning methods based on Euclidean distance often distort the intrinsic manifold of features. \n\nBy leveraging Geodesic distance as extracted from the provided baseline, our method accurately captures the shortest path on the non-linear feature surface, achieving state-of-the-art results on standard benchmarks.\n\n\\begin{figure}[h]\n\\centering\n\\includegraphics{framework}\n\\end{figure}";
+const studioTextRaw = "Recent advances in contrastive learning have significantly enhanced the performance of prototype networks in few-shot scenarios.\n\nIn this paper, we propose a novel framework that integrates geodesic distance modeling into the prototype learning pipeline... \n\n% Cursor 同步修改成功"
+const agentTextRaw = "\\section{Introduction}\n\nExisting metric learning methods based on Euclidean distance often distort the intrinsic manifold of features. \n\nBy leveraging Geodesic distance as extracted from the provided baseline, our method accurately captures the shortest path on the non-linear feature surface, achieving state-of-the-art results on standard benchmarks.\n\n\\begin{figure}[h]\n\\centering\n\\includegraphics{framework}\n\\end{figure}"
 
-// 网站统计数据
+// 统计
 const visitCount = ref('...')
 const downloadCount = ref('...')
 const API_URL = 'https://www.nexusos.top/api/stats'
@@ -1218,16 +1220,16 @@ async function recordDownload() {
 }
 
 function scrollToTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 function showToast(msg) {
-  toastMsg.value = msg;
-  toastVisible.value = true;
-  clearTimeout(toastTimer);
+  toastMsg.value = msg
+  toastVisible.value = true
+  clearTimeout(toastTimer)
   toastTimer = setTimeout(() => {
-    toastVisible.value = false;
-  }, 6000);
+    toastVisible.value = false
+  }, 6000)
 }
 
 function tabBtnClass(tabId) {
@@ -1237,94 +1239,93 @@ function tabBtnClass(tabId) {
   return "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all text-slate-500 hover:bg-slate-200/50 hover:text-slate-800 border border-transparent"
 }
 
-// 模拟打字机
 function startStudioTyping() {
   if (studioCharIndex < studioTextRaw.length) {
-    const char = studioTextRaw.charAt(studioCharIndex);
-    if (char === '\n') studioTypedContent.value += '<br>';
-    else if (char === ' ') studioTypedContent.value += '&nbsp;';
-    else studioTypedContent.value += char;
-    studioCharIndex++;
-    studioTypingTimeout = setTimeout(startStudioTyping, Math.random() * 30 + 10);
+    const char = studioTextRaw.charAt(studioCharIndex)
+    if (char === '\n') studioTypedContent.value += '<br>'
+    else if (char === ' ') studioTypedContent.value += '&nbsp;'
+    else studioTypedContent.value += char
+    studioCharIndex++
+    studioTypingTimeout = setTimeout(startStudioTyping, Math.random() * 30 + 10)
   }
 }
 
 function runAgentSequence() {
-  clearTimeout(agentTimeout1); clearTimeout(agentTimeout2); clearTimeout(agentTypingTimeout);
+  clearTimeout(agentTimeout1); clearTimeout(agentTimeout2); clearTimeout(agentTypingTimeout)
   
-  agentThinkingOpacity.value = 1;
-  agentStep.value = 1;
-  agentStep1.value = '<i class="lucide-loader-2 w-4 h-4 animate-spin inline-block text-indigo-500"></i> <span class="text-indigo-600 align-middle">意图分析与文献 RAG 检索</span>';
-  agentStep2.value = '<div class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white inline-block align-middle"></div> <span class="align-middle">多智能体深度推理</span>';
-  agentStep3.value = '<div class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white inline-block align-middle"></div> <span class="align-middle">实时生成 LaTeX 源码并下发编译</span>';
+  agentThinkingOpacity.value = 1
+  agentStep.value = 1
+  agentStep1.value = '<i class="lucide-loader-2 w-4 h-4 animate-spin inline-block text-indigo-500"></i> <span class="text-indigo-600 align-middle">意图分析与文献 RAG 检索</span>'
+  agentStep2.value = '<div class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white inline-block align-middle"></div> <span class="align-middle">多智能体深度推理</span>'
+  agentStep3.value = '<div class="w-4 h-4 rounded-full border-2 border-slate-300 bg-white inline-block align-middle"></div> <span class="align-middle">实时生成 LaTeX 源码并下发编译</span>'
   
-  agentTypedContent.value = '';
-  agentPreviewClass.value = 'opacity-0 translate-y-20';
-  agentCompileOpacity.value = 0;
-  agentCharIndex = 0;
+  agentTypedContent.value = ''
+  agentPreviewClass.value = 'opacity-0 translate-y-20'
+  agentCompileOpacity.value = 0
+  agentCharIndex = 0
 
   agentTimeout1 = setTimeout(() => {
-    agentStep1.value = '<i class="lucide-check-circle-2 w-4 h-4 inline-block text-emerald-500"></i> <span class="text-emerald-600 font-bold align-middle">RAG 知识库提取完毕</span>';
-    agentStep.value = 2;
-    agentStep2.value = '<i class="lucide-loader-2 w-4 h-4 animate-spin inline-block text-indigo-500"></i> <span class="text-indigo-600 align-middle">多智能体深度推理中...</span>';
+    agentStep1.value = '<i class="lucide-check-circle-2 w-4 h-4 inline-block text-emerald-500"></i> <span class="text-emerald-600 font-bold align-middle">RAG 知识库提取完毕</span>'
+    agentStep.value = 2
+    agentStep2.value = '<i class="lucide-loader-2 w-4 h-4 animate-spin inline-block text-indigo-500"></i> <span class="text-indigo-600 align-middle">多智能体深度推理中...</span>'
     
     agentTimeout2 = setTimeout(() => {
-      agentStep2.value = '<i class="lucide-check-circle-2 w-4 h-4 inline-block text-emerald-500"></i> <span class="text-emerald-600 font-bold align-middle">多重论证逻辑通过</span>';
-      agentStep.value = 3;
-      agentStep3.value = '<i class="lucide-loader-2 w-4 h-4 animate-spin inline-block text-indigo-500"></i> <span class="text-indigo-600 align-middle">源码重写中...</span>';
+      agentStep2.value = '<i class="lucide-check-circle-2 w-4 h-4 inline-block text-emerald-500"></i> <span class="text-emerald-600 font-bold align-middle">多重论证逻辑通过</span>'
+      agentStep.value = 3
+      agentStep3.value = '<i class="lucide-loader-2 w-4 h-4 animate-spin inline-block text-indigo-500"></i> <span class="text-indigo-600 align-middle">源码重写中...</span>'
       
-      startAgentTyping();
-    }, 2000);
-  }, 3000);
+      startAgentTyping()
+    }, 2000)
+  }, 3000)
 }
 
 function startAgentTyping() {
   if (agentCharIndex < agentTextRaw.length) {
-    const char = agentTextRaw.charAt(agentCharIndex);
-    if (char === '\n') agentTypedContent.value += '<br>';
-    else if (char === ' ') agentTypedContent.value += '&nbsp;';
-    else agentTypedContent.value += char;
-    agentCharIndex++;
-    agentTypingTimeout = setTimeout(startAgentTyping, Math.random() * 15 + 5);
+    const char = agentTextRaw.charAt(agentCharIndex)
+    if (char === '\n') agentTypedContent.value += '<br>'
+    else if (char === ' ') agentTypedContent.value += '&nbsp;'
+    else agentTypedContent.value += char
+    agentCharIndex++
+    agentTypingTimeout = setTimeout(startAgentTyping, Math.random() * 15 + 5)
   } else {
-    agentStep3.value = '<i class="lucide-check-circle-2 w-4 h-4 inline-block text-emerald-500"></i> <span class="text-emerald-600 font-bold align-middle">编译下发成功</span>';
-    agentCompileOpacity.value = 1;
-    agentPreviewClass.value = 'opacity-100 translate-y-0';
+    agentStep3.value = '<i class="lucide-check-circle-2 w-4 h-4 inline-block text-emerald-500"></i> <span class="text-emerald-600 font-bold align-middle">编译下发成功</span>'
+    agentCompileOpacity.value = 1
+    agentPreviewClass.value = 'opacity-100 translate-y-0'
   }
 }
 
 watch(activeTab, (newTab) => {
   if (newTab === 'studio') {
-    clearTimeout(studioTypingTimeout);
-    studioCharIndex = 0;
-    studioTypedContent.value = '';
-    startStudioTyping();
+    clearTimeout(studioTypingTimeout)
+    studioCharIndex = 0
+    studioTypedContent.value = ''
+    startStudioTyping()
   }
   if (newTab === 'agent') {
-    runAgentSequence();
+    runAgentSequence()
   }
 })
 
-let observer = null;
+let observer = null
 onMounted(() => {
   recordVisit()
   observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        mockupVisible.value = true;
-        observer.unobserve(entry.target);
+        mockupVisible.value = true
+        observer.unobserve(entry.target)
       }
-    });
-  }, { threshold: 0.15 });
+    })
+  }, { threshold: 0.15 })
   
-  if(mockupSection.value) {
-    observer.observe(mockupSection.value);
+  if (mockupSection.value) {
+    observer.observe(mockupSection.value)
   }
 })
 
 onUnmounted(() => {
-  if(observer && mockupSection.value) {
-     observer.unobserve(mockupSection.value);
+  if (observer && mockupSection.value) {
+    observer.unobserve(mockupSection.value)
   }
 })
 </script>
