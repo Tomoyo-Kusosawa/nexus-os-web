@@ -82,7 +82,7 @@
           <!-- 双轨下载与行动按钮组 -->
           <div class="animate-fade-up-3 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
             
-            <!-- 1. 立即下载按钮 (始终为当前平台最新可用版本) -->
+            <!-- 1. 立即下载按钮 -->
             <div class="relative group w-full sm:w-auto">
               <div class="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-indigo-500 rounded-full blur opacity-0 group-hover:opacity-100 transition duration-300"></div>
               
@@ -540,6 +540,23 @@
               </li>
             </ul>
           </div>
+
+          <!-- 右下角轻量级查看 Bug 按钮（替代原有大框） -->
+          <!-- 右下角轻量级查看 Bug 按钮（无已知 Bug 时自动隐藏） -->
+          <div v-if="filteredBugs.length > 0" class="mt-8 pt-4 border-t border-cyan-200/40 flex justify-end items-center">
+            <button 
+              @click.stop="showBugsModal = true"
+              type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/90 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-indigo-600 hover:border-indigo-200 transition-all cursor-pointer group"
+            >
+              <AlertCircle class="w-3.5 h-3.5 text-amber-500 group-hover:scale-110 transition-transform" />
+              <span>查看 {{ getPlatformName(selectedPlatform) }} 已知 Bug</span>
+              <span class="px-1.5 py-0.2 bg-amber-50 text-amber-700 text-[10px] rounded-full font-bold border border-amber-200/60">
+                {{ filteredBugs.length }}
+              </span>
+              <ArrowRight class="w-3 primary h-3 text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 transition-all" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -567,6 +584,14 @@
             <ul class="space-y-3.5 text-sm text-slate-500">
               <li>
                 <a href="https://github.com/Tomoyo-Kusosawa/Nexus/issues" target="_blank" class="hover:text-indigo-600 transition-colors">Bug 报告与建议</a>
+              </li>
+              <li>
+                <button @click.stop="showBugsModal = true" type="button" class="hover:text-indigo-600 transition-colors text-left flex items-center gap-1.5 group cursor-pointer">
+                  <span>已知 Bug 清单</span>
+                  <span class="px-1.5 py-0.5 text-[9px] bg-amber-50 text-amber-600 border border-amber-200 rounded-full font-bold group-hover:bg-amber-100 transition-colors">
+                    {{ currentKnownBugs.length }}
+                  </span>
+                </button>
               </li>
               <li>
                 <a href="mailto:support@nexusos.top" class="hover:text-indigo-600 transition-colors">联系我们 (Email)</a>
@@ -619,10 +644,108 @@
       </div>
     </footer>
 
+    <!-- ================= 已知 Bug 与问题清单模态框 ================= -->
+    <Teleport defer to="body">
+      <div 
+        v-if="showBugsModal" 
+        class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300"
+        @click.self="showBugsModal = false"
+      >
+        <div class="bg-white rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[85vh] scale-100" @click.stop>
+          <header class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl shrink-0">
+            <div class="flex items-center gap-3">
+              <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                <AlertCircle class="w-5 h-5 text-amber-500" /> 已知 Bug 与平台问题清单
+              </h3>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <div class="p-0.5 bg-slate-100 rounded-lg flex items-center border border-slate-200 text-[11px]">
+                <button 
+                  v-for="plat in platforms" 
+                  :key="plat.id"
+                  @click="selectedPlatform = plat.id"
+                  :class="[
+                    'px-2.5 py-1 rounded-md font-semibold transition-all flex items-center gap-1',
+                    selectedPlatform === plat.id ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                  ]"
+                >
+                  <component :is="plat.icon" class="w-3 h-3" />
+                  {{ plat.name }}
+                </button>
+              </div>
+              <button 
+                type="button"
+                @click.stop="showBugsModal = false" 
+                class="p-2 bg-white border border-slate-200 hover:bg-slate-100 rounded-md text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+              >
+                <X class="w-4 h-4" />
+              </button>
+            </div>
+          </header>
+          
+          <div class="overflow-y-auto p-6 space-y-4 flex-1">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
+              <div>
+                当前正查看 <b>{{ getPlatformName(selectedPlatform) }}</b> 端的已知问题。若您遇到未列出的异常，欢迎向我们反馈。
+              </div>
+              <a 
+                href="https://github.com/Tomoyo-Kusosawa/Nexus/issues/new" 
+                target="_blank" 
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+              >
+                <Github class="w-3.5 h-3.5" /> 提交新 Issue
+              </a>
+            </div>
+
+            <div v-if="filteredBugs.length > 0" class="space-y-3 pt-2">
+              <div 
+                v-for="bug in filteredBugs" 
+                :key="bug.id"
+                class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:border-slate-300 transition-colors"
+              >
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-mono text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">#{{ bug.id }}</span>
+                    <h4 class="font-bold text-slate-800 text-sm">{{ bug.title }}</h4>
+                    <span class="text-[10px] text-slate-400 font-mono">影响版本: {{ bug.version }}</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[10px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded font-medium">
+                      平台: {{ bug.platforms.includes('all') ? '全平台' : bug.platforms.join(' / ') }}
+                    </span>
+                    <span :class="['px-2 py-0.5 rounded text-[10px] font-bold border', bugStatusMap[bug.status]?.color || 'bg-slate-50 text-slate-600 border-slate-200']">
+                      {{ bugStatusMap[bug.status]?.label || bug.status }}
+                    </span>
+                  </div>
+                </div>
+
+                <div v-if="bug.workaround" class="mt-3 p-3 bg-amber-50/50 border border-amber-100 rounded-lg text-xs text-amber-900 leading-relaxed font-mono">
+                  <div class="font-sans font-bold text-amber-700 mb-1 flex items-center gap-1">
+                    💡 暂行规避方案 / Workaround:
+                  </div>
+                  {{ bug.workaround }}
+                </div>
+              </div>
+            </div>
+
+            <div v-else class="text-center py-12 text-slate-400 text-sm">
+              <CheckCircle2 class="w-8 h-8 text-emerald-500 mx-auto mb-2 opacity-80" />
+              当前平台上暂无记录的未解决核心 Bug。
+            </div>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+
     <!-- ================= 历史版本模态框 ================= -->
     <Teleport defer to="body">
-      <div v-if="showModal" class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
-        <div class="bg-white rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[80vh] scale-100">
+      <div 
+        v-if="showModal" 
+        class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300"
+        @click.self="showModal = false"
+      >
+        <div class="bg-white rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[80vh] scale-100" @click.stop>
           <header class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl shrink-0">
             <div class="flex items-center gap-3">
               <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2"><History class="w-5 h-5 text-indigo-500" /> 所有历史版本公告</h3>
@@ -647,7 +770,7 @@
           </header>
           
           <div class="overflow-y-auto p-6 space-y-8 flex-1">
-            <div v-for="release in releaseHistory" :key="release.version" class="border-l-2 border-slate-200 pl-6 relative">
+            <div v-for="release in visibleReleaseHistory" :key="release.version" class="border-l-2 border-slate-200 pl-6 relative">
               <div class="absolute -left-[5px] top-1 w-2 h-2 rounded-full" 
                    :class="release.isLatest ? 'bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.6)]' : 'bg-slate-300'"></div>
               
@@ -693,8 +816,12 @@
 
     <!-- ================= 隐私政策与 EULA 模态框 ================= -->
     <Teleport defer to="body">
-      <div v-if="showPrivacyModal" class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
-        <div class="bg-white rounded-2xl w-full max-w-3xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[85vh] scale-100">
+      <div 
+        v-if="showPrivacyModal" 
+        class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300"
+        @click.self="showPrivacyModal = false"
+      >
+        <div class="bg-white rounded-2xl w-full max-w-3xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[85vh] scale-100" @click.stop>
           <header class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl shrink-0">
             <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2"><ShieldCheck class="w-5 h-5 text-emerald-500" /> NexusOS 用户许可协议与隐私政策</h3>
             <button @click="showPrivacyModal = false" class="p-2 bg-white border border-slate-200 hover:bg-slate-100 rounded-md text-slate-500 transition-colors"><X class="w-4 h-4" /></button>
@@ -787,8 +914,12 @@
 
     <!-- ================= 常见问题 (FAQ) 模态框 ================= -->
     <Teleport defer to="body">
-      <div v-if="showFaqModal" class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
-        <div class="bg-white rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[85vh] scale-100">
+      <div 
+        v-if="showFaqModal" 
+        class="fixed inset-0 z-[100] bg-slate-950/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300"
+        @click.self="showFaqModal = false"
+      >
+        <div class="bg-white rounded-2xl w-full max-w-2xl flex flex-col shadow-2xl transform transition-transform duration-300 max-h-[85vh] scale-100" @click.stop>
           <header class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 rounded-t-2xl shrink-0">
             <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2"><HelpCircle class="w-5 h-5 text-indigo-500" /> 常见问题与解答 (FAQ)</h3>
             <button @click="showFaqModal = false" class="p-2 bg-white border border-slate-200 hover:bg-slate-100 rounded-md text-slate-500 transition-colors"><X class="w-4 h-4" /></button>
@@ -859,6 +990,7 @@ import { ref, computed, onMounted, watch, onUnmounted } from 'vue'
 import { 
   Github, ArrowRight, Download, BookOpen, FileText, Network, Sparkles, 
   Languages, Bot, RefreshCw, ZoomIn, ZoomOut, Paperclip, Loader2, CheckCircle2,
+  AlertCircle, Wrench, Clock,
   Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, Heart, HelpCircle, Eye,
   Monitor, Laptop, Terminal
 } from 'lucide-vue-next'
@@ -882,6 +1014,7 @@ const releaseHistory = ref([
     version: 'v1.0.2',
     date: '2026-08-20',
     releaseTime: '2026-08-20T12:00:00+08:00', // 未到期预发布版本
+    visibleTime: '2026-08-17T00:00:00+08:00',
     downloads: {
       windows: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe',
       macos: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2_macOS.dmg',
@@ -941,6 +1074,33 @@ const releaseHistory = ref([
   }
 ])
 
+// 确保声明了弹窗的开关变量
+const showBugsModal = ref(false)
+
+// 确保 bug 状态和数据已配置
+const bugStatusMap = {
+  investigating: { label: '调查中', color: 'bg-amber-50 text-amber-600 border-amber-200' },
+  fixing: { label: '修复中', color: 'bg-indigo-50 text-indigo-600 border-indigo-200' },
+  planned: { label: '预计下版本修复', color: 'bg-blue-50 text-blue-600 border-blue-200' }
+}
+
+const currentKnownBugs = ref([
+  {
+    id: 'BUG-10201',
+    platforms: ['macos', 'linux'],
+    title: 'macOS / Linux 端版本号误标为 1.0.3 并误报“有新版本可下载”',
+    workaround: '当前已是 v1.0.2 最新版，请忽略软件内的更新弹窗提示，不影响正常使用，将在下个构建包修复版本号字符串。',
+    status: 'planned',
+    version: 'v1.0.2'
+  }
+])
+
+const filteredBugs = computed(() => {
+  return currentKnownBugs.value.filter(bug => 
+    bug.platforms.includes('all') || bug.platforms.includes(selectedPlatform.value)
+  )
+})
+
 // 检查是否到达开放下载时间
 const isReleaseAvailable = (release) => {
   if (!release) return false;
@@ -955,17 +1115,29 @@ function getDownloadUrl(release, platformId) {
 }
 
 // 核心版本计算：
-// 1. 最新版本（包含预告）
+// 1. 判断该版本是否已经到了对用户公开展示的时间
+const isReleaseVisible = (release) => {
+  if (!release) return false
+  if (!release.visibleTime) return true // 未设置则默认直接可见
+  return new Date() >= new Date(release.visibleTime)
+}
+
+// 2. 对外可见的发布历史列表（用于历史弹窗和版本计算）
+const visibleReleaseHistory = computed(() => {
+  return releaseHistory.value.filter(r => isReleaseVisible(r))
+})
+
+// 3. 当前对外展示的“最新版本”（如果在8.18前，latestRelease 会自动变成 v1.0.1）
 const latestRelease = computed(() => {
-  return releaseHistory.value.find(r => r.isLatest) || releaseHistory.value[0]
+  return visibleReleaseHistory.value.find(r => r.isLatest) || visibleReleaseHistory.value[0] || null
 })
 
-// 2. 当前【已开放直接下载】的最新稳定版 (如 1.0.1)
+// 4. 当前【已开放直接下载】的最新版本
 const latestAvailableRelease = computed(() => {
-  return releaseHistory.value.find(r => isReleaseAvailable(r) && r.available) || null
+  return visibleReleaseHistory.value.find(r => isReleaseAvailable(r) && r.available) || null
 })
 
-// 3. 是否存在尚未到期的预告新版本 (如 1.0.2)
+// 5. 是否有待上线的预告版本（必须同时满足：已到展示期 + 尚未到正式开放下载时间）
 const hasUpcomingRelease = computed(() => {
   return latestRelease.value && !isReleaseAvailable(latestRelease.value)
 })
@@ -973,6 +1145,7 @@ const hasUpcomingRelease = computed(() => {
 const upcomingRelease = computed(() => {
   return hasUpcomingRelease.value ? latestRelease.value : null
 })
+
 
 // --- 状态控制 ---
 const showModal = ref(false)
