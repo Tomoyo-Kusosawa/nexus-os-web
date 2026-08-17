@@ -1013,20 +1013,20 @@ const releaseHistory = ref([
   {
     version: 'v1.0.2',
     date: '2026-08-20',
-    releaseTime: '2026-08-20T12:00:00+08:00', // 未到期预发布版本
+    releaseTime: '2026-08-20T12:00:00+00:00', // 未到期预发布版本
     visibleTime: '2026-08-17T00:00:00+08:00',
     downloads: {
       windows: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2.exe',
       macos: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2_macOS.dmg',
-      linux: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2_Linux.tar.gz'
+      linux: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2_Linux.tar.xz'
     },
     isLatest: true,
     available: true,
     highlights: [
-      '<b>全新三端原生支持：</b>全面适配 macOS (DMG) 与 Linux (x64) 桌面生态，具备完整的跨平台代码沙箱。',
-      '<b>全局 Token 精准统计：</b>重构拦截器，支持多模型计费与实时动态呼吸进度条反馈。',
-      '<b>AI Agent Super 模式：</b>新增 Super 模式，支持一体化生成学术期刊论文。',
-      '<b>UI 美学大幅升级：</b>首页仪表盘全面采用 Modern Glassmorphism 设计，解决深浅色模式适配问题。'
+      '<b>全平台多架构深度适配：</b>原生支持 Windows、macOS 与 Linux 桌面环境，构建轻量级本地物理隔离沙箱。',
+      '<b>Super Agent 自动化论文工坊：</b>搭载自主学术写作智能体，实现多源文献 RAG 检索、公式定理推导到标准 LaTeX 论文工程的全流程编排。',
+      '<b>动态可插拔科研技能生态：</b>支持通过 GitHub 一键拉取与热插拔专业学术 Agent 技能，灵活拓展前沿领域科研工作流。',
+      '<b>流式全景拓扑与交互重塑：</b>引入全景聚光灯网络拓扑与自适应视窗，带来更清晰、沉浸的科研资产管理体验。'
     ],
     fullNotes: [
       '<b>全平台生态破壁：</b>正式交付 <b>macOS 与 Linux 专属版本</b>，完成 WebKit/Gtk 渲染内核适配与跨平台 Node.js 环境探针。',
@@ -1085,14 +1085,6 @@ const bugStatusMap = {
 }
 
 const currentKnownBugs = ref([
-  {
-    id: 'BUG-10201',
-    platforms: ['macos', 'linux'],
-    title: 'macOS / Linux 端版本号误标为 1.0.3 并误报“有新版本可下载”',
-    workaround: '当前已是 v1.0.2 最新版，请忽略软件内的更新弹窗提示，不影响正常使用，将在下个构建包修复版本号字符串。',
-    status: 'planned',
-    version: 'v1.0.2'
-  }
 ])
 
 const filteredBugs = computed(() => {
