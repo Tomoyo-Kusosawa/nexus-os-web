@@ -1,0 +1,190 @@
+{
+  "nav": {
+    "getLatest": "獲取最新版"
+  },
+  "hero": {
+    "upcomingReleaseNotice": "NexusOS {version} 跨平台新版將於 8.20 開放下載",
+    "releasedNotice": "✨ NexusOS {version} 跨平台正式版現已全面上線！",
+    "title": "重塑您的學術生產力",
+    "subtitle": "告別工具碎片，一站式打造跨平台、私密、高效的本地化科研避風港。",
+    "downloadNow": "立即下載 {platform} 版",
+    "reserveNow": "預約 {platform} 版 (8.20)",
+    "viewHighlights": "查看 {version} 更新亮點",
+    "exploreFeatures": "探索核心特性",
+    "reservationToast": "{platform} 版將於 8.20 開放下載！"
+  },
+  "mockup": {
+    "title": "NexusOS - 學術研究工作站",
+    "featureShowcase": "Feature Showcase",
+    "tabs": {
+      "reader": "AI 聚合閱讀器",
+      "studio": "LaTeX 論文工坊",
+      "graph": "知識圖譜",
+      "agent": "Super Agent"
+    },
+    "reader": {
+      "translateBtn": "翻譯",
+      "summarizeBtn": "總結",
+      "explainBtn": "解釋",
+      "sidebarTitle": "Agent 側邊欄",
+      "deepTranslationTitle": "精讀翻譯 (DeepSeek)",
+      "deepTranslationContent": "為了解決這一局限性，我們提出了一種集成了<b>測地線距離 (Geodesic Distance)</b> 的自適應通用原型網路（AGPN）。",
+      "conceptExtensionTitle": "概念延展解析",
+      "conceptExtensionContent": "測地線距離常用於流形學習，與歐式距離相比，它能更真實地反映高維曲面上的兩點最短路徑。"
+    },
+    "studio": {
+      "aiWriting": "AI Copilot 撰寫中...",
+      "renderSuccess": "PDF 實時渲染成功"
+    },
+    "graph": {
+      "targetPaper": "Target Paper",
+      "agpnPaper": "AGPN 測地線原型網路",
+      "manifoldTopology": "流形拓撲 (Manifold Topology)",
+      "fewShot": "少樣本學習 (Few-Shot)",
+      "metaLearning": "元學習綜述 (Meta-Learning)",
+      "contrastiveLoss": "對比損失 (Contrastive Loss)",
+      "citedFrom": "引自: Snell et al. (2017)",
+      "expBaseline": "實驗 Baseline: ResNet-12",
+      "dataset": "數據集: miniImageNet",
+      "annotation": "我的批註: 距離度量改進",
+      "graphDensity": "Graph Density",
+      "nodes": "{count} Nodes",
+      "edges": "{count} Edges",
+      "autoLayoutCluster": "自動佈局聚類"
+    },
+    "agent": {
+      "userPrompt": "請基於上傳的兩篇核心文獻，深度總結“測地線距離”的數學優勢，並直接為我生成一段符合 CVPR 排版格式的 LaTeX 引言代碼。",
+      "agentStatus": "Super Agent 自治執行中...",
+      "autoPilot": "Auto-Pilot",
+      "compileSuccess": "編譯無誤",
+      "preview": "Preview",
+      "geodesicModel": "Geodesic\nModel"
+    }
+  },
+  "features": {
+    "title": "重新定義科研工具鏈",
+    "subtitle": "拋棄在數十個軟體間來回切換的枯燥，我們為您提供了一體化解法。",
+    "aiHub": {
+      "title": "多模型全局 AI 中樞",
+      "desc": "無縫接入 Ollama、DeepSeek 與 OpenAI。一次配置，全系統生效。從代碼沙箱到全文翻譯，它無處不在。"
+    },
+    "isolation": {
+      "title": "本地物理隔離",
+      "desc": "您的資料庫和絕密論文完全保留在本地設備上，保護核心學術資產。"
+    },
+    "graph": {
+      "title": "文獻知識圖譜",
+      "desc": "基於引用的可視化節點關係，在紛繁複雜的文獻中瞬間找到核心主幹。"
+    },
+    "studio": {
+      "title": "Cursor 級雙向 LaTeX 論文工坊",
+      "desc": "所見即所得的富文本，與底層嚴謹的 LaTeX 編譯系統實時握手。拖拽即可排版，還能讓 AI 根據模板自動調整宏包。"
+    }
+  },
+  "releases": {
+    "title": "發行日誌",
+    "subtitle": "獲取 NexusOS 的最新核心架構版本，提供全平台原生支持。",
+    "history": "歷史版本",
+    "latestBadge": "LATEST",
+    "coreUpdate": "{version} 跨平台核心更新",
+    "platformsBadge": "Win / Mac / Linux",
+    "releasedDate": "正式上線時間：{date}",
+    "upcomingDate": "開放下載時間：{date} 00:00 (北京時間)",
+    "downloadPlatform": "下載 {version} ({platform})",
+    "stayTuned": "敬請期待 {version} (8.20 開放)",
+    "noPackage": "暫無該平台安裝包",
+    "stayTunedToast": "{version} 將於 8 月 20 日 04:00  開放下載，敬請期待！",
+    "noPackageToast": "當前版本未提供 {platform} 安裝包",
+    "viewKnownBugs": "查看 {platform} 已知 Bug"
+  },
+  "footer": {
+    "brandDesc": "重塑您的學術生產力。<br>告別工具碎片，一站式打造私密、高效的本地化科研避風港。",
+    "copyright": "© 2026 NexusOS. Crafted for Researchers.",
+    "community": {
+      "title": "社區與反饋",
+      "issues": "Bug 報告與建議",
+      "bugsList": "已知 Bug 清單",
+      "contact": "聯繫我們 (Email)"
+    },
+    "support": {
+      "title": "支持與資源",
+      "pr": "成為貢獻者 (PR)",
+      "faq": "常見問題 (FAQ)"
+    },
+    "legal": {
+      "title": "法律與聲明",
+      "privacy": "隱私政策 & EULA",
+      "isolationBadge": "100% 核心數據本地隔離",
+      "views": "瀏覽量:",
+      "downloads": "下載量:"
+    }
+  },
+  "bugsModal": {
+    "title": "已知 Bug 與平台問題清單",
+    "currentPlatformTip": "當前正查看 <b>{platform}</b> 端的已知問題。若您遇到未列出的異常，歡迎向我們反饋。",
+    "submitIssue": "提交新 Issue",
+    "affectedVersion": "影響版本: {version}",
+    "platformLabel": "平台: {platform}",
+    "allPlatforms": "全平台",
+    "workaroundTitle": "💡 暫行規避方案 / Workaround:",
+    "empty": "當前平台上暫無記錄的未解決核心 Bug。"
+  },
+  "historyModal": {
+    "title": "所有歷史版本公告",
+    "downloadPkg": "下載 {platform} 包",
+    "stayTunedBtn": "敬請期待 (8.20)",
+    "archived": "已歸檔",
+    "noPkg": "無該平台包",
+    "stayTunedToast": "{version} 將於 8 月 20 日 04:00  開放下載，敬請期待！",
+    "archivedToast": "該版本僅提供 Windows 版本或安裝包已歸檔"
+  },
+  "privacyModal": {
+    "title": "NexusOS 用戶許可協議與隱私政策",
+    "intro": "歡迎使用 NexusOS 個人科研學習工作區（以下簡稱“本軟體”）。在安裝、複製或使用本軟體之前，請務必仔細閱讀本《用戶許可協議》（以下簡稱“本協議”）。<br><strong class=\"text-slate-800\">重要提示：</strong>您一旦安裝、複製或以任何方式使用本軟體，即表示您已充分閱讀、完全理解並無條件接受本協議的所有條款。如果您不同意本協議的任何條款，請立即停止安裝並徹底刪除本軟體。",
+    "s1Title": "1. 授權許可與使用限制",
+    "s1p1": "<strong class=\"text-slate-700\">許可範圍：</strong>本軟體按“原樣”與“可用狀態”提供。開發者授予您一項個人的、非排他性的、不可轉讓的、有限的使用許可，僅限於個人科研、學習及學術管理等合法用途。",
+    "s1p2": "<strong class=\"text-slate-700\">行為限制：</strong>您不得對本軟體進行逆向工程、反編譯或反彙編；不得修改、篡改本軟體的核心代碼或繞過其安全機制；不得將本軟體用於商業牟利、非法分發或任何違反法律法規的用途。",
+    "s1p3": "<strong class=\"text-slate-700\">高危用途禁止：</strong>本軟體並非為需要極高安全性的環境（如醫療急救、核設施、航空導航等）設計。因在此類環境中使用本軟體造成的任何後果，開發者概不負責。",
+    "s2Title": "2. 數據安全與絕對免責",
+    "s2p1": "<strong class=\"text-slate-700\">本地架構聲明：</strong>本軟體為純本地化架構，核心數據（如 PDF 文獻、資料庫、快取）存儲於您的設備本地硬碟。本軟體不會主動備份您的數據至雲端。",
+    "s2p2": "<strong class=\"text-slate-700\">數據滅失風險：</strong>受限於作業系統、第三方安全軟體、硬體故障或計算機病毒（如勒索軟體），開發者不對任何形式的數據洩露、損壞、格式化或丟失承擔任何直接或間接責任。 您負有完全的、定期的自行備份義務。",
+    "s2p3": "<strong class=\"text-slate-700\">零遙測聲明：</strong>本軟體未內置主動竊取或上傳用戶數據的後門。但對於因系統底層機制、第三方輸入法、剪貼板監控工具或網路代理軟體造成的數據外洩，開發者概不負責。",
+    "s3Title": "3. 硬體損耗與性能免責",
+    "s3p1": "<strong class=\"text-slate-700\">性能佔用：</strong>本軟體的某些功能（如大規模 PDF 渲染、LaTeX 本地實時編譯、調用本地大模型等）可能會高強度佔用您的 CPU、GPU 或記憶體。",
+    "s3p2": "<strong class=\"text-slate-700\">硬體免責：</strong>開發者不對因運行本軟體導致的設備過熱、當機、電池加速老化、硬體損耗或任何物理損壞承擔任何責任。",
+    "s4Title": "4. 第三方 API、AI 服務與網路合規",
+    "s4p1": "<strong class=\"text-slate-700\">密鑰自帶：</strong>本軟體支持接入第三方人工智慧服務（如 OpenAI、DeepSeek 等）。您必須自行提供並保管 API Key。因配置錯誤、密鑰洩露或代碼被惡意篡改導致的任何巨額 Token 消耗及計費，由您全額自行承擔。",
+    "s4p2": "<strong class=\"text-slate-700\">AI 輸出免責：</strong>開發者對第三方 AI 模型生成的回答之準確性、合法性、不侵權性、邏輯性及可用性不提供任何形式的擔保，不對“AI 幻覺（Hallucination）”引發的任何後果負責。",
+    "s4p3": "<strong class=\"text-slate-700\">網路環境合規：</strong>在使用需跨國連接的 API 時，您必須自行確保您的網路訪問行為符合您所在國家或地區的法律法規。因違規聯網導致的封號、法律制裁或行政處罰，開發者概不負責。",
+    "s5Title": "5. 學術誠信與風險自擔",
+    "s5Intro": "本軟體提供的 AI 翻譯、潤色、總結、盲審模擬、代碼映射及排版工坊（含 Beta 功能）等僅為輔助工具。您在此承諾並知悉：",
+    "s5p1": "<strong class=\"text-slate-700\">獨立審查義務：</strong>您必須對本軟體及 AI 生成的任何學術內容進行嚴格的獨立審查與事實核查。",
+    "s5p2": "<strong class=\"text-slate-700\">學術後果自負：</strong>對於因依賴本軟體或 AI 輔助功能導致的任何學術錯誤、數據造假指控、學術不端、查重違規、侵犯版權、被期刊拒稿、學位被撤銷、職業生涯中斷或學術聲譽受損，開發者在任何情況、任何司法管轄區下均不承擔任何連帶責任。",
+    "s6Title": "6. 絕對免責條款與責任上限",
+    "s6p1": "<strong class=\"text-slate-700\">放棄所有明示或暗示的擔保：</strong>開發者明確拒絕提供任何形式的擔保，包括但不限於適銷性、針對特定用途的適用性、無侵權性、抗攻擊性以及無 Bug、無中斷運行的暗示擔保。",
+    "s6p2": "<strong class=\"text-slate-700\">拒絕任何間接損害賠償：</strong>在適用法律允許的最大範圍內，開發者在任何情況下均不對由於使用、無法使用或濫用本軟體引起的任何直接的、間接的、特殊的、懲罰性的、附帶的或後果性的損害負責。",
+    "s6p3": "<strong class=\"text-slate-700\">責任上限：</strong>無論因何種原因，開發者對您承擔的全部累計最高法定賠償責任僅為人民幣零元（￥0.00）。",
+    "s7Title": "7. 用戶的補償義務",
+    "s7Desc": "若因您違反本協議、濫用本軟體、侵犯第三方知識產權或違反適用法律，導致任何第三方對開發者（或其團隊成員）提出索賠、訴訟或行政處罰，您同意全額賠償開發者因此遭受的所有損失（包括但不限於賠償金、罰款、合理的律師費及訴訟費），並為開發者進行辯護。",
+    "s8Title": "8. 效力存續與爭議解決",
+    "s8p1": "<strong class=\"text-slate-700\">終止：</strong>若您違反本協議任何條款，本授權許可立即終止，您必須立即銷毀本軟體的所有副本。",
+    "s8p2": "<strong class=\"text-slate-700\">可分性：</strong>如果本協議的任何條款被具管轄權的法院裁定為無效或不可執行，該條款將被視為在最接近原意的範圍內被修改並執行，本協議的其餘條款將繼續完全有效。",
+    "s8p3": "<strong class=\"text-slate-700\">爭議解決：</strong>如因本軟體引發任何爭議，您不可撤銷地同意放棄提起或參與任何形式的集體訴訟的權利。",
+    "thank": "感謝您信任並使用 NexusOS。",
+    "wish": "科研道路漫長，願本工具能為您分擔些許重負。",
+    "agreeBtn": "我已經閱讀並知曉"
+  },
+  "faqModal": {
+    "title": "常見問題與解答 (FAQ)",
+    "q1": "NexusOS 真的是完全本地運行的嗎？我的數據會上傳到雲端嗎？",
+    "a1": "是的。NexusOS 採用純本地架構，所有您的 PDF 文獻、筆記記錄和工作區資料庫均保存在您的本地硬碟中，沒有任何主動上傳機制。您可以完全斷網使用（除聯網檢索和雲端 AI 功能外）。",
+    "q2": "如何配置 AI 助手？支持哪些大模型？",
+    "a2": "在軟體的“設置 - 全局 AI 配置中心”中，您可以填入您購買或部署的 API Key 與 Base URL。目前原生支持 OpenAI、DeepSeek 等標準的對話接口，同時也完美支持使用 Ollama 部署的純本地離線大模型。",
+    "q3": "支持多台電腦之間的數據同步嗎？",
+    "a3": "由於物理隔離的安全設定，NexusOS 目前不提供官方雲同步服務。但您可以將工作區目錄（包含 SQLite 資料庫文件和 PDF 文件夾）存放在堅果雲、OneDrive 等第三方網盤的同步文件夾中，從而實現多端漫遊。",
+    "q4": "為什麼導入的大型 PDF 有時解析會比較慢？",
+    "a4": "為了保證數據絕對不離線，我們使用了前端本地的解析引擎。如果您導入的 PDF 包含極多高清圖片或掃描版複雜公式，系統需要分配更多本地 CPU 資源進行渲染。",
+    "q5": "論文工坊 (Paper Studio) 導出的格式是什麼？",
+    "a5": "論文工坊能夠將您的草稿實時雙向轉換為標準的 LaTeX 源碼。定稿後，您可以直接一鍵複製或導出為 `.tex` 格式文件，無縫投遞至 arXiv 或具體期刊的編輯系統。"
+  }
+}

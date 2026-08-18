@@ -1,0 +1,190 @@
+{
+  "nav": {
+    "getLatest": "Get Latest Version"
+  },
+  "hero": {
+    "upcomingReleaseNotice": "NexusOS {version} cross-platform release will be available for download on Aug 20",
+    "releasedNotice": "✨ NexusOS {version} cross-platform official release is now available!",
+    "title": "Reshape Your Academic Productivity",
+    "subtitle": "Say goodbye to fragmented tools and enjoy a cross-platform, private, and efficient local research haven.",
+    "downloadNow": "Download for {platform}",
+    "reserveNow": "Reserve {platform} (8.20)",
+    "viewHighlights": "View {version} Highlights",
+    "exploreFeatures": "Explore Core Features",
+    "reservationToast": "{platform} version will be available for download on Aug 20!"
+  },
+  "mockup": {
+    "title": "NexusOS - Academic Research Workstation",
+    "featureShowcase": "Feature Showcase",
+    "tabs": {
+      "reader": "AI Reader",
+      "studio": "LaTeX Studio",
+      "graph": "Knowledge Graph",
+      "agent": "Super Agent"
+    },
+    "reader": {
+      "translateBtn": "Translate",
+      "summarizeBtn": "Summarize",
+      "explainBtn": "Explain",
+      "sidebarTitle": "Agent Sidebar",
+      "deepTranslationTitle": "Deep Translation (DeepSeek)",
+      "deepTranslationContent": "To address this limitation, we propose an adaptive generic prototype network (AGPN) that integrates <b>Geodesic Distance</b>.",
+      "conceptExtensionTitle": "Concept Extension",
+      "conceptExtensionContent": "Geodesic distance is commonly used in manifold learning, capturing the true shortest path on high-dimensional surfaces compared to Euclidean distance."
+    },
+    "studio": {
+      "aiWriting": "AI Copilot writing...",
+      "renderSuccess": "PDF rendered in real-time"
+    },
+    "graph": {
+      "targetPaper": "Target Paper",
+      "agpnPaper": "AGPN Geodesic Prototype Network",
+      "manifoldTopology": "Manifold Topology",
+      "fewShot": "Few-Shot Learning",
+      "metaLearning": "Meta-Learning Overview",
+      "contrastiveLoss": "Contrastive Loss",
+      "citedFrom": "Cited from: Snell et al. (2017)",
+      "expBaseline": "Exp Baseline: ResNet-12",
+      "dataset": "Dataset: miniImageNet",
+      "annotation": "My Annotation: Metric Improvement",
+      "graphDensity": "Graph Density",
+      "nodes": "{count} Nodes",
+      "edges": "{count} Edges",
+      "autoLayoutCluster": "Auto Layout Clustering"
+    },
+    "agent": {
+      "userPrompt": "Based on the two uploaded core papers, deeply summarize the mathematical advantages of 'Geodesic Distance', and generate a LaTeX introduction section formatted for CVPR.",
+      "agentStatus": "Super Agent executing autonomously...",
+      "autoPilot": "Auto-Pilot",
+      "compileSuccess": "Compilation Successful",
+      "preview": "Preview",
+      "geodesicModel": "Geodesic\nModel"
+    }
+  },
+  "features": {
+    "title": "Redefine Research Toolchains",
+    "subtitle": "Stop switching between dozens of apps and experience an all-in-one solution.",
+    "aiHub": {
+      "title": "Global Multi-Model AI Hub",
+      "desc": "Seamlessly connect with Ollama, DeepSeek, and OpenAI. Configure once, apply everywhere—from code sandboxes to full-text translation."
+    },
+    "isolation": {
+      "title": "Local Physical Isolation",
+      "desc": "Your databases and confidential papers remain strictly on your local device to safeguard your core research assets."
+    },
+    "graph": {
+      "title": "Literature Knowledge Graph",
+      "desc": "Citation-based visual node topologies allow you to instantly locate key theoretical backbones across complex papers."
+    },
+    "studio": {
+      "title": "Cursor-Grade Bidirectional LaTeX Studio",
+      "desc": "WYSIWYG rich text communicates in real-time with underlying rigorous LaTeX compilation. Drag to typeset, with AI template macro package assistance."
+    }
+  },
+  "releases": {
+    "title": "Release Notes",
+    "subtitle": "Get the latest core architecture version of NexusOS with native cross-platform support.",
+    "history": "Changelog",
+    "latestBadge": "LATEST",
+    "coreUpdate": "{version} Cross-Platform Core Release",
+    "platformsBadge": "Win / Mac / Linux",
+    "releasedDate": "Release Date: {date}",
+    "upcomingDate": "Available on: {date} 00:00 (UTC+8)",
+    "downloadPlatform": "Download {version} ({platform})",
+    "stayTuned": "Stay Tuned {version} (Available 8.20)",
+    "noPackage": "Package not available for this OS",
+    "stayTunedToast": "{version} will be available for all platforms on Aug 20, 00:00! Stay tuned!",
+    "noPackageToast": "{platform} package is not available for this release",
+    "viewKnownBugs": "View known bugs on {platform}"
+  },
+  "footer": {
+    "brandDesc": "Reshape your academic productivity.<br>Say goodbye to fragmented tools and enjoy a private, efficient local research haven.",
+    "copyright": "© 2026 NexusOS. Crafted for Researchers.",
+    "community": {
+      "title": "Community & Feedback",
+      "issues": "Issue Tracker & Feature Requests",
+      "bugsList": "Known Issues List",
+      "contact": "Contact Us (Email)"
+    },
+    "support": {
+      "title": "Support & Resources",
+      "pr": "Become a Contributor (PR)",
+      "faq": "Frequently Asked Questions (FAQ)"
+    },
+    "legal": {
+      "title": "Legal & Terms",
+      "privacy": "Privacy Policy & EULA",
+      "isolationBadge": "100% Local Data Isolation",
+      "views": "Views:",
+      "downloads": "Downloads:"
+    }
+  },
+  "bugsModal": {
+    "title": "Known Bugs & Platform Issue Tracker",
+    "currentPlatformTip": "Currently viewing known issues for <b>{platform}</b>. If you encounter an unlisted problem, feel free to report it to us.",
+    "submitIssue": "Submit New Issue",
+    "affectedVersion": "Affects: {version}",
+    "platformLabel": "Platform: {platform}",
+    "allPlatforms": "All Platforms",
+    "workaroundTitle": "💡 Temporary Workaround:",
+    "empty": "No unresolved core issues recorded for this platform."
+  },
+  "historyModal": {
+    "title": "Release History & Announcements",
+    "downloadPkg": "Download {platform} Package",
+    "stayTunedBtn": "Stay Tuned (8.20)",
+    "archived": "Archived",
+    "noPkg": "Unavailable",
+    "stayTunedToast": "{version} will be available on Aug 20, 00:00! Stay tuned!",
+    "archivedToast": "This version only provided Windows packages or has been archived."
+  },
+  "privacyModal": {
+    "title": "NexusOS End-User License Agreement & Privacy Policy",
+    "intro": "Welcome to NexusOS Personal Research Workspace (hereinafter referred to as 'the Software'). Before installing, copying, or using this software, please carefully read this End-User License Agreement ('Agreement').<br><strong class=\"text-slate-800\">Important Notice:</strong> Installing, copying, or otherwise using this software signifies that you have fully read, understood, and unconditionally accepted all terms. If you do not agree, immediately abort installation and delete all copies.",
+    "s1Title": "1. License Grant & Usage Restrictions",
+    "s1p1": "<strong class=\"text-slate-700\">License Scope:</strong> Provided 'AS IS' and 'AS AVAILABLE'. The developer grants you a personal, non-exclusive, non-transferable, limited license solely for personal research, study, and academic management.",
+    "s1p2": "<strong class=\"text-slate-700\">Restrictions:</strong> You must not reverse engineer, decompile, disassemble, modify, or circumvent the core security mechanisms of the software, nor use it for unlawful distribution or commercial profiteering.",
+    "s1p3": "<strong class=\"text-slate-700\">High-Risk Prohibition:</strong> Not designed for high-risk environments (e.g., medical emergency, nuclear facilities, avionics). The developer assumes no liability for consequences arising from such usage.",
+    "s2Title": "2. Data Security & Disclaimer of Warranty",
+    "s2p1": "<strong class=\"text-slate-700\">Local-Only Architecture:</strong> All core data (PDF documents, local databases, cache) resides strictly on your local disk. The software does not automatically back up data to the cloud.",
+    "s2p2": "<strong class=\"text-slate-700\">Data Loss Risks:</strong> The developer is not liable for data loss, corruption, or compromise caused by OS crashes, third-party antivirus, hardware failures, or malware. You bear full responsibility for periodic backups.",
+    "s2p3": "<strong class=\"text-slate-700\">Zero Telemetry:</strong> No backdoors or telemetry modules are included. The developer is not liable for data leaks caused by third-party IMEs, clipboard monitors, or proxy tools.",
+    "s3Title": "3. Hardware Wear & Performance Disclaimer",
+    "s3p1": "<strong class=\"text-slate-700\">Resource Consumption:</strong> Certain features (large PDF rendering, real-time LaTeX compilation, local LLMs) may intensively consume CPU, GPU, or RAM.",
+    "s3p2": "<strong class=\"text-slate-700\">Hardware Disclaimer:</strong> The developer is not responsible for overheating, crashes, accelerated battery wear, or physical hardware damage resulting from software execution.",
+    "s4Title": "4. Third-Party APIs, AI Services & Compliance",
+    "s4p1": "<strong class=\"text-slate-700\">BYOK (Bring Your Own Key):</strong> You must provide and safeguard your own API keys for third-party AI models (OpenAI, DeepSeek, etc.). All token billing and consumption risks are your sole responsibility.",
+    "s4p2": "<strong class=\"text-slate-700\">AI Output Disclaimer:</strong> The developer provides no guarantees regarding the accuracy, legality, or reliability of AI-generated content and assumes no liability for AI hallucinations.",
+    "s4p3": "<strong class=\"text-slate-700\">Network Compliance:</strong> You are responsible for ensuring that your network usage complies with applicable local laws and regulations when accessing international APIs.",
+    "s5Title": "5. Academic Integrity & Risk Assumption",
+    "s5Intro": "AI translation, polishing, summarization, peer-review simulation, and LaTeX studio features are assistive tools. You hereby acknowledge and agree:",
+    "s5p1": "<strong class=\"text-slate-700\">Independent Verification:</strong> You are strictly obligated to independently review and fact-check all generated academic content.",
+    "s5p2": "<strong class=\"text-slate-700\">Academic Accountability:</strong> The developer shall not be held liable under any circumstances for academic errors, misconduct allegations, copyright infringement, paper rejections, or reputational damage resulting from reliance on the software.",
+    "s6Title": "6. Absolute Limitation of Liability",
+    "s6p1": "<strong class=\"text-slate-700\">Disclaimer of Warranties:</strong> The developer expressly disclaims all warranties, express or implied, including fitness for a particular purpose and non-infringement.",
+    "s6p2": "<strong class=\"text-slate-700\">No Consequential Damages:</strong> In no event shall the developer be liable for any direct, indirect, special, incidental, or consequential damages.",
+    "s6p3": "<strong class=\"text-slate-700\">Liability Cap:</strong> The developer's aggregate liability under any cause of action shall be strictly limited to Zero RMB (￥0.00).",
+    "s7Title": "7. Indemnification",
+    "s7Desc": "You agree to indemnify, defend, and hold harmless the developer from and against any claims, liabilities, damages, and expenses (including reasonable attorney fees) arising out of your violation of this Agreement or applicable laws.",
+    "s8Title": "8. Term & Dispute Resolution",
+    "s8p1": "<strong class=\"text-slate-700\">Termination:</strong> Any violation terminates this license immediately, requiring complete deletion of all copies.",
+    "s8p2": "<strong class=\"text-slate-700\">Severability:</strong> If any provision is deemed unenforceable, the remaining provisions will continue in full effect.",
+    "s8p3": "<strong class=\"text-slate-700\">Class Action Waiver:</strong> You irrevocably waive the right to initiate or participate in class action lawsuits regarding this software.",
+    "thank": "Thank you for trusting and using NexusOS.",
+    "wish": "Research is a long journey; may this tool lighten your load.",
+    "agreeBtn": "I Have Read and Understood"
+  },
+  "faqModal": {
+    "title": "Frequently Asked Questions (FAQ)",
+    "q1": "Is NexusOS completely local? Will my data be uploaded to the cloud?",
+    "a1": "Yes. NexusOS adopts a 100% local architecture. All your PDF papers, notes, and SQLite databases remain strictly on your local disk with zero telemetry or background upload. It functions completely offline (except for web search and cloud AI endpoints).",
+    "q2": "How do I configure AI assistants? Which models are supported?",
+    "a2": "In 'Settings -> Global AI Config Hub', you can input your custom API Key and Base URL. It natively supports OpenAI, DeepSeek, and other standard OpenAI-compatible endpoints, as well as fully offline local models running via Ollama.",
+    "q3": "Does it support syncing between multiple computers?",
+    "a3": "Due to physical isolation design principles, NexusOS does not offer official cloud sync. However, you can place your workspace directory (containing SQLite DB and PDF files) inside third-party sync folders like OneDrive, iCloud, or Dropbox to achieve seamless multi-device roaming.",
+    "q4": "Why does large PDF import sometimes take time to parse?",
+    "a4": "To ensure data never leaves your device, we use a client-side local rendering engine. If a PDF contains high-resolution scans or complex formulas, additional local CPU time will be required for processing.",
+    "q5": "What format does Paper Studio export to?",
+    "a5": "Paper Studio converts rich-text drafts bi-directionally into standard LaTeX source code. You can copy or export standard `.tex` project bundles directly for submission to arXiv or journal editorial systems."
+  }
+}
