@@ -2,6 +2,76 @@
 
 export const releaseData = [
   {
+    version: 'v1.2.0',
+    date: '2026-12-20',
+    releaseTime: '2026-12-20T00:00:00+08:00',
+    visibleTime: '2026-12-10T00:00:00+08:00',
+    downloads: {
+      windows: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.2.0/NexusOS_Setup_v1.2.0.exe',
+      macos: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.2.0/NexusOS_Setup_v1.2.0_macOS.dmg',
+      linux: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.2.0/NexusOS_Setup_v1.2.0_Linux.tar.xz'
+    },
+    isLatest: true,
+    available: true,
+    i18n: {
+      'zh-CN': {
+        title: 'v1.2.0 · 冰霜黑曜折晶版',
+        highlights: [
+          '<b>全新品牌视觉 & 窗口自适应重构：</b>全线启用简约立体「冰霜黑曜折晶」图标；全面重构桌面响应式排版，首页精简为无滚动单屏科研指挥台。',
+          '<b>课题工作空间 (Project Hub)：</b>实现多课题全局隔离切换，支持将已有文献、实验、笔记、待办一键批量归入对应课题。',
+          '<b>全新「学术智研台」：</b>接入真实 arXiv / OpenAlex 前沿雷达、多镜像 PDF 下载、CCF 顶会截稿日历、15 维度全文文献对比矩阵及学术出图工坊。',
+          '<b>本机实验台 & 外部生态互通：</b>实时监测 GPU/CPU/内存与 Git/Conda 环境，支持内置脚本直跑与指标曲线解析、本地文件夹静默入库及 Zotero / Obsidian 双向同步。',
+          '<b>论文工坊与文献管线升级：</b>新增 Word↔LaTeX 双向流转、公式/表格 OCR、SyncTeX 双向定位、Preflight 体检、Rebuttal 审稿回复助手与自动引文图谱。',
+          '<b>一键安装包管线全面升级：</b>修复 Windows 环境探测、自动同步新版品牌图标，覆盖升级默认保留全部 `~/.nexusos` 本地科研数据。'
+        ],
+        fullNotes: [
+          '<b>全新品牌视觉与全端自适应：</b>全线启用「冰霜黑曜折晶」图标；优化任意拖拽缩放排版；首页升级为单屏无滚动科研指挥台，集成 P0 任务、顶会倒计时、专注计时器与 <code>Ctrl+K</code> 全局命令面板。',
+          '<b>课题工作空间 (Project Hub)：</b>支持创建独立科研课题并在顶栏一键切换，实现全局数据隔离，新增「归入资产」批量归属工具。',
+          '<b>学术智研台：</b>打通真实 arXiv 与 OpenAlex 检索，支持多镜像下载与自定义默认 PDF 目录；新增全文深度对比矩阵（15 个预设学术维度一键增删）、CCF 截稿日历与学术出图工坊。',
+          '<b>本机实验台与生态互通：</b>实时监控 GPU/CPU/内存与 Git/Conda；内置脚本运行器自动解析 Loss/Acc/F1 曲线；支持文件夹监听静默入库、自动 RAG 索引及 Zotero / Obsidian 双向互通。',
+          '<b>论文工坊与 PDF 管线强化：</b>支持 Word↔LaTeX 双向转换、公式/表格 OCR、SyncTeX 双向定位、投稿前 Preflight 体检、Rebuttal 助手及 PDF 元数据自适应提取与 OpenAlex 引文构网。',
+          '<b>无损升级保障：</b>Windows 覆盖安装自动保留 <code>~/.nexusos</code> 中的 SQLite 数据库、PDF 文献库与本地加密密钥。'
+        ]
+      },
+      'zh-TW': {
+        title: 'v1.2.0 · 冰霜黑曜折晶版',
+        highlights: [
+          '<b>全新品牌視覺 & 視窗自適應重構：</b>全線啟用簡約立體「冰霜黑曜折晶」圖示；全面重構桌面響應式排版，首頁精簡為無滾動單屏科研指揮台。',
+          '<b>課題工作空間 (Project Hub)：</b>實現多課題全局隔離切換，支援將已有文獻、實驗、筆記、待辦一鍵批量歸入對應課題。',
+          '<b>全新「學術智研台」：</b>接入真實 arXiv / OpenAlex 前沿雷達、多鏡像 PDF 下載、CCF 頂會截稿日曆、15 維度全文文獻對比矩陣及學術出圖工坊。',
+          '<b>本機實驗台 & 外部生態互通：</b>實時監測 GPU/CPU/記憶體與 Git/Conda 環境，支援內建腳本直跑與指標曲線解析、本地資料夾靜默入庫及 Zotero / Obsidian 雙向同步。',
+          '<b>論文工坊與文獻管線升級：</b>新增 Word↔LaTeX 雙向流轉、公式/表格 OCR、SyncTeX 雙向定位、Preflight 體檢、Rebuttal 審稿回覆助手與自動引文圖譜。',
+          '<b>一鍵安裝包管線全面升級：</b>修復 Windows 環境探測、自動同步新版品牌圖示，覆蓋升級預設保留全部本地科研資料。'
+        ],
+        fullNotes: [
+          '<b>全新品牌視覺與全端自適應：</b>全線啟用「冰霜黑曜折晶」圖示；首頁升級為單屏無滾動科研指揮台，整合 P0 任務、頂會倒數、專注計時器與 <code>Ctrl+K</code> 全局命令面板。',
+          '<b>課題工作空間 (Project Hub)：</b>支援多課題獨立隔離與頂欄一鍵切換，新增「歸入資產」批量歸屬工具。',
+          '<b>學術智研台：</b>打通 arXiv 與 OpenAlex 檢索，支援多鏡像下載與自訂 PDF 目錄；新增 15 維度全文對比矩陣、CCF 截稿日曆與學術出圖工坊。',
+          '<b>本機實驗台與生態互通：</b>實時監控本機硬體與 Git/Conda；內建腳本運行器自動解析訓練曲線；支援資料夾監聽靜默入庫及 Zotero / Obsidian 雙向同步。',
+          '<b>論文工坊與 PDF 管線強化：</b>支援 Word↔LaTeX 雙向轉換、公式/表格 OCR、SyncTeX、Preflight 體檢、Rebuttal 助手與 OpenAlex 自動引文圖譜。'
+        ]
+      },
+      'en-US': {
+        title: 'v1.2.0 · Frost Obsidian Edition',
+        highlights: [
+          '<b>New Visual Identity & Responsive Layout:</b> Introduces the minimalist "Frost Obsidian" icon; refactored desktop responsive layout and a zero-scroll single-screen Research Command Dashboard.',
+          '<b>Project Hub:</b> Full multi-project workspace isolation with one-click batch assignment for papers, experiments, notes, and tasks.',
+          '<b>Academic Research Hub:</b> Real-time arXiv / OpenAlex radar, multi-mirror PDF downloads, CCF deadline calendar, 15-dimension full-text comparison matrix, and figure studio.',
+          '<b>Local Experiment Lab & Ecosystem Sync:</b> Live GPU/CPU/RAM & Git/Conda monitoring, built-in script runner with curve parsing, silent folder watcher, and two-way Zotero / Obsidian sync.',
+          '<b>Paper Studio & PDF Pipeline Upgrade:</b> Two-way Word↔LaTeX conversion, formula/table OCR, SyncTeX, submission Preflight check, Rebuttal assistant, and OpenAlex citation graphs.',
+          '<b>Upgraded Installer Pipeline:</b> Fixed Windows environment detection, auto-synced brand icons, and lossless upgrades preserving all local data.'
+        ],
+        fullNotes: [
+          '<b>Visual & Layout Overhaul:</b> New "Frost Obsidian" icon across all surfaces; single-screen Research Command Dashboard with P0 tasks, conference countdowns, focus timer, and <code>Ctrl+K</code> palette.',
+          '<b>Project Hub:</b> Isolated research workspaces with instant top-bar switching and batch asset assignment.',
+          '<b>Academic Research Hub:</b> Live arXiv & OpenAlex search, customizable PDF directory, 15-dimension full-text literature matrix, CCF deadlines, and chart studio.',
+          '<b>Local Experiment Lab:</b> Hardware & Git/Conda monitoring, terminal log curve extraction (Loss/Acc/F1), folder auto-ingest, RAG indexing, and Zotero/Obsidian sync.',
+          '<b>Paper Studio & Metadata Pipeline:</b> Word↔LaTeX workflow, OCR, SyncTeX, Preflight checks, Rebuttal helper, adaptive PDF metadata extraction, and citation graph building.'
+        ]
+      }
+    }
+  },
+  {
     version: 'v1.0.2',
     date: '2026-08-20',
     releaseTime: '2026-08-20T00:00:00+08:00',
@@ -11,7 +81,7 @@ export const releaseData = [
       macos: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2_macOS.dmg',
       linux: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/Nexus/releases/download/v1.0.2/NexusOS_Setup_v1.0.2_Linux.tar.xz'
     },
-    isLatest: true,
+    isLatest: false,
     available: true,
     i18n: {
       'zh-CN': {
@@ -41,7 +111,7 @@ export const releaseData = [
         fullNotes: [
           '<b>全平台生態破壁：</b>正式交付 <b>macOS 與 Linux 專屬版本</b>，完成 WebKit/Gtk 渲染內核適配與跨平台 Node.js 環境探針。',
           '全新上線 <b>AI Agent Super 模式</b>，實現從論文構思、多模態圖表解析到 LaTeX 源碼生成的一體化深度工作流。',
-          '重構資產圖譜體系，升級為聚光燈交互拓撲，支持毫秒級無感知切換與關係漫遊。',
+          '重構資產圖譜體系，升級為聚光燈交互拓撲，支持毫秒級無感知切換與關係漫游。',
           'UI 視覺美學大幅升級，首頁儀表盤全面採用 <i>Modern Glassmorphism</i> 設計，徹底解決深淺色模式適配問題。',
           '優化 LaTeX 編譯管線，隱藏 Windows 後台子進程黑框，並提供獨立全屏閱讀視窗。'
         ]

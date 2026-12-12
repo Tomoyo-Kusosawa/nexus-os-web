@@ -11,7 +11,7 @@
       <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <div class="flex items-center gap-2.5 cursor-pointer" @click="scrollToTop">
           <NexusLogo />
-          <span class="font-extrabold text-lg tracking-tight">NexusOS</span>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900">NexusOS</span>
         </div>
               
         <div class="flex items-center gap-4">
@@ -473,45 +473,82 @@
       </div>
     </main>
 
-    <!-- 特性展示区 -->
+    <!-- 特性展示区：v1.2.0 六大核心亮点 Bento 网格 -->
     <section id="features" class="relative z-10 py-24 px-6 max-w-7xl mx-auto scroll-mt-16">
       <div class="mb-16 text-center">
         <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 mb-4 font-serif-zh">{{ $t('features.title') }}</h2>
-        <p class="text-slate-500">{{ $t('features.subtitle') }}</p>
+        <p class="text-slate-500 max-w-2xl mx-auto">{{ $t('features.subtitle') }}</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 auto-rows-[250px]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(240px,auto)]">
+        <!-- 1. 全新品牌视觉 & 窗口自适应重构 -->
         <div class="md:col-span-2 rounded-3xl border border-slate-200/60 bg-white/50 backdrop-blur-xl p-8 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group overflow-hidden relative">
-          <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity"><Cpu class="w-40 h-40" /></div>
-          <div class="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600 mb-6"><Cpu class="w-6 h-6" /></div>
+          <div class="absolute top-0 right-0 p-8 opacity-[0.04] group-hover:opacity-[0.08] transition-opacity">
+            <LayoutGrid class="w-40 h-40" />
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-white mb-6 relative z-10 shadow-sm">
+            <LayoutGrid class="w-6 h-6" />
+          </div>
           <div class="relative z-10">
-            <h3 class="text-xl font-bold mb-2">{{ $t('features.aiHub.title') }}</h3>
-            <p class="text-slate-500 text-sm leading-relaxed max-w-md">{{ $t('features.aiHub.desc') }}</p>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $t('features.visual.title') }}</h3>
+            <p class="text-slate-500 text-sm leading-relaxed max-w-xl">{{ $t('features.visual.desc') }}</p>
           </div>
         </div>
 
+        <!-- 2. 课题工作空间 (Project Hub) -->
         <div class="rounded-3xl border border-slate-200/60 bg-white/50 backdrop-blur-xl p-8 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-          <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 mb-6"><ShieldCheck class="w-6 h-6" /></div>
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 mb-6">
+            <FolderKanban class="w-6 h-6" />
+          </div>
           <div>
-            <h3 class="text-xl font-bold mb-2">{{ $t('features.isolation.title') }}</h3>
-            <p class="text-slate-500 text-sm leading-relaxed">{{ $t('features.isolation.desc') }}</p>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $t('features.projectHub.title') }}</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">{{ $t('features.projectHub.desc') }}</p>
           </div>
         </div>
 
+        <!-- 3. 全新「学术智研台」 -->
         <div class="rounded-3xl border border-slate-200/60 bg-white/50 backdrop-blur-xl p-8 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-          <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 mb-6"><Network class="w-6 h-6" /></div>
+          <div class="w-12 h-12 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600 mb-6">
+            <Radar class="w-6 h-6" />
+          </div>
           <div>
-            <h3 class="text-xl font-bold mb-2">{{ $t('features.graph.title') }}</h3>
-            <p class="text-slate-500 text-sm leading-relaxed">{{ $t('features.graph.desc') }}</p>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $t('features.researchHub.title') }}</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">{{ $t('features.researchHub.desc') }}</p>
           </div>
         </div>
 
+        <!-- 4. 本机实验台 & 外部生态互通 -->
+        <div class="md:col-span-2 rounded-3xl border border-slate-200/60 bg-white/50 backdrop-blur-xl p-8 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-cyan-100/40 rounded-full blur-3xl group-hover:bg-cyan-200/40 transition-colors"></div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-6 relative z-10">
+            <Activity class="w-6 h-6" />
+          </div>
+          <div class="relative z-10">
+            <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $t('features.expLab.title') }}</h3>
+            <p class="text-slate-500 text-sm leading-relaxed max-w-xl">{{ $t('features.expLab.desc') }}</p>
+          </div>
+        </div>
+
+        <!-- 5. 论文工坊与文献管线升级 -->
         <div class="md:col-span-2 rounded-3xl border border-slate-200/60 bg-white/50 backdrop-blur-xl p-8 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
           <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-indigo-100/50 rounded-full blur-3xl group-hover:bg-indigo-200/50 transition-colors"></div>
-          <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-white mb-6 relative z-10"><FileText class="w-6 h-6" /></div>
+          <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 mb-6 relative z-10">
+            <FileText class="w-6 h-6" />
+          </div>
           <div class="relative z-10">
-            <h3 class="text-xl font-bold mb-2">{{ $t('features.studio.title') }}</h3>
-            <p class="text-slate-500 text-sm leading-relaxed max-w-md">{{ $t('features.studio.desc') }}</p>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $t('features.studio.title') }}</h3>
+            <p class="text-slate-500 text-sm leading-relaxed max-w-xl">{{ $t('features.studio.desc') }}</p>
+          </div>
+        </div>
+
+        <!-- 6. 一键安装包管线 & 本地无损升级 -->
+        <div class="rounded-3xl border border-slate-200/60 bg-white/50 backdrop-blur-xl p-8 flex flex-col justify-between hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-700 mb-6">
+            <PackageCheck class="w-6 h-6" />
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $t('features.installer.title') }}</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">{{ $t('features.installer.desc') }}</p>
           </div>
         </div>
       </div>
@@ -564,7 +601,7 @@
             <div class="flex-1 min-w-0">
               <div class="flex flex-wrap items-center gap-2.5 mb-2">
                 <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-                  {{ $t('releases.coreUpdate', { version: latestRelease.version }) }}
+                  {{ getReleaseTitle(latestRelease) }}
                 </h3>
                 <span class="shrink-0 px-2.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100/80">
                   {{ $t('releases.platformsBadge') }}
@@ -657,7 +694,7 @@
             <h4 class="font-bold text-slate-800 mb-5 text-sm uppercase tracking-wide">{{ $t('footer.community.title') }}</h4>
             <ul class="space-y-3.5 text-sm text-slate-500">
               <li>
-                <a href="https://github.com/Tomoyo-Kusosawa/Nexus/issues" target="_blank" class="hover:text-indigo-600 transition-colors">{{ $t('footer.community.issues') }}</a>
+                <a href="https://github.com/Tomoyo-Kusosawa/NexusOS/issues" target="_blank" class="hover:text-indigo-600 transition-colors">{{ $t('footer.community.issues') }}</a>
               </li>
               <li>
                 <button @click.stop="showBugsModal = true" type="button" class="hover:text-indigo-600 transition-colors text-left flex items-center gap-1.5 group cursor-pointer">
@@ -678,7 +715,7 @@
             <h4 class="font-bold text-slate-800 mb-5 text-sm uppercase tracking-wide">{{ $t('footer.support.title') }}</h4>
             <ul class="space-y-3.5 text-sm text-slate-500">
               <li>
-                <a href="https://github.com/Tomoyo-Kusosawa/Nexus/pulls" target="_blank" class="hover:text-indigo-600 transition-colors">{{ $t('footer.support.pr') }}</a>
+                <a href="https://github.com/Tomoyo-Kusosawa/NexusOS/pulls" target="_blank" class="hover:text-indigo-600 transition-colors">{{ $t('footer.support.pr') }}</a>
               </li>
               <li>
                 <button @click="showFaqModal = true" class="hover:text-indigo-600 transition-colors text-left">{{ $t('footer.support.faq') }}</button>
@@ -762,7 +799,7 @@
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
               <div v-html="$t('bugsModal.currentPlatformTip', { platform: getPlatformName(selectedPlatform) })"></div>
               <a 
-                href="https://github.com/Tomoyo-Kusosawa/Nexus/issues/new" 
+                href="https://github.com/Tomoyo-Kusosawa/NexusOS/issues/new" 
                 target="_blank" 
                 class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
               >
@@ -1060,8 +1097,8 @@ import {
   Github, ArrowRight, Download, BookOpen, FileText, Network, Sparkles, 
   Languages, Bot, RefreshCw, ZoomIn, ZoomOut, Paperclip, CheckCircle2,
   AlertCircle, Globe, ChevronDown, Check,
-  Cpu, ShieldCheck, Rocket, Calendar, History, X, Info, HelpCircle, Eye,
-  Monitor, Laptop, Terminal
+  ShieldCheck, Rocket, Calendar, History, X, Info, HelpCircle, Eye,
+  Monitor, Laptop, Terminal, LayoutGrid, FolderKanban, Radar, Activity, PackageCheck
 } from 'lucide-vue-next'
 import NexusLogo from './components/NexusLogo.vue'
 import { useI18n } from 'vue-i18n'
@@ -1069,7 +1106,7 @@ import { releaseData } from './data/releases'
 import { knownBugsData, bugStatusConfig } from './data/bugs'
 
 // ==================== 国际化与语言配置 ====================
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 
 const languages = [
   { code: 'zh-CN', name: '简体中文' },
@@ -1107,6 +1144,11 @@ function getPlatformName(id) {
 
 // ==================== 发版历史与国际化适配 ====================
 const releaseHistory = ref(releaseData)
+
+const getReleaseTitle = (release) => {
+  if (!release) return ''
+  return release.i18n?.[locale.value]?.title || release.i18n?.['zh-CN']?.title || t('releases.coreUpdate', { version: release.version })
+}
 
 const getReleaseHighlights = (release) => {
   if (!release) return []
@@ -1400,7 +1442,6 @@ watch(activeTab, (newTab) => {
 
 let observer = null
 onMounted(() => {
-  // 读取本地语言偏好
   const savedLang = localStorage.getItem('user-lang')
   if (savedLang && ['zh-CN', 'zh-TW', 'en-US'].includes(savedLang)) {
     locale.value = savedLang
