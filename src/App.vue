@@ -1,21 +1,30 @@
 <template>
-  <div class="min-h-screen bg-white text-[#1d1d1f] selection:bg-indigo-100 selection:text-indigo-900 antialiased overflow-x-clip">
-
+  <div
+    class="h-screen w-screen overflow-hidden bg-white text-[#1d1d1f] selection:bg-indigo-100 selection:text-indigo-900 antialiased relative"
+    @wheel.prevent="handleWheel"
+    @touchstart="handleTouchStart"
+    @touchend="handleTouchEnd"
+  >
     <!-- ==================== 顶部极简毛玻璃导航 ==================== -->
     <header class="fixed top-0 left-0 right-0 z-50 h-14 bg-white/75 backdrop-blur-2xl border-b border-black/[0.05] transition-all">
       <div class="max-w-[1180px] mx-auto px-6 h-full flex items-center justify-between">
         <!-- Logo -->
-        <button @click="scrollToTop" class="flex items-center gap-2.5 cursor-pointer group">
+        <button @click="goToSlide(0)" class="flex items-center gap-2.5 cursor-pointer group">
           <NexusLogo customClass="w-7 h-7" />
           <span class="font-semibold text-[15px] tracking-tight text-[#1d1d1f]">NexusOS</span>
         </button>
 
-        <!-- 中部极简导航 -->
-        <nav class="hidden md:flex items-center gap-8 text-xs font-medium text-[#1d1d1f]/70">
-          <a href="#stage" class="hover:text-[#1d1d1f] transition-colors">{{ L.nav.overview }}</a>
-          <a href="#highlights" class="hover:text-[#1d1d1f] transition-colors">{{ L.nav.highlights }}</a>
-          <a href="#privacy" class="hover:text-[#1d1d1f] transition-colors">{{ L.nav.privacy }}</a>
-          <a href="#download" class="hover:text-[#1d1d1f] transition-colors">{{ L.nav.download }}</a>
+        <!-- 中部极简导航（绑定整页切换） -->
+        <nav class="hidden md:flex items-center gap-8 text-xs font-medium">
+          <button
+            v-for="item in navItems"
+            :key="item.slide"
+            @click="goToSlide(item.slide)"
+            class="transition-colors cursor-pointer"
+            :class="currentSlide === item.slide ? 'text-[#1d1d1f] font-semibold' : 'text-[#1d1d1f]/60 hover:text-[#1d1d1f]'"
+          >
+            {{ L.nav[item.key] }}
+          </button>
         </nav>
 
         <!-- 右侧极简操作 -->
@@ -65,508 +74,73 @@
             </transition>
           </div>
 
-          <a
-            href="#download"
-            class="px-3.5 py-1.5 rounded-full bg-[#1d1d1f] text-white text-xs font-medium hover:bg-[#333336] transition-colors"
+          <button
+            @click="goToSlide(4)"
+            class="px-3.5 py-1.5 rounded-full bg-[#1d1d1f] text-white text-xs font-medium hover:bg-[#333336] transition-colors cursor-pointer"
           >
             {{ L.nav.getBtn }}
-          </a>
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- ==================== 1. Hero 首屏（纯白 + 柔和冰蓝氛围光） ==================== -->
-    <section class="relative pt-32 sm:pt-40 pb-16 px-6 bg-white overflow-hidden">
-      <!-- 极其克制的苹果式顶部氛围光 -->
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[460px] bg-gradient-to-b from-cyan-100/50 via-indigo-100/35 to-transparent rounded-full blur-[110px] pointer-events-none"></div>
-
-      <div class="relative z-10 max-w-4xl mx-auto text-center">
-        <!-- 极简版本眉标 -->
-        <a
-          href="#download"
-          class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-indigo-600 mb-6 hover:opacity-80 transition-opacity"
-        >
-          <span>{{ hasUpcomingRelease ? L.hero.upcomingEyebrow : L.hero.releasedEyebrow }}</span>
-          <ArrowRight class="w-3.5 h-3.5" />
-        </a>
-
-        <!-- 超大旗舰主标题 -->
-        <h1
-          class="tracking-tight text-[#1d1d1f] mb-6 leading-[1.06]"
-          :class="currentLang === 'en-US'
-            ? 'text-5xl sm:text-6xl lg:text-[4.75rem] font-bold tracking-[-0.03em]'
-            : 'text-4xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-[-0.02em]'"
-        >
-          {{ L.hero.title }}
-        </h1>
-
-        <!-- 极简一句话副标题 -->
-        <p class="text-lg sm:text-2xl text-[#6e6e73] font-normal max-w-2xl mx-auto leading-relaxed mb-10">
-          {{ L.hero.subtitle }}
-        </p>
-
-        <!-- 苹果式行动按钮组 -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-          <template v-if="latestAvailableRelease && getDownloadUrl(latestAvailableRelease, selectedPlatform)">
-            <a
-              :href="getDownloadUrl(latestAvailableRelease, selectedPlatform)"
-              @click="recordDownload"
-              target="_blank"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-white px-7 py-3.5 text-sm font-medium hover:bg-[#333336] transition-all shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
-            >
-              <Download class="w-4 h-4 text-cyan-300" />
-              <span>{{ L.hero.downloadFor }} {{ getPlatformName(selectedPlatform) }}</span>
-            </a>
-          </template>
-          <template v-else>
-            <button
-              @click="showToast(L.hero.reserveToast.replace('{platform}', getPlatformName(selectedPlatform)))"
-              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-white px-7 py-3.5 text-sm font-medium hover:bg-[#333336] transition-all shadow-[0_8px_24px_rgba(0,0,0,0.12)] cursor-pointer"
-            >
-              <Download class="w-4 h-4 text-cyan-300" />
-              <span>{{ L.hero.reserveFor }} {{ getPlatformName(selectedPlatform) }}</span>
-            </button>
-          </template>
-
-          <a
-            href="#stage"
-            class="inline-flex items-center justify-center gap-1.5 rounded-full px-6 py-3.5 text-sm font-medium text-indigo-600 hover:bg-indigo-50/70 transition-colors"
-          >
-            <span>{{ L.hero.exploreStage }}</span>
-            <ChevronRight class="w-4 h-4" />
-          </a>
-        </div>
-
-        <!-- 极简平台切换（无边框纯文字胶囊） -->
-        <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#f5f5f7]">
-          <button
-            v-for="plat in platforms"
-            :key="plat.id"
-            @click="selectedPlatform = plat.id"
-            class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
-            :class="selectedPlatform === plat.id ? 'bg-white text-[#1d1d1f] shadow-xs' : 'text-[#6e6e73] hover:text-[#1d1d1f]'"
-          >
-            <component :is="plat.icon" class="w-3.5 h-3.5" />
-            <span>{{ plat.name }}</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. 巨幅交互软件视窗（Hero Stage） ==================== -->
-    <section id="stage" ref="stageSection" class="px-4 sm:px-8 pb-28 sm:pb-36 bg-white scroll-mt-20">
-      <div
-        class="max-w-[1180px] mx-auto transition-all duration-1000 ease-out"
-        :class="stageVisible ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-[0.98]'"
+    <!-- ==================== 右侧全屏翻页指示点 ==================== -->
+    <div class="fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center gap-3">
+      <button
+        v-for="(slide, idx) in totalSlides"
+        :key="idx"
+        @click="goToSlide(idx)"
+        :title="slideNames[idx]"
+        class="group p-1 cursor-pointer flex items-center justify-center"
       >
-        <!-- 视窗外框：苹果式柔和深阴影 -->
-        <div class="rounded-[2rem] border border-black/[0.08] bg-[#f5f5f7] p-2 sm:p-3 shadow-[0_40px_100px_-20px_rgba(15,23,42,0.16)]">
-          <div class="rounded-[1.5rem] bg-white border border-black/[0.06] overflow-hidden flex flex-col">
+        <span
+          class="block rounded-full transition-all duration-300"
+          :class="currentSlide === idx
+            ? 'w-2 h-6 bg-[#1d1d1f]'
+            : 'w-2 h-2 bg-black/20 group-hover:bg-black/50'"
+        ></span>
+      </button>
+    </div>
 
-            <!-- 窗口顶栏 -->
-            <div class="h-12 px-5 bg-[#fbfbfd] border-b border-black/[0.05] flex items-center justify-between gap-4">
-              <div class="flex items-center gap-2 w-24">
-                <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
-                <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
-                <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
-              </div>
+    <!-- ==================== 全屏滑动容器（5 个独立视窗） ==================== -->
+    <div
+      class="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      :style="{ transform: `translateY(-${currentSlide * 100}vh)` }"
+    >
 
-              <!-- 课题切换下拉 -->
-              <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5f5f7] text-xs font-medium text-[#1d1d1f]">
-                <FolderKanban class="w-3.5 h-3.5 text-indigo-600" />
-                <select v-model="activeProject" class="bg-transparent outline-none cursor-pointer font-medium">
-                  <option value="cvpr">CVPR 2027 · Manifold Learning</option>
-                  <option value="neurips">NeurIPS · Local RAG Agent</option>
-                  <option value="thesis">PhD Thesis · Chapter 3</option>
-                </select>
-              </div>
+      <!-- ========== SLIDE 0: Hero 首屏 ========== -->
+      <section class="h-screen w-full shrink-0 pt-14 px-6 bg-white relative flex flex-col justify-center items-center overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[460px] bg-gradient-to-b from-cyan-100/50 via-indigo-100/35 to-transparent rounded-full blur-[110px] pointer-events-none"></div>
 
-              <div class="w-24 flex justify-end">
-                <span class="text-[11px] font-mono text-[#86868b]">v1.1.0</span>
-              </div>
-            </div>
-
-            <!-- 窗口主体 -->
-            <div class="flex flex-col md:flex-row h-[580px] md:h-[540px]">
-              <!-- 左侧极简导航 -->
-              <aside class="w-full md:w-52 shrink-0 bg-[#fbfbfd] border-b md:border-b-0 md:border-r border-black/[0.05] p-3 flex flex-row md:flex-col gap-1 overflow-x-auto">
-                <button
-                  v-for="tab in stageTabs"
-                  :key="tab.id"
-                  @click="activeTab = tab.id"
-                  class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all shrink-0 whitespace-nowrap cursor-pointer text-left"
-                  :class="activeTab === tab.id
-                    ? 'bg-white text-[#1d1d1f] shadow-[0_2px_8px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.04]'
-                    : 'text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-black/[0.03]'"
-                >
-                  <component :is="tab.icon" class="w-4 h-4 shrink-0" :class="activeTab === tab.id ? 'text-indigo-600' : 'text-[#86868b]'" />
-                  <span>{{ L.stage.tabs[tab.id] }}</span>
-                </button>
-
-                <div class="hidden md:block mt-auto px-3 py-2.5 rounded-xl bg-[#f5f5f7] text-[11px] text-[#6e6e73]">
-                  <div class="flex items-center gap-1.5 font-medium text-[#1d1d1f] mb-0.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Local Storage
-                  </div>
-                  <div class="font-mono text-[10px] truncate">~/.nexusos/{{ activeProject }}</div>
-                </div>
-              </aside>
-
-              <!-- 右侧内容画布 -->
-              <div class="flex-1 bg-white overflow-hidden relative">
-
-                <!-- 1. 单屏科研指挥台 -->
-                <div v-show="activeTab === 'dashboard'" class="h-full p-6 sm:p-8 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#fbfbfd]/50">
-                  <div class="lg:col-span-8 bg-white rounded-2xl border border-black/[0.06] p-6 flex flex-col">
-                    <div class="flex items-center justify-between mb-5">
-                      <h3 class="text-sm font-semibold text-[#1d1d1f]">{{ L.stage.dashboard.p0Title }}</h3>
-                      <span class="text-xs font-mono text-[#86868b]">{{ completedTaskCount }} / {{ demoTasks.length }}</span>
-                    </div>
-                    <div class="space-y-2.5 flex-1">
-                      <label
-                        v-for="task in demoTasks"
-                        :key="task.id"
-                        class="flex items-center gap-3 p-3.5 rounded-xl transition-all cursor-pointer"
-                        :class="task.done ? 'bg-[#f5f5f7]/60 text-[#86868b] line-through' : 'bg-[#fbfbfd] hover:bg-[#f5f5f7] text-[#1d1d1f]'"
-                      >
-                        <input type="checkbox" v-model="task.done" class="rounded-full border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-                        <span class="text-xs sm:text-sm font-medium flex-1">{{ task.title }}</span>
-                        <span class="text-[11px] text-[#86868b]">{{ task.eta }}</span>
-                      </label>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-black/[0.05] flex gap-2">
-                      <input
-                        v-model="quickNoteInput"
-                        @keyup.enter="addQuickTask"
-                        type="text"
-                        :placeholder="L.stage.dashboard.placeholder"
-                        class="flex-1 text-xs bg-[#f5f5f7] rounded-full px-4 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500/20"
-                      />
-                      <button @click="addQuickTask" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white text-xs font-medium hover:bg-[#333336] cursor-pointer">
-                        {{ L.stage.dashboard.add }}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="lg:col-span-4 flex flex-col gap-5">
-                    <!-- 专注计时器 -->
-                    <div class="bg-white rounded-2xl border border-black/[0.06] p-6 text-center">
-                      <div class="text-[11px] font-medium text-[#86868b] mb-2">{{ L.stage.dashboard.timer }}</div>
-                      <div class="text-4xl font-semibold font-mono tracking-tight text-[#1d1d1f] mb-5">{{ formattedTimer }}</div>
-                      <div class="flex gap-2">
-                        <button
-                          @click="toggleTimer"
-                          class="flex-1 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer"
-                          :class="timerRunning ? 'bg-amber-50 text-amber-700' : 'bg-indigo-600 text-white hover:bg-indigo-700'"
-                        >
-                          {{ timerRunning ? L.stage.dashboard.pause : L.stage.dashboard.start }}
-                        </button>
-                        <button @click="resetTimer" class="px-4 py-2 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] cursor-pointer">
-                          {{ L.stage.dashboard.reset }}
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- 顶会倒计时 -->
-                    <div class="bg-white rounded-2xl border border-black/[0.06] p-6 flex-1 flex flex-col justify-between">
-                      <div class="text-xs font-semibold text-[#1d1d1f] mb-3">{{ L.stage.dashboard.deadlines }}</div>
-                      <div class="space-y-3 text-xs">
-                        <div class="flex justify-between items-center">
-                          <span class="font-medium text-[#1d1d1f]">ICML 2027</span>
-                          <span class="font-mono text-rose-600 font-semibold">42d</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                          <span class="font-medium text-[#1d1d1f]">ACL 2027</span>
-                          <span class="font-mono text-indigo-600 font-semibold">68d</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                          <span class="font-medium text-[#1d1d1f]">NeurIPS 2027</span>
-                          <span class="font-mono text-[#86868b]">154d</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 2. 学术智研台 -->
-                <div v-show="activeTab === 'research'" class="h-full p-6 sm:p-8 overflow-y-auto flex flex-col">
-                  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div>
-                      <h3 class="text-base font-semibold text-[#1d1d1f]">{{ L.stage.research.title }}</h3>
-                      <p class="text-xs text-[#6e6e73] mt-0.5">{{ L.stage.research.desc }}</p>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5">
-                      <button
-                        v-for="dim in matrixDimensions"
-                        :key="dim.id"
-                        @click="toggleMatrixDim(dim.id)"
-                        class="px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer"
-                        :class="activeMatrixDims.includes(dim.id) ? 'bg-[#1d1d1f] text-white' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f]'"
-                      >
-                        {{ dim.label }}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="rounded-2xl border border-black/[0.06] overflow-x-auto flex-1">
-                    <table class="w-full text-left border-collapse text-xs">
-                      <thead>
-                        <tr class="bg-[#fbfbfd] border-b border-black/[0.05] text-[#86868b]">
-                          <th class="py-3 px-4 font-medium">Paper</th>
-                          <th v-for="dimId in activeMatrixDims" :key="dimId" class="py-3 px-4 font-medium">{{ getDimLabel(dimId) }}</th>
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y divide-black/[0.04]">
-                        <tr v-for="paper in demoMatrixPapers" :key="paper.id" class="hover:bg-[#fbfbfd]">
-                          <td class="py-3.5 px-4 font-medium text-[#1d1d1f] max-w-[200px]">
-                            <div class="truncate">{{ paper.title }}</div>
-                            <span class="text-[10px] text-indigo-600 font-mono">{{ paper.venue }}</span>
-                          </td>
-                          <td v-for="dimId in activeMatrixDims" :key="dimId" class="py-3.5 px-4 text-[#6e6e73]">
-                            {{ paper.fields[dimId] }}
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <!-- 3. 本机实验台 -->
-                <div v-show="activeTab === 'lab'" class="h-full p-6 sm:p-8 overflow-y-auto flex flex-col gap-5 bg-[#fbfbfd]/50">
-                  <div class="grid grid-cols-3 gap-4">
-                    <div class="bg-white rounded-2xl border border-black/[0.06] p-4">
-                      <div class="text-[11px] text-[#86868b] mb-1">RTX 4090</div>
-                      <div class="text-xl font-semibold font-mono text-[#1d1d1f]">78%</div>
-                      <div class="w-full h-1 bg-[#f5f5f7] rounded-full mt-2 overflow-hidden">
-                        <div class="h-full bg-emerald-500 w-[78%] rounded-full"></div>
-                      </div>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-black/[0.06] p-4">
-                      <div class="text-[11px] text-[#86868b] mb-1">RAM · Conda</div>
-                      <div class="text-xl font-semibold font-mono text-[#1d1d1f]">32.4 GB</div>
-                      <div class="w-full h-1 bg-[#f5f5f7] rounded-full mt-2 overflow-hidden">
-                        <div class="h-full bg-indigo-500 w-[50%] rounded-full"></div>
-                      </div>
-                    </div>
-                    <div class="bg-white rounded-2xl border border-black/[0.06] p-4">
-                      <div class="text-[11px] text-[#86868b] mb-1">Best Val Acc</div>
-                      <div class="text-xl font-semibold font-mono text-emerald-600">94.8%</div>
-                      <div class="text-[10px] font-mono text-[#86868b] mt-1.5">Epoch 100/100</div>
-                    </div>
-                  </div>
-
-                  <div class="flex-1 bg-white rounded-2xl border border-black/[0.06] p-5 flex flex-col">
-                    <div class="flex justify-between items-center mb-3 text-xs">
-                      <span class="font-semibold text-[#1d1d1f]">Live Training Curves</span>
-                      <span class="font-mono text-[#86868b]">train_agpn.py</span>
-                    </div>
-                    <div class="flex-1 flex items-center justify-center bg-[#fbfbfd] rounded-xl p-4">
-                      <svg viewBox="0 0 420 150" class="w-full h-full max-h-[200px]">
-                        <g stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 4">
-                          <line x1="20" y1="30" x2="400" y2="30" />
-                          <line x1="20" y1="75" x2="400" y2="75" />
-                          <line x1="20" y1="120" x2="400" y2="120" />
-                        </g>
-                        <path d="M 20 28 Q 100 45, 180 85 T 310 115 T 400 124" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" />
-                        <path d="M 20 122 Q 110 80, 200 52 T 320 32 T 400 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 4. AI PDF 阅读器 -->
-                <div v-show="activeTab === 'reader'" class="h-full flex flex-col md:flex-row">
-                  <div class="flex-1 p-7 overflow-y-auto border-b md:border-b-0 md:border-r border-black/[0.05]">
-                    <div class="text-[11px] font-mono text-indigo-600 mb-2">IEEE TPAMI · Auto Metadata</div>
-                    <h3 class="text-xl font-bold text-[#1d1d1f] mb-4 font-serif">Adaptive Prototype Network with Geodesic Distance</h3>
-                    <p class="text-sm text-[#6e6e73] leading-relaxed mb-4">
-                      In few-shot fault diagnosis, traditional Euclidean distance metrics often fail to capture the true underlying manifold structure of the feature space.
-                    </p>
-                    <p class="text-sm text-indigo-950 bg-indigo-50/80 px-3 py-2 rounded-xl leading-relaxed">
-                      We propose an adaptive generic prototype network (AGPN) that integrates geodesic distance along the learned Riemannian manifold.
-                    </p>
-                  </div>
-                  <div class="w-full md:w-72 bg-[#fbfbfd] p-5 space-y-4 overflow-y-auto">
-                    <div class="text-xs font-semibold text-[#1d1d1f] flex items-center gap-1.5">
-                      <Bot class="w-4 h-4 text-indigo-600" /> AI Assistant
-                    </div>
-                    <div class="bg-white rounded-xl p-4 border border-black/[0.05] text-xs text-[#1d1d1f] leading-relaxed">
-                      {{ L.stage.reader.translation }}
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 5. 论文工坊 -->
-                <div v-show="activeTab === 'studio'" class="h-full flex flex-col md:flex-row">
-                  <div class="w-full md:w-1/2 bg-[#16181d] p-6 text-slate-300 font-mono text-xs leading-relaxed">
-                    <div class="text-[10px] text-slate-500 mb-4 flex justify-between">
-                      <span>main.tex</span>
-                      <span class="text-emerald-400">SyncTeX · Word ↔ LaTeX</span>
-                    </div>
-                    <div class="space-y-2">
-                      <div><span class="text-pink-400">\section</span>{<span class="text-emerald-300">Methodology</span>}</div>
-                      <div>Given support set $S$, geodesic distance on $\mathcal{M}$:</div>
-                      <div class="text-cyan-300">d_g(x_i, c_k) = \inf_\gamma \int_0^1 \|\dot{\gamma}(t)\| dt</div>
-                    </div>
-                  </div>
-                  <div class="w-full md:w-1/2 bg-[#f5f5f7] p-6 flex items-center justify-center">
-                    <div class="w-full max-w-[260px] bg-white rounded-2xl shadow-md p-6 space-y-3">
-                      <div class="text-xs font-bold font-serif text-center text-[#1d1d1f]">3. Methodology</div>
-                      <div class="h-1.5 bg-[#f5f5f7] rounded w-full"></div>
-                      <div class="h-1.5 bg-[#f5f5f7] rounded w-4/5"></div>
-                      <div class="py-3 px-2 bg-[#fbfbfd] rounded-xl text-center font-serif italic text-xs text-[#1d1d1f]">
-                        d<sub>g</sub>(x<sub>i</sub>, c<sub>k</sub>) = inf ∫ ||γ'(t)|| dt
-                      </div>
-                      <div class="text-[10px] text-emerald-600 font-medium text-center pt-1">✓ Preflight Check Passed</div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. Apple Bento 旗舰画廊（浅灰 #F5F5F7 分段） ==================== -->
-    <section id="highlights" class="py-28 sm:py-36 px-6 bg-[#f5f5f7] scroll-mt-14">
-      <div class="max-w-[1180px] mx-auto">
-        <!-- 苹果式左对齐大标题 -->
-        <div class="max-w-2xl mb-16">
-          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-4 leading-[1.1]">
-            {{ L.highlights.title }}
-          </h2>
-          <p class="text-lg text-[#6e6e73] font-normal">
-            {{ L.highlights.subtitle }}
-          </p>
-        </div>
-
-        <!-- 大留白 Bento 卡片组（点击可看详情弹窗） -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <div
-            v-for="(card, idx) in L.highlights.cards"
-            :key="card.id"
-            @click="activeFeatureModal = card"
-            :class="[
-              'rounded-[2rem] bg-white p-8 sm:p-10 flex flex-col justify-between min-h-[300px] transition-all duration-300 hover:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.08)] hover:-translate-y-1 cursor-pointer group',
-              (idx === 0 || idx === 3 || idx === 4) ? 'md:col-span-7' : 'md:col-span-5'
-            ]"
-          >
-            <div class="flex items-start justify-between">
-              <div class="w-11 h-11 rounded-2xl bg-[#f5f5f7] flex items-center justify-center text-[#1d1d1f] group-hover:bg-[#1d1d1f] group-hover:text-white transition-colors">
-                <component :is="highlightIcons[idx]" class="w-5 h-5" />
-              </div>
-              <span class="w-8 h-8 rounded-full bg-[#f5f5f7] flex items-center justify-center text-[#6e6e73] group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
-                <Plus class="w-4 h-4" />
-              </span>
-            </div>
-
-            <div class="mt-10">
-              <div class="text-xs font-semibold text-indigo-600 mb-2">{{ card.kicker }}</div>
-              <h3 class="text-2xl sm:text-[1.7rem] font-bold tracking-tight text-[#1d1d1f] mb-3 leading-snug">
-                {{ card.title }}
-              </h3>
-              <p class="text-sm sm:text-base text-[#6e6e73] leading-relaxed max-w-lg">
-                {{ card.desc }}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. 苹果发布会式「核心指标大字墙」（纯白分段） ==================== -->
-    <section id="privacy" class="py-28 sm:py-36 px-6 bg-white scroll-mt-14">
-      <div class="max-w-[1180px] mx-auto">
-        <div class="max-w-3xl mx-auto text-center mb-20">
-          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-5 leading-[1.1]">
-            {{ L.privacy.title }}
-          </h2>
-          <p class="text-lg text-[#6e6e73] leading-relaxed">
-            {{ L.privacy.subtitle }}
-          </p>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 text-center">
-          <div v-for="(stat, i) in L.privacy.stats" :key="i" class="space-y-2">
-            <div class="text-4xl sm:text-6xl font-bold tracking-tight bg-gradient-to-br from-[#1d1d1f] via-[#1d1d1f] to-indigo-600 bg-clip-text text-transparent">
-              {{ stat.value }}
-            </div>
-            <div class="text-sm font-medium text-[#6e6e73]">{{ stat.label }}</div>
-          </div>
-        </div>
-
-        <div class="mt-16 text-center">
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
           <button
-            @click="showPrivacyModal = true"
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:underline cursor-pointer"
+            @click="goToSlide(4)"
+            class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-indigo-600 mb-6 hover:opacity-80 transition-opacity cursor-pointer"
           >
-            <span>{{ L.privacy.readMore }}</span>
-            <ChevronRight class="w-4 h-4" />
+            <span>{{ hasUpcomingRelease ? L.hero.upcomingEyebrow : L.hero.releasedEyebrow }}</span>
+            <ArrowRight class="w-3.5 h-3.5" />
           </button>
-        </div>
-      </div>
-    </section>
 
-    <!-- ==================== 5. 极简下载与版本发布区（浅灰 #F5F5F7 分段） ==================== -->
-    <section id="download" class="py-28 sm:py-36 px-6 bg-[#f5f5f7] scroll-mt-14">
-      <div class="max-w-[920px] mx-auto">
-        <div class="rounded-[2.25rem] bg-white p-8 sm:p-14 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.06)]">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-black/[0.06]">
-            <div>
-              <div class="text-xs font-semibold text-indigo-600 mb-1.5">
-                {{ latestRelease?.version || 'v1.1.0' }} · {{ latestRelease?.date || '2026-12-20' }}
-              </div>
-              <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f]">
-                {{ L.download.title }}
-              </h2>
-            </div>
+          <h1
+            class="tracking-tight text-[#1d1d1f] mb-6 leading-[1.06]"
+            :class="currentLang === 'en-US'
+              ? 'text-5xl sm:text-6xl lg:text-[4.75rem] font-bold tracking-[-0.03em]'
+              : 'text-4xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-[-0.02em]'"
+          >
+            {{ L.hero.title }}
+          </h1>
 
-            <!-- 平台切换 -->
-            <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#f5f5f7] self-start">
-              <button
-                v-for="plat in platforms"
-                :key="plat.id"
-                @click="selectedPlatform = plat.id"
-                class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
-                :class="selectedPlatform === plat.id ? 'bg-white text-[#1d1d1f] shadow-xs' : 'text-[#6e6e73] hover:text-[#1d1d1f]'"
-              >
-                <component :is="plat.icon" class="w-3.5 h-3.5" />
-                <span>{{ plat.name }}</span>
-              </button>
-            </div>
-          </div>
+          <p class="text-base sm:text-2xl text-[#6e6e73] font-normal max-w-2xl mx-auto leading-relaxed mb-10">
+            {{ L.hero.subtitle }}
+          </p>
 
-          <!-- 精炼更新摘要 -->
-          <ul class="py-8 space-y-3.5 text-sm text-[#424245] leading-relaxed">
-            <li v-for="(item, idx) in getReleaseHighlights(latestRelease)" :key="idx" class="flex items-start gap-3">
-              <Check class="w-4 h-4 text-indigo-600 mt-1 shrink-0" />
-              <span v-html="item"></span>
-            </li>
-          </ul>
-
-          <!-- 底部操作栏 -->
-          <div class="pt-6 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-4 text-xs font-medium text-[#6e6e73]">
-              <button @click="showHistoryModal = true" class="hover:text-[#1d1d1f] transition-colors cursor-pointer">
-                {{ L.download.history }}
-              </button>
-              <span class="text-black/15">·</span>
-              <button @click="showBugsModal = true" class="hover:text-[#1d1d1f] transition-colors cursor-pointer">
-                {{ L.download.knownBugs }} ({{ filteredBugs.length }})
-              </button>
-              <span class="text-black/15">·</span>
-              <button @click="showFaqModal = true" class="hover:text-[#1d1d1f] transition-colors cursor-pointer">
-                FAQ
-              </button>
-            </div>
-
-            <template v-if="latestRelease && isReleaseAvailable(latestRelease) && getDownloadUrl(latestRelease, selectedPlatform)">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+            <template v-if="latestAvailableRelease && getDownloadUrl(latestAvailableRelease, selectedPlatform)">
               <a
-                :href="getDownloadUrl(latestRelease, selectedPlatform)"
+                :href="getDownloadUrl(latestAvailableRelease, selectedPlatform)"
                 @click="recordDownload"
                 target="_blank"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-white px-7 py-3 text-sm font-medium hover:bg-[#333336] transition-colors"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-white px-7 py-3.5 text-sm font-medium hover:bg-[#333336] transition-all shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
               >
                 <Download class="w-4 h-4 text-cyan-300" />
                 <span>{{ L.hero.downloadFor }} {{ getPlatformName(selectedPlatform) }}</span>
@@ -574,38 +148,477 @@
             </template>
             <template v-else>
               <button
-                @click="showToast(L.download.upcomingToast)"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-white px-7 py-3 text-sm font-medium hover:bg-[#333336] transition-colors cursor-pointer"
+                @click="showToast(L.hero.reserveToast.replace('{platform}', getPlatformName(selectedPlatform)))"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-white px-7 py-3.5 text-sm font-medium hover:bg-[#333336] transition-all shadow-[0_8px_24px_rgba(0,0,0,0.12)] cursor-pointer"
               >
                 <Download class="w-4 h-4 text-cyan-300" />
-                <span>{{ latestRelease?.version || 'v1.1.0' }} · {{ L.download.comingSoon }}</span>
+                <span>{{ L.hero.reserveFor }} {{ getPlatformName(selectedPlatform) }}</span>
               </button>
             </template>
+
+            <button
+              @click="goToSlide(1)"
+              class="inline-flex items-center justify-center gap-1.5 rounded-full px-6 py-3.5 text-sm font-medium text-indigo-600 hover:bg-indigo-50/70 transition-colors cursor-pointer"
+            >
+              <span>{{ L.hero.exploreStage }}</span>
+              <ChevronRight class="w-4 h-4" />
+            </button>
+          </div>
+
+          <div class="inline-flex items-center gap-1 p-1 rounded-full bg-[#f5f5f7]">
+            <button
+              v-for="plat in platforms"
+              :key="plat.id"
+              @click="selectedPlatform = plat.id"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
+              :class="selectedPlatform === plat.id ? 'bg-white text-[#1d1d1f] shadow-xs' : 'text-[#6e6e73] hover:text-[#1d1d1f]'"
+            >
+              <component :is="plat.icon" class="w-3.5 h-3.5" />
+              <span>{{ plat.name }}</span>
+            </button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== 极简苹果风 Footer ==================== -->
-    <footer class="bg-white border-t border-black/[0.06] py-12 px-6">
-      <div class="max-w-[1180px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-[#6e6e73]">
-        <div class="flex items-center gap-2.5">
-          <NexusLogo customClass="w-5 h-5" />
-          <span class="font-semibold text-[#1d1d1f]">NexusOS</span>
-          <span class="text-black/20">|</span>
-          <span>© 2026 NexusOS. All rights reserved.</span>
+        <!-- 底部向下滑动提示 -->
+        <button
+          @click="goToSlide(1)"
+          class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-[#86868b] hover:text-[#1d1d1f] transition-colors cursor-pointer animate-bounce"
+        >
+          <span class="text-[10px] font-medium tracking-widest uppercase">Scroll</span>
+          <ChevronDown class="w-4 h-4" />
+        </button>
+      </section>
+
+      <!-- ========== SLIDE 1: 巨幅交互工作台演示 ========== -->
+      <section class="h-screen w-full shrink-0 pt-14 px-4 sm:px-8 bg-[#f5f5f7] flex flex-col justify-center overflow-hidden">
+        <div class="max-w-[1140px] w-full mx-auto">
+          <div class="rounded-[1.75rem] border border-black/[0.08] bg-white/80 p-2 sm:p-2.5 shadow-[0_32px_90px_-20px_rgba(15,23,42,0.14)]">
+            <div class="rounded-[1.35rem] bg-white border border-black/[0.06] overflow-hidden flex flex-col">
+
+              <!-- 窗口顶栏 -->
+              <div class="h-11 px-5 bg-[#fbfbfd] border-b border-black/[0.05] flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-2 w-24">
+                  <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#febc2e]"></span>
+                  <span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+                </div>
+
+                <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#f5f5f7] text-xs font-medium text-[#1d1d1f]">
+                  <FolderKanban class="w-3.5 h-3.5 text-indigo-600" />
+                  <select v-model="activeProject" class="bg-transparent outline-none cursor-pointer font-medium">
+                    <option value="cvpr">CVPR 2027 · Manifold Learning</option>
+                    <option value="neurips">NeurIPS · Local RAG Agent</option>
+                    <option value="thesis">PhD Thesis · Chapter 3</option>
+                  </select>
+                </div>
+
+                <div class="w-24 flex justify-end">
+                  <span class="text-[11px] font-mono text-[#86868b]">v1.1.0</span>
+                </div>
+              </div>
+
+              <!-- 窗口主体（自适应视窗高度） -->
+              <div class="flex flex-col md:flex-row h-[calc(100vh-150px)] max-h-[560px] min-h-[420px]">
+                <aside class="w-full md:w-52 shrink-0 bg-[#fbfbfd] border-b md:border-b-0 md:border-r border-black/[0.05] p-3 flex flex-row md:flex-col gap-1 overflow-x-auto">
+                  <button
+                    v-for="tab in stageTabs"
+                    :key="tab.id"
+                    @click="activeTab = tab.id"
+                    class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all shrink-0 whitespace-nowrap cursor-pointer text-left"
+                    :class="activeTab === tab.id
+                      ? 'bg-white text-[#1d1d1f] shadow-[0_2px_8px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.04]'
+                      : 'text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-black/[0.03]'"
+                  >
+                    <component :is="tab.icon" class="w-4 h-4 shrink-0" :class="activeTab === tab.id ? 'text-indigo-600' : 'text-[#86868b]'" />
+                    <span>{{ L.stage.tabs[tab.id] }}</span>
+                  </button>
+
+                  <div class="hidden md:block mt-auto px-3 py-2.5 rounded-xl bg-[#f5f5f7] text-[11px] text-[#6e6e73]">
+                    <div class="flex items-center gap-1.5 font-medium text-[#1d1d1f] mb-0.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Local Storage
+                    </div>
+                    <div class="font-mono text-[10px] truncate">~/.nexusos/{{ activeProject }}</div>
+                  </div>
+                </aside>
+
+                <div class="flex-1 bg-white overflow-hidden relative">
+                  <!-- 1. 科研指挥台 -->
+                  <div v-show="activeTab === 'dashboard'" class="h-full p-5 sm:p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 bg-[#fbfbfd]/50">
+                    <div class="lg:col-span-8 bg-white rounded-2xl border border-black/[0.06] p-5 flex flex-col">
+                      <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-semibold text-[#1d1d1f]">{{ L.stage.dashboard.p0Title }}</h3>
+                        <span class="text-xs font-mono text-[#86868b]">{{ completedTaskCount }} / {{ demoTasks.length }}</span>
+                      </div>
+                      <div class="space-y-2 flex-1">
+                        <label
+                          v-for="task in demoTasks"
+                          :key="task.id"
+                          class="flex items-center gap-3 p-3 rounded-xl transition-all cursor-pointer"
+                          :class="task.done ? 'bg-[#f5f5f7]/60 text-[#86868b] line-through' : 'bg-[#fbfbfd] hover:bg-[#f5f5f7] text-[#1d1d1f]'"
+                        >
+                          <input type="checkbox" v-model="task.done" class="rounded-full border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                          <span class="text-xs sm:text-sm font-medium flex-1">{{ task.title }}</span>
+                          <span class="text-[11px] text-[#86868b]">{{ task.eta }}</span>
+                        </label>
+                      </div>
+                      <div class="mt-4 pt-3 border-t border-black/[0.05] flex gap-2">
+                        <input
+                          v-model="quickNoteInput"
+                          @keyup.enter="addQuickTask"
+                          type="text"
+                          :placeholder="L.stage.dashboard.placeholder"
+                          class="flex-1 text-xs bg-[#f5f5f7] rounded-full px-4 py-2 outline-none focus:ring-2 focus:ring-indigo-500/20"
+                        />
+                        <button @click="addQuickTask" class="px-4 py-2 rounded-full bg-[#1d1d1f] text-white text-xs font-medium hover:bg-[#333336] cursor-pointer">
+                          {{ L.stage.dashboard.add }}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col gap-4">
+                      <div class="bg-white rounded-2xl border border-black/[0.06] p-5 text-center">
+                        <div class="text-[11px] font-medium text-[#86868b] mb-1.5">{{ L.stage.dashboard.timer }}</div>
+                        <div class="text-3xl font-semibold font-mono tracking-tight text-[#1d1d1f] mb-4">{{ formattedTimer }}</div>
+                        <div class="flex gap-2">
+                          <button
+                            @click="toggleTimer"
+                            class="flex-1 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer"
+                            :class="timerRunning ? 'bg-amber-50 text-amber-700' : 'bg-indigo-600 text-white hover:bg-indigo-700'"
+                          >
+                            {{ timerRunning ? L.stage.dashboard.pause : L.stage.dashboard.start }}
+                          </button>
+                          <button @click="resetTimer" class="px-3.5 py-2 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] cursor-pointer">
+                            {{ L.stage.dashboard.reset }}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="bg-white rounded-2xl border border-black/[0.06] p-5 flex-1 flex flex-col justify-between">
+                        <div class="text-xs font-semibold text-[#1d1d1f] mb-2">{{ L.stage.dashboard.deadlines }}</div>
+                        <div class="space-y-2.5 text-xs">
+                          <div class="flex justify-between items-center">
+                            <span class="font-medium text-[#1d1d1f]">ICML 2027</span>
+                            <span class="font-mono text-rose-600 font-semibold">42d</span>
+                          </div>
+                          <div class="flex justify-between items-center">
+                            <span class="font-medium text-[#1d1d1f]">ACL 2027</span>
+                            <span class="font-mono text-indigo-600 font-semibold">68d</span>
+                          </div>
+                          <div class="flex justify-between items-center">
+                            <span class="font-medium text-[#1d1d1f]">NeurIPS 2027</span>
+                            <span class="font-mono text-[#86868b]">154d</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2. 学术智研台 -->
+                  <div v-show="activeTab === 'research'" class="h-full p-5 sm:p-6 overflow-y-auto flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                      <div>
+                        <h3 class="text-sm font-semibold text-[#1d1d1f]">{{ L.stage.research.title }}</h3>
+                        <p class="text-xs text-[#6e6e73] mt-0.5">{{ L.stage.research.desc }}</p>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        <button
+                          v-for="dim in matrixDimensions"
+                          :key="dim.id"
+                          @click="toggleMatrixDim(dim.id)"
+                          class="px-3 py-1 rounded-full text-[11px] font-medium transition-all cursor-pointer"
+                          :class="activeMatrixDims.includes(dim.id) ? 'bg-[#1d1d1f] text-white' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f]'"
+                        >
+                          {{ dim.label }}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-black/[0.06] overflow-x-auto flex-1">
+                      <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr class="bg-[#fbfbfd] border-b border-black/[0.05] text-[#86868b]">
+                            <th class="py-3 px-4 font-medium">Paper</th>
+                            <th v-for="dimId in activeMatrixDims" :key="dimId" class="py-3 px-4 font-medium">{{ getDimLabel(dimId) }}</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-black/[0.04]">
+                          <tr v-for="paper in demoMatrixPapers" :key="paper.id" class="hover:bg-[#fbfbfd]">
+                            <td class="py-3 px-4 font-medium text-[#1d1d1f] max-w-[200px]">
+                              <div class="truncate">{{ paper.title }}</div>
+                              <span class="text-[10px] text-indigo-600 font-mono">{{ paper.venue }}</span>
+                            </td>
+                            <td v-for="dimId in activeMatrixDims" :key="dimId" class="py-3 px-4 text-[#6e6e73]">
+                              {{ paper.fields[dimId] }}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- 3. 本机实验台 -->
+                  <div v-show="activeTab === 'lab'" class="h-full p-5 sm:p-6 overflow-y-auto flex flex-col gap-4 bg-[#fbfbfd]/50">
+                    <div class="grid grid-cols-3 gap-4">
+                      <div class="bg-white rounded-2xl border border-black/[0.06] p-4">
+                        <div class="text-[11px] text-[#86868b] mb-1">RTX 4090</div>
+                        <div class="text-xl font-semibold font-mono text-[#1d1d1f]">78%</div>
+                        <div class="w-full h-1 bg-[#f5f5f7] rounded-full mt-2 overflow-hidden">
+                          <div class="h-full bg-emerald-500 w-[78%] rounded-full"></div>
+                        </div>
+                      </div>
+                      <div class="bg-white rounded-2xl border border-black/[0.06] p-4">
+                        <div class="text-[11px] text-[#86868b] mb-1">RAM · Conda</div>
+                        <div class="text-xl font-semibold font-mono text-[#1d1d1f]">32.4 GB</div>
+                        <div class="w-full h-1 bg-[#f5f5f7] rounded-full mt-2 overflow-hidden">
+                          <div class="h-full bg-indigo-500 w-[50%] rounded-full"></div>
+                        </div>
+                      </div>
+                      <div class="bg-white rounded-2xl border border-black/[0.06] p-4">
+                        <div class="text-[11px] text-[#86868b] mb-1">Best Val Acc</div>
+                        <div class="text-xl font-semibold font-mono text-emerald-600">94.8%</div>
+                        <div class="text-[10px] font-mono text-[#86868b] mt-1.5">Epoch 100/100</div>
+                      </div>
+                    </div>
+
+                    <div class="flex-1 bg-white rounded-2xl border border-black/[0.06] p-5 flex flex-col">
+                      <div class="flex justify-between items-center mb-3 text-xs">
+                        <span class="font-semibold text-[#1d1d1f]">Live Training Curves</span>
+                        <span class="font-mono text-[#86868b]">train_agpn.py</span>
+                      </div>
+                      <div class="flex-1 flex items-center justify-center bg-[#fbfbfd] rounded-xl p-4">
+                        <svg viewBox="0 0 420 150" class="w-full h-full max-h-[180px]">
+                          <g stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 4">
+                            <line x1="20" y1="30" x2="400" y2="30" />
+                            <line x1="20" y1="75" x2="400" y2="75" />
+                            <line x1="20" y1="120" x2="400" y2="120" />
+                          </g>
+                          <path d="M 20 28 Q 100 45, 180 85 T 310 115 T 400 124" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linecap="round" />
+                          <path d="M 20 122 Q 110 80, 200 52 T 320 32 T 400 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 4. AI PDF 阅读器 -->
+                  <div v-show="activeTab === 'reader'" class="h-full flex flex-col md:flex-row">
+                    <div class="flex-1 p-6 overflow-y-auto border-b md:border-b-0 md:border-r border-black/[0.05]">
+                      <div class="text-[11px] font-mono text-indigo-600 mb-2">IEEE TPAMI · Auto Metadata</div>
+                      <h3 class="text-xl font-bold text-[#1d1d1f] mb-4 font-serif">Adaptive Prototype Network with Geodesic Distance</h3>
+                      <p class="text-sm text-[#6e6e73] leading-relaxed mb-4">
+                        In few-shot fault diagnosis, traditional Euclidean distance metrics often fail to capture the true underlying manifold structure of the feature space.
+                      </p>
+                      <p class="text-sm text-indigo-950 bg-indigo-50/80 px-3 py-2 rounded-xl leading-relaxed">
+                        We propose an adaptive generic prototype network (AGPN) that integrates geodesic distance along the learned Riemannian manifold.
+                      </p>
+                    </div>
+                    <div class="w-full md:w-72 bg-[#fbfbfd] p-5 space-y-4 overflow-y-auto">
+                      <div class="text-xs font-semibold text-[#1d1d1f] flex items-center gap-1.5">
+                        <Bot class="w-4 h-4 text-indigo-600" /> AI Assistant
+                      </div>
+                      <div class="bg-white rounded-xl p-4 border border-black/[0.05] text-xs text-[#1d1d1f] leading-relaxed">
+                        {{ L.stage.reader.translation }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 5. 论文工坊 -->
+                  <div v-show="activeTab === 'studio'" class="h-full flex flex-col md:flex-row">
+                    <div class="w-full md:w-1/2 bg-[#16181d] p-6 text-slate-300 font-mono text-xs leading-relaxed">
+                      <div class="text-[10px] text-slate-500 mb-4 flex justify-between">
+                        <span>main.tex</span>
+                        <span class="text-emerald-400">SyncTeX · Word ↔ LaTeX</span>
+                      </div>
+                      <div class="space-y-2">
+                        <div><span class="text-pink-400">\section</span>{<span class="text-emerald-300">Methodology</span>}</div>
+                        <div>Given support set $S$, geodesic distance on $\mathcal{M}$:</div>
+                        <div class="text-cyan-300">d_g(x_i, c_k) = \inf_\gamma \int_0^1 \|\dot{\gamma}(t)\| dt</div>
+                      </div>
+                    </div>
+                    <div class="w-full md:w-1/2 bg-[#f5f5f7] p-6 flex items-center justify-center">
+                      <div class="w-full max-w-[260px] bg-white rounded-2xl shadow-md p-6 space-y-3">
+                        <div class="text-xs font-bold font-serif text-center text-[#1d1d1f]">3. Methodology</div>
+                        <div class="h-1.5 bg-[#f5f5f7] rounded w-full"></div>
+                        <div class="h-1.5 bg-[#f5f5f7] rounded w-4/5"></div>
+                        <div class="py-3 px-2 bg-[#fbfbfd] rounded-xl text-center font-serif italic text-xs text-[#1d1d1f]">
+                          d<sub>g</sub>(x<sub>i</sub>, c<sub>k</sub>) = inf ∫ ||γ'(t)|| dt
+                        </div>
+                        <div class="text-[10px] text-emerald-600 font-medium text-center pt-1">✓ Preflight Check Passed</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SLIDE 2: 六大核心进化（紧凑 3x2 网格，单屏完整呈现） ========== -->
+      <section class="h-screen w-full shrink-0 pt-14 px-6 bg-white flex flex-col justify-center overflow-hidden">
+        <div class="max-w-[1140px] w-full mx-auto">
+          <!-- 精简紧凑的区块标题 -->
+          <div class="mb-7 sm:mb-8">
+            <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f] mb-1.5">
+              {{ L.highlights.title }}
+            </h2>
+            <p class="text-sm sm:text-base text-[#6e6e73]">
+              {{ L.highlights.subtitle }}
+            </p>
+          </div>
+
+          <!-- 紧凑 3x2 Bento 卡片组（大幅缩小卡片内部留白） -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div
+              v-for="(card, idx) in L.highlights.cards"
+              :key="card.id"
+              @click="activeFeatureModal = card"
+              class="rounded-2xl bg-[#f5f5f7] hover:bg-white border border-transparent hover:border-black/[0.08] p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 cursor-pointer group"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-[#1d1d1f] shadow-2xs group-hover:bg-[#1d1d1f] group-hover:text-white transition-colors">
+                  <component :is="highlightIcons[idx]" class="w-4 h-4" />
+                </div>
+                <span class="w-7 h-7 rounded-full bg-white/80 flex items-center justify-center text-[#6e6e73] group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
+                  <Plus class="w-3.5 h-3.5" />
+                </span>
+              </div>
+
+              <div>
+                <div class="text-[11px] font-semibold text-indigo-600 mb-1">{{ card.kicker }}</div>
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-[#1d1d1f] mb-1.5 leading-snug">
+                  {{ card.title }}
+                </h3>
+                <p class="text-xs sm:text-[13px] text-[#6e6e73] leading-relaxed">
+                  {{ card.desc }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SLIDE 3: 核心指标大字墙 ========== -->
+      <section class="h-screen w-full shrink-0 pt-14 px-6 bg-[#f5f5f7] flex flex-col justify-center overflow-hidden">
+        <div class="max-w-[1140px] w-full mx-auto">
+          <div class="max-w-3xl mx-auto text-center mb-16">
+            <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-[#1d1d1f] mb-4 leading-[1.1]">
+              {{ L.privacy.title }}
+            </h2>
+            <p class="text-base sm:text-lg text-[#6e6e73] leading-relaxed">
+              {{ L.privacy.subtitle }}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 text-center">
+            <div v-for="(stat, i) in L.privacy.stats" :key="i" class="space-y-2">
+              <div class="text-4xl sm:text-6xl font-bold tracking-tight bg-gradient-to-br from-[#1d1d1f] via-[#1d1d1f] to-indigo-600 bg-clip-text text-transparent">
+                {{ stat.value }}
+              </div>
+              <div class="text-sm font-medium text-[#6e6e73]">{{ stat.label }}</div>
+            </div>
+          </div>
+
+          <div class="mt-14 text-center">
+            <button
+              @click="showPrivacyModal = true"
+              class="inline-flex items-center gap-1.5 text-sm font-medium text-indigo-600 hover:underline cursor-pointer"
+            >
+              <span>{{ L.privacy.readMore }}</span>
+              <ChevronRight class="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SLIDE 4: 下载与页脚 ========== -->
+      <section class="h-screen w-full shrink-0 pt-14 bg-white flex flex-col justify-between overflow-hidden">
+        <div class="flex-1 flex items-center justify-center px-6">
+          <div class="max-w-[880px] w-full rounded-[2rem] bg-[#f5f5f7] p-7 sm:p-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/[0.06]">
+              <div>
+                <div class="text-xs font-semibold text-indigo-600 mb-1">
+                  {{ latestRelease?.version || 'v1.1.0' }} · {{ latestRelease?.date || '2026-12-20' }}
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#1d1d1f]">
+                  {{ L.download.title }}
+                </h2>
+              </div>
+
+              <div class="inline-flex items-center gap-1 p-1 rounded-full bg-white self-start">
+                <button
+                  v-for="plat in platforms"
+                  :key="plat.id"
+                  @click="selectedPlatform = plat.id"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
+                  :class="selectedPlatform === plat.id ? 'bg-[#1d1d1f] text-white' : 'text-[#6e6e73] hover:text-[#1d1d1f]'"
+                >
+                  <component :is="plat.icon" class="w-3.5 h-3.5" />
+                  <span>{{ plat.name }}</span>
+                </button>
+              </div>
+            </div>
+
+            <ul class="py-6 space-y-2.5 text-xs sm:text-sm text-[#424245] leading-relaxed">
+              <li v-for="(item, idx) in getReleaseHighlights(latestRelease).slice(0, 5)" :key="idx" class="flex items-start gap-2.5">
+                <Check class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0" />
+                <span v-html="item"></span>
+              </li>
+            </ul>
+
+            <div class="pt-5 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4 text-xs font-medium text-[#6e6e73]">
+                <button @click="showHistoryModal = true" class="hover:text-[#1d1d1f] transition-colors cursor-pointer">{{ L.download.history }}</button>
+                <span class="text-black/15">·</span>
+                <button @click="showBugsModal = true" class="hover:text-[#1d1d1f] transition-colors cursor-pointer">{{ L.download.knownBugs }} ({{ filteredBugs.length }})</button>
+                <span class="text-black/15">·</span>
+                <button @click="showFaqModal = true" class="hover:text-[#1d1d1f] transition-colors cursor-pointer">FAQ</button>
+              </div>
+
+              <template v-if="latestRelease && isReleaseAvailable(latestRelease) && getDownloadUrl(latestRelease, selectedPlatform)">
+                <a
+                  :href="getDownloadUrl(latestRelease, selectedPlatform)"
+                  @click="recordDownload"
+                  target="_blank"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-white px-7 py-3 text-sm font-medium hover:bg-[#333336] transition-colors"
+                >
+                  <Download class="w-4 h-4 text-cyan-300" />
+                  <span>{{ L.hero.downloadFor }} {{ getPlatformName(selectedPlatform) }}</span>
+                </a>
+              </template>
+              <template v-else>
+                <button
+                  @click="showToast(L.download.upcomingToast)"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1d1d1f] text-white px-7 py-3 text-sm font-medium hover:bg-[#333336] transition-colors cursor-pointer"
+                >
+                  <Download class="w-4 h-4 text-cyan-300" />
+                  <span>{{ latestRelease?.version || 'v1.1.0' }} · {{ L.download.comingSoon }}</span>
+                </button>
+              </template>
+            </div>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6">
-          <a href="https://github.com/Tomoyo-Kusosawa/NexusOS/issues" target="_blank" class="hover:text-[#1d1d1f] transition-colors">GitHub</a>
-          <a href="mailto:support@nexusos.top" class="hover:text-[#1d1d1f] transition-colors">support@nexusos.top</a>
-          <button @click="showPrivacyModal = true" class="hover:text-[#1d1d1f] transition-colors cursor-pointer">{{ L.footer.privacy }}</button>
-          <span class="font-mono text-[11px] text-[#86868b]">{{ visitCount }} views · {{ downloadCount }} downloads</span>
-        </div>
-      </div>
-    </footer>
+        <!-- 底部极简页脚 -->
+        <footer class="border-t border-black/[0.06] py-5 px-6 shrink-0">
+          <div class="max-w-[1140px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6e6e73]">
+            <div class="flex items-center gap-2">
+              <NexusLogo customClass="w-5 h-5" />
+              <span class="font-semibold text-[#1d1d1f]">NexusOS</span>
+              <span class="text-black/20">|</span>
+              <span>© 2026 NexusOS</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-5">
+              <a href="https://github.com/Tomoyo-Kusosawa/NexusOS/issues" target="_blank" class="hover:text-[#1d1d1f]">GitHub</a>
+              <a href="mailto:support@nexusos.top" class="hover:text-[#1d1d1f]">support@nexusos.top</a>
+              <button @click="showPrivacyModal = true" class="hover:text-[#1d1d1f] cursor-pointer">{{ L.footer.privacy }}</button>
+              <span class="font-mono text-[11px] text-[#86868b]">{{ visitCount }} views · {{ downloadCount }} downloads</span>
+            </div>
+          </div>
+        </footer>
+      </section>
+    </div>
 
-    <!-- ==================== 弹窗：特性深度详情（Apple Sheet） ==================== -->
+    <!-- ==================== 弹窗：特性深度详情 ==================== -->
     <Teleport to="body">
       <div v-if="activeFeatureModal" class="fixed inset-0 z-[110] bg-black/35 backdrop-blur-md flex items-center justify-center p-4" @click.self="activeFeatureModal = null">
         <div class="bg-white rounded-[2rem] w-full max-w-xl p-8 sm:p-10 shadow-2xl relative">
@@ -731,7 +744,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import {
-  ArrowRight, ChevronRight, Download, Globe, Check, Search, X, Plus,
+  ArrowRight, ChevronRight, ChevronDown, Download, Globe, Check, Search, X, Plus,
   Monitor, Laptop, Terminal, LayoutGrid, FolderKanban, Radar, Activity,
   BookOpen, FileText, Bot, PackageCheck
 } from 'lucide-vue-next'
@@ -740,10 +753,59 @@ import { useI18n } from 'vue-i18n'
 import { releaseData } from './data/releases'
 import { knownBugsData } from './data/bugs'
 
+// ==================== 全屏单页翻页控制 ====================
+const totalSlides = 5
+const currentSlide = ref(0)
+let isTransitioning = false
+let touchStartY = 0
+
+const navItems = [
+  { key: 'overview', slide: 1 },
+  { key: 'highlights', slide: 2 },
+  { key: 'privacy', slide: 3 },
+  { key: 'download', slide: 4 }
+]
+
+const anyModalOpen = computed(() =>
+  Boolean(activeFeatureModal.value || showCommandModal.value || showHistoryModal.value || showBugsModal.value || showFaqModal.value || showPrivacyModal.value)
+)
+
+function goToSlide(index) {
+  if (index < 0 || index >= totalSlides || index === currentSlide.value) return
+  currentSlide.value = index
+}
+
+function handleWheel(e) {
+  if (anyModalOpen.value || isTransitioning) return
+  if (Math.abs(e.deltaY) < 20) return
+  isTransitioning = true
+  if (e.deltaY > 0 && currentSlide.value < totalSlides - 1) {
+    currentSlide.value++
+  } else if (e.deltaY < 0 && currentSlide.value > 0) {
+    currentSlide.value--
+  }
+  setTimeout(() => { isTransitioning = false }, 720)
+}
+
+function handleTouchStart(e) {
+  touchStartY = e.touches[0].clientY
+}
+
+function handleTouchEnd(e) {
+  if (anyModalOpen.value || isTransitioning) return
+  const diff = touchStartY - e.changedTouches[0].clientY
+  if (Math.abs(diff) < 50) return
+  isTransitioning = true
+  if (diff > 0 && currentSlide.value < totalSlides - 1) currentSlide.value++
+  else if (diff < 0 && currentSlide.value > 0) currentSlide.value--
+  setTimeout(() => { isTransitioning = false }, 720)
+}
+
 // ==================== 内置精炼三语文案 ====================
 const copyDict = {
   'zh-CN': {
-    nav: { overview: '概览', highlights: '核心特性', privacy: '本地优先', download: '下载', quickSearch: '快捷跳转', getBtn: '获取 v1.1.0' },
+    nav: { overview: '工作台', highlights: '核心进化', privacy: '本地优先', download: '下载', quickSearch: '快捷跳转', getBtn: '获取 v1.1.0' },
+    slides: ['首页', '工作台演示', '六大核心进化', '本地优先', '下载'],
     hero: {
       upcomingEyebrow: 'NexusOS v1.1.0 · 2026 年 12 月 20 日发布',
       releasedEyebrow: 'NexusOS v1.1.0 现已发布',
@@ -764,36 +826,12 @@ const copyDict = {
       title: '为严肃科研，重新设计。',
       subtitle: '六大核心进化，覆盖从文献调研到论文投稿的完整闭环。',
       cards: [
-        {
-          id: 'visual', kicker: '界面与视觉', title: '单屏科研指挥台，一眼掌控全局。',
-          desc: '启用全新极简应用图标与全端自适应排版，任意缩放不溢出。',
-          details: ['窗口、任务栏、托盘与安装程序统一更新新版图标。', '集成 P0 任务、顶会倒计时、专注计时器与 Ctrl+K 命令面板。']
-        },
-        {
-          id: 'project', kicker: 'Project Hub', title: '多课题全局隔离。',
-          desc: '顶栏一键切换课题，文献、实验、笔记与待办互不干扰。',
-          details: ['支持多课题独立上下文切换。', '新增「归入资产」工具，历史数据一键批量归档。']
-        },
-        {
-          id: 'research', kicker: '学术智研台', title: '15 维全文文献对比矩阵。',
-          desc: '直连 arXiv / OpenAlex 前沿雷达，自动通读 PDF 并横向提炼。',
-          details: ['支持多镜像高速下载与自定义默认 PDF 目录。', '内置 CCF 截稿日历与学术出图工坊。']
-        },
-        {
-          id: 'lab', kicker: '本机实验台', title: 'GPU 监控与训练曲线，实时联动。',
-          desc: '监测本机硬件与 Git/Conda 环境，内置脚本直跑并自动解析指标曲线。',
-          details: ['自动捕获终端日志并绘制 Loss / Acc / F1 曲线。', '支持本地文件夹静默入库及 Zotero / Obsidian 双向同步。']
-        },
-        {
-          id: 'studio', kicker: '论文工坊', title: 'Word ↔ LaTeX 双向流转。',
-          desc: '集成公式表格 OCR、SyncTeX 双向定位、Preflight 体检与 Rebuttal 助手。',
-          details: ['PDF 元数据自适应提取，结合 Crossref / OpenAlex 自动补全。', '接入 OpenAlex 自动引文发现与知识图谱构网。']
-        },
-        {
-          id: 'installer', kicker: '无损升级', title: '覆盖安装，数据零丢失。',
-          desc: '升级自动保留 ~/.nexusos 中的全部数据库、PDF 文献库与密钥。',
-          details: ['修复 Windows 环境探测，开箱即用。']
-        }
+        { id: 'visual', kicker: '界面与视觉', title: '单屏科研指挥台', desc: '启用全新极简应用图标与全端自适应排版，任意缩放不溢出。', details: ['窗口、任务栏、托盘与安装程序统一更新新版图标。', '集成 P0 任务、顶会倒计时、专注计时器与 Ctrl+K 命令面板。'] },
+        { id: 'project', kicker: 'Project Hub', title: '多课题全局隔离', desc: '顶栏一键切换课题，文献、实验、笔记与待办互不干扰。', details: ['支持多课题独立上下文切换。', '新增「归入资产」工具，历史数据一键批量归档。'] },
+        { id: 'research', kicker: '学术智研台', title: '15 维文献对比矩阵', desc: '直连 arXiv / OpenAlex 前沿雷达，自动通读 PDF 并横向提炼。', details: ['支持多镜像高速下载与自定义默认 PDF 目录。', '内置 CCF 截稿日历与学术出图工坊。'] },
+        { id: 'lab', kicker: '本机实验台', title: 'GPU 与训练曲线联动', desc: '监测本机硬件与 Git/Conda 环境，内置脚本直跑并自动解析指标。', details: ['自动捕获终端日志并绘制 Loss / Acc / F1 曲线。', '支持本地文件夹静默入库及 Zotero / Obsidian 双向同步。'] },
+        { id: 'studio', kicker: '论文工坊', title: 'Word ↔ LaTeX 双向流转', desc: '集成公式表格 OCR、SyncTeX 双向定位、Preflight 体检与 Rebuttal 助手。', details: ['PDF 元数据自适应提取，结合 Crossref / OpenAlex 自动补全。', '接入 OpenAlex 自动引文发现与知识图谱构网。'] },
+        { id: 'installer', kicker: '无损升级', title: '覆盖安装，数据零丢失', desc: '升级自动保留 ~/.nexusos 中的全部数据库、PDF 文献库与密钥。', details: ['修复 Windows 环境探测，开箱即用。'] }
       ]
     },
     privacy: {
@@ -811,15 +849,9 @@ const copyDict = {
         '当您主动配置大模型 API 或查询 arXiv / OpenAlex 时，请求仅由本机直接发出，不经过 NexusOS 服务器中转或留存。'
       ]
     },
-    download: {
-      title: '准备就绪，即刻开始。',
-      history: '历史版本',
-      knownBugs: '已知问题',
-      comingSoon: '敬请期待',
-      upcomingToast: 'v1.1.0 将于 2026-12-20 正式开放下载。'
-    },
+    download: { title: '准备就绪，即刻开始。', history: '历史版本', knownBugs: '已知问题', comingSoon: '敬请期待', upcomingToast: 'v1.1.0 将于 2026-12-20 正式开放下载。' },
     footer: { privacy: '隐私声明' },
-    command: { placeholder: '跳转到区块或打开窗口...' },
+    command: { placeholder: '跳转到页面或打开窗口...' },
     common: { noBugs: '当前平台暂无已知问题。' },
     faq: [
       { q: '升级到 v1.1.0 会丢失旧数据吗？', a: '不会。覆盖安装会自动保留 ~/.nexusos 中的 SQLite 数据库、PDF 文献库与本地配置。' },
@@ -827,7 +859,8 @@ const copyDict = {
     ]
   },
   'zh-TW': {
-    nav: { overview: '概覽', highlights: '核心特性', privacy: '本地優先', download: '下載', quickSearch: '快捷跳轉', getBtn: '取得 v1.1.0' },
+    nav: { overview: '工作台', highlights: '核心進化', privacy: '本地優先', download: '下載', quickSearch: '快捷跳轉', getBtn: '取得 v1.1.0' },
+    slides: ['首頁', '工作台演示', '六大核心進化', '本地優先', '下載'],
     hero: {
       upcomingEyebrow: 'NexusOS v1.1.0 · 2026 年 12 月 20 日發布',
       releasedEyebrow: 'NexusOS v1.1.0 現已發布',
@@ -848,12 +881,12 @@ const copyDict = {
       title: '為嚴肅科研，重新設計。',
       subtitle: '六大核心進化，覆蓋從文獻調研到論文投稿的完整閉環。',
       cards: [
-        { id: 'visual', kicker: '介面與視覺', title: '單屏科研指揮台，一眼掌控全局。', desc: '啟用全新極簡應用圖示與全端自適應排版。', details: ['全線更新新版極簡圖示。', '整合 P0 任務、頂會倒數與專注計時器。'] },
-        { id: 'project', kicker: 'Project Hub', title: '多課題全局隔離。', desc: '頂欄一鍵切換課題，文獻與實驗互不干擾。', details: ['新增「歸入資產」批量歸檔工具。'] },
-        { id: 'research', kicker: '學術智研台', title: '15 維全文文獻對比矩陣。', desc: '直連 arXiv / OpenAlex 前沿雷達，自動通讀提煉。', details: ['內建 CCF 截稿日曆與學術出圖工坊。'] },
-        { id: 'lab', kicker: '本機實驗台', title: 'GPU 監控與訓練曲線，即時聯動。', desc: '監測硬體與 Git/Conda，支援 Zotero / Obsidian 雙向同步。', details: ['自動解析 Loss / Acc / F1 曲線。'] },
-        { id: 'studio', kicker: '論文工坊', title: 'Word ↔ LaTeX 雙向流轉。', desc: '整合公式表格 OCR、SyncTeX、Preflight 體檢與 Rebuttal 助手。', details: ['接入 OpenAlex 自動引文圖譜。'] },
-        { id: 'installer', kicker: '無損升級', title: '覆蓋安裝，資料零遺失。', desc: '升級自動保留 ~/.nexusos 中的全部資料庫與文獻庫。', details: ['修復 Windows 環境探測。'] }
+        { id: 'visual', kicker: '介面與視覺', title: '單屏科研指揮台', desc: '啟用全新極簡應用圖示與全端自適應排版。', details: ['全線更新新版極簡圖示。', '整合 P0 任務、頂會倒數與專注計時器。'] },
+        { id: 'project', kicker: 'Project Hub', title: '多課題全局隔離', desc: '頂欄一鍵切換課題，文獻與實驗互不干擾。', details: ['新增「歸入資產」批量歸檔工具。'] },
+        { id: 'research', kicker: '學術智研台', title: '15 維文獻對比矩陣', desc: '直連 arXiv / OpenAlex 前沿雷達，自動通讀提煉。', details: ['內建 CCF 截稿日曆與學術出圖工坊。'] },
+        { id: 'lab', kicker: '本機實驗台', title: 'GPU 與訓練曲線聯動', desc: '監測硬體與 Git/Conda，支援 Zotero / Obsidian 雙向同步。', details: ['自動解析 Loss / Acc / F1 曲線。'] },
+        { id: 'studio', kicker: '論文工坊', title: 'Word ↔ LaTeX 雙向流轉', desc: '整合公式表格 OCR、SyncTeX、Preflight 體檢與 Rebuttal 助手。', details: ['接入 OpenAlex 自動引文圖譜。'] },
+        { id: 'installer', kicker: '無損升級', title: '覆蓋安裝，資料零遺失', desc: '升級自動保留 ~/.nexusos 中的全部資料庫與文獻庫。', details: ['修復 Windows 環境探測。'] }
       ]
     },
     privacy: {
@@ -870,12 +903,13 @@ const copyDict = {
     },
     download: { title: '準備就緒，即刻開始。', history: '歷史版本', knownBugs: '已知問題', comingSoon: '敬請期待', upcomingToast: 'v1.1.0 將於 2026-12-20 正式開放下載。' },
     footer: { privacy: '隱私聲明' },
-    command: { placeholder: '跳轉到區塊或開啟視窗...' },
+    command: { placeholder: '跳轉到頁面或開啟視窗...' },
     common: { noBugs: '當前平台暫無已知問題。' },
     faq: [{ q: '升級到 v1.1.0 會遺失舊資料嗎？', a: '不會，覆蓋安裝會自動保留 ~/.nexusos 中的所有資料。' }]
   },
   'en-US': {
-    nav: { overview: 'Overview', highlights: 'Features', privacy: 'Local-First', download: 'Download', quickSearch: 'Quick Jump', getBtn: 'Get v1.1.0' },
+    nav: { overview: 'Workspace', highlights: 'Features', privacy: 'Local-First', download: 'Download', quickSearch: 'Quick Jump', getBtn: 'Get v1.1.0' },
+    slides: ['Home', 'Workspace', 'Features', 'Local-First', 'Download'],
     hero: {
       upcomingEyebrow: 'NexusOS v1.1.0 · Coming December 20, 2026',
       releasedEyebrow: 'NexusOS v1.1.0 is Now Available',
@@ -896,12 +930,12 @@ const copyDict = {
       title: 'Designed for serious research.',
       subtitle: 'Six core upgrades covering your entire workflow from discovery to submission.',
       cards: [
-        { id: 'visual', kicker: 'Design', title: 'Single-screen Command Hub.', desc: 'New minimalist icon and responsive layout that scales cleanly at any size.', details: ['Unified new app icon across all surfaces.', 'P0 tasks, deadlines, focus timer, and Ctrl+K palette.'] },
-        { id: 'project', kicker: 'Project Hub', title: 'True project isolation.', desc: 'Switch research projects in one click with isolated papers, notes, and tasks.', details: ['Batch assign legacy assets in seconds.'] },
-        { id: 'research', kicker: 'Research Hub', title: '15-dimension paper matrix.', desc: 'Live arXiv / OpenAlex radar with full-text PDF extraction.', details: ['Custom PDF download directory and CCF calendar.'] },
-        { id: 'lab', kicker: 'Local Lab', title: 'Live GPU & training curves.', desc: 'Monitor hardware, run scripts, and sync with Zotero & Obsidian.', details: ['Auto-parses Loss / Acc / F1 from terminal logs.'] },
-        { id: 'studio', kicker: 'Paper Studio', title: 'Two-way Word ↔ LaTeX.', desc: 'Formula OCR, SyncTeX, Preflight checks, and Rebuttal assistant.', details: ['Adaptive PDF metadata and OpenAlex citation graphs.'] },
-        { id: 'installer', kicker: 'Lossless', title: 'Upgrade with zero data loss.', desc: 'In-place updates automatically preserve your entire ~/.nexusos folder.', details: ['Fixed Windows environment detection.'] }
+        { id: 'visual', kicker: 'Design', title: 'Single-screen Command Hub', desc: 'New minimalist icon and responsive layout that scales cleanly at any size.', details: ['Unified new app icon across all surfaces.', 'P0 tasks, deadlines, focus timer, and Ctrl+K palette.'] },
+        { id: 'project', kicker: 'Project Hub', title: 'True project isolation', desc: 'Switch research projects in one click with isolated papers, notes, and tasks.', details: ['Batch assign legacy assets in seconds.'] },
+        { id: 'research', kicker: 'Research Hub', title: '15-dim paper matrix', desc: 'Live arXiv / OpenAlex radar with full-text PDF extraction.', details: ['Custom PDF download directory and CCF calendar.'] },
+        { id: 'lab', kicker: 'Local Lab', title: 'Live GPU & curves', desc: 'Monitor hardware, run scripts, and sync with Zotero & Obsidian.', details: ['Auto-parses Loss / Acc / F1 from terminal logs.'] },
+        { id: 'studio', kicker: 'Paper Studio', title: 'Two-way Word ↔ LaTeX', desc: 'Formula OCR, SyncTeX, Preflight checks, and Rebuttal assistant.', details: ['Adaptive PDF metadata and OpenAlex citation graphs.'] },
+        { id: 'installer', kicker: 'Lossless', title: 'Zero data loss upgrades', desc: 'In-place updates automatically preserve your entire ~/.nexusos folder.', details: ['Fixed Windows environment detection.'] }
       ]
     },
     privacy: {
@@ -918,7 +952,7 @@ const copyDict = {
     },
     download: { title: 'Ready when you are.', history: 'Release History', knownBugs: 'Known Issues', comingSoon: 'Coming Soon', upcomingToast: 'v1.1.0 launches on Dec 20, 2026.' },
     footer: { privacy: 'Privacy' },
-    command: { placeholder: 'Jump to section or modal...' },
+    command: { placeholder: 'Jump to slide or open modal...' },
     common: { noBugs: 'No known issues on this platform.' },
     faq: [{ q: 'Will upgrading overwrite my data?', a: 'No. Your ~/.nexusos directory is automatically preserved.' }]
   }
@@ -934,6 +968,7 @@ const languages = [
 const currentLang = ref(locale.value || 'zh-CN')
 const langDropdownOpen = ref(false)
 const L = computed(() => copyDict[currentLang.value] || copyDict['zh-CN'])
+const slideNames = computed(() => L.value.slides || [])
 const currentLangShort = computed(() => languages.find(l => l.code === currentLang.value)?.short || '简')
 
 function setLanguage(code) {
@@ -966,7 +1001,7 @@ const hasUpcomingRelease = computed(() => latestRelease.value && !isReleaseAvail
 const getReleaseHighlights = (r) => r?.i18n?.[currentLang.value]?.highlights || r?.i18n?.['zh-CN']?.highlights || []
 const getReleaseFullNotes = (r) => r?.i18n?.[currentLang.value]?.fullNotes || r?.i18n?.['zh-CN']?.fullNotes || []
 
-// ==================== 巨幅软件视窗交互 ====================
+// ==================== 工作台交互 ====================
 const activeTab = ref('dashboard')
 const activeProject = ref('cvpr')
 const stageTabs = [
@@ -1032,10 +1067,11 @@ const commandQuery = ref('')
 const commandInputRef = ref(null)
 
 const commands = computed(() => [
-  { id: 'stage', label: L.value.nav.overview, action: () => document.getElementById('stage')?.scrollIntoView({ behavior: 'smooth' }) },
-  { id: 'highlights', label: L.value.nav.highlights, action: () => document.getElementById('highlights')?.scrollIntoView({ behavior: 'smooth' }) },
-  { id: 'privacy', label: L.value.nav.privacy, action: () => document.getElementById('privacy')?.scrollIntoView({ behavior: 'smooth' }) },
-  { id: 'download', label: L.value.nav.download, action: () => document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' }) },
+  { id: 'home', label: L.value.slides[0], action: () => goToSlide(0) },
+  { id: 'stage', label: L.value.nav.overview, action: () => goToSlide(1) },
+  { id: 'highlights', label: L.value.nav.highlights, action: () => goToSlide(2) },
+  { id: 'privacy', label: L.value.nav.privacy, action: () => goToSlide(3) },
+  { id: 'download', label: L.value.nav.download, action: () => goToSlide(4) },
   { id: 'history', label: L.value.download.history, action: () => { showHistoryModal.value = true } },
   { id: 'faq', label: 'FAQ', action: () => { showFaqModal.value = true } }
 ])
@@ -1074,14 +1110,29 @@ async function recordDownload() {
   } catch {}
 }
 
-const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
-const stageVisible = ref(false)
-const stageSection = ref(null)
-let observer = null
-
 function onKeydown(e) {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette() }
-  else if (e.key === 'Escape') { showCommandModal.value = false; activeFeatureModal.value = null }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault()
+    openCommandPalette()
+    return
+  }
+  if (e.key === 'Escape') {
+    showCommandModal.value = false
+    activeFeatureModal.value = null
+    showHistoryModal.value = false
+    showBugsModal.value = false
+    showFaqModal.value = false
+    showPrivacyModal.value = false
+    return
+  }
+  if (anyModalOpen.value || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    e.preventDefault()
+    if (currentSlide.value < totalSlides - 1) currentSlide.value++
+  } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault()
+    if (currentSlide.value > 0) currentSlide.value--
+  }
 }
 
 onMounted(() => {
@@ -1089,15 +1140,10 @@ onMounted(() => {
   if (saved && ['zh-CN', 'zh-TW', 'en-US'].includes(saved)) { currentLang.value = saved; locale.value = saved }
   recordVisit()
   window.addEventListener('keydown', onKeydown)
-  observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { if (entry.isIntersecting) { stageVisible.value = true; observer.unobserve(entry.target) } })
-  }, { threshold: 0.08 })
-  if (stageSection.value) observer.observe(stageSection.value)
 })
 
 onUnmounted(() => {
   clearInterval(timerInterval)
   window.removeEventListener('keydown', onKeydown)
-  if (observer && stageSection.value) observer.unobserve(stageSection.value)
 })
 </script>
