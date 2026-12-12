@@ -2,20 +2,20 @@
 
 export const releaseData = [
   {
-    version: 'v1.2.0',
+    version: 'v1.1.0',
     date: '2026-12-20',
     releaseTime: '2026-12-20T00:00:00+08:00',
     visibleTime: '2026-12-10T00:00:00+08:00',
     downloads: {
-      windows: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.2.0/NexusOS_Setup_v1.2.0.exe',
-      macos: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.2.0/NexusOS_Setup_v1.2.0_macOS.dmg',
-      linux: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.2.0/NexusOS_Setup_v1.2.0_Linux.tar.xz'
+      windows: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.1.0/NexusOS_Setup_v1.1.0.exe',
+      macos: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.1.0/NexusOS_Setup_v1.1.0_macOS.dmg',
+      linux: 'https://gh-proxy.com/https://github.com/Tomoyo-Kusosawa/NexusOS/releases/download/v1.1.0/NexusOS_Setup_v1.1.0_Linux.tar.xz'
     },
     isLatest: true,
     available: true,
     i18n: {
       'zh-CN': {
-        title: 'v1.2.0 · 冰霜黑曜折晶版',
+        title: 'v1.1.0 ',
         highlights: [
           '<b>全新品牌视觉 & 窗口自适应重构：</b>全线启用简约立体「冰霜黑曜折晶」图标；全面重构桌面响应式排版，首页精简为无滚动单屏科研指挥台。',
           '<b>课题工作空间 (Project Hub)：</b>实现多课题全局隔离切换，支持将已有文献、实验、笔记、待办一键批量归入对应课题。',

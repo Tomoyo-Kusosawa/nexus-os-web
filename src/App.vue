@@ -14,39 +14,18 @@
           <span class="font-semibold text-[15px] tracking-tight text-[#1d1d1f]">NexusOS</span>
         </button>
 
-        <!-- 中部极简导航（绑定整页切换） -->
-        <nav class="hidden md:flex items-center gap-8 text-xs font-medium">
-          <button
-            v-for="item in navItems"
-            :key="item.slide"
-            @click="goToSlide(item.slide)"
-            class="transition-colors cursor-pointer"
-            :class="currentSlide === item.slide ? 'text-[#1d1d1f] font-semibold' : 'text-[#1d1d1f]/60 hover:text-[#1d1d1f]'"
-          >
-            {{ L.nav[item.key] }}
-          </button>
-        </nav>
-
         <!-- 右侧极简操作 -->
         <div class="flex items-center gap-3">
-          <button
-            @click="openCommandPalette"
-            class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-black/[0.04] transition-colors cursor-pointer"
-            :title="L.nav.quickSearch"
-          >
-            <Search class="w-3.5 h-3.5" />
-            <span class="font-mono text-[10px]">⌘K</span>
-          </button>
-
           <!-- 语言切换 -->
           <div class="relative">
             <button
               @click="langDropdownOpen = !langDropdownOpen"
               @blur="closeLangDropdown"
-              class="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-black/[0.04] transition-colors cursor-pointer"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] hover:bg-black/[0.04] transition-colors cursor-pointer"
             >
               <Globe class="w-3.5 h-3.5" />
-              <span>{{ currentLangShort }}</span>
+              <span>{{ currentLangName }}</span>
+              <ChevronDown class="w-3 h-3 opacity-60 transition-transform" :class="{ 'rotate-180': langDropdownOpen }" />
             </button>
             <transition
               enter-active-class="transition duration-150 ease-out"
@@ -76,7 +55,7 @@
 
           <button
             @click="goToSlide(4)"
-            class="px-3.5 py-1.5 rounded-full bg-[#1d1d1f] text-white text-xs font-medium hover:bg-[#333336] transition-colors cursor-pointer"
+            class="px-4 py-1.5 rounded-full bg-[#1d1d1f] text-white text-xs font-medium hover:bg-[#333336] transition-colors cursor-pointer"
           >
             {{ L.nav.getBtn }}
           </button>
@@ -179,7 +158,6 @@
           </div>
         </div>
 
-        <!-- 底部向下滑动提示 -->
         <button
           @click="goToSlide(1)"
           class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-[#86868b] hover:text-[#1d1d1f] transition-colors cursor-pointer animate-bounce"
@@ -195,7 +173,6 @@
           <div class="rounded-[1.75rem] border border-black/[0.08] bg-white/80 p-2 sm:p-2.5 shadow-[0_32px_90px_-20px_rgba(15,23,42,0.14)]">
             <div class="rounded-[1.35rem] bg-white border border-black/[0.06] overflow-hidden flex flex-col">
 
-              <!-- 窗口顶栏 -->
               <div class="h-11 px-5 bg-[#fbfbfd] border-b border-black/[0.05] flex items-center justify-between gap-4 shrink-0">
                 <div class="flex items-center gap-2 w-24">
                   <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span>
@@ -217,7 +194,6 @@
                 </div>
               </div>
 
-              <!-- 窗口主体（自适应视窗高度） -->
               <div class="flex flex-col md:flex-row h-[calc(100vh-150px)] max-h-[560px] min-h-[420px]">
                 <aside class="w-full md:w-52 shrink-0 bg-[#fbfbfd] border-b md:border-b-0 md:border-r border-black/[0.05] p-3 flex flex-row md:flex-col gap-1 overflow-x-auto">
                   <button
@@ -453,10 +429,9 @@
         </div>
       </section>
 
-      <!-- ========== SLIDE 2: 六大核心进化（紧凑 3x2 网格，单屏完整呈现） ========== -->
+      <!-- ========== SLIDE 2: 六大核心进化（紧凑 3x2 网格） ========== -->
       <section class="h-screen w-full shrink-0 pt-14 px-6 bg-white flex flex-col justify-center overflow-hidden">
         <div class="max-w-[1140px] w-full mx-auto">
-          <!-- 精简紧凑的区块标题 -->
           <div class="mb-7 sm:mb-8">
             <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f] mb-1.5">
               {{ L.highlights.title }}
@@ -466,7 +441,6 @@
             </p>
           </div>
 
-          <!-- 紧凑 3x2 Bento 卡片组（大幅缩小卡片内部留白） -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div
               v-for="(card, idx) in L.highlights.cards"
@@ -598,7 +572,6 @@
           </div>
         </div>
 
-        <!-- 底部极简页脚 -->
         <footer class="border-t border-black/[0.06] py-5 px-6 shrink-0">
           <div class="max-w-[1140px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6e6e73]">
             <div class="flex items-center gap-2">
@@ -638,45 +611,78 @@
       </div>
     </Teleport>
 
-    <!-- ==================== 弹窗：⌘K 命令面板 ==================== -->
-    <Teleport to="body">
-      <div v-if="showCommandModal" class="fixed inset-0 z-[120] bg-black/30 backdrop-blur-sm flex items-start justify-center pt-28 p-4" @click.self="showCommandModal = false">
-        <div class="bg-white/95 backdrop-blur-2xl rounded-2xl w-full max-w-md shadow-2xl border border-black/[0.08] overflow-hidden">
-          <div class="flex items-center gap-3 px-4 py-3.5 border-b border-black/[0.06]">
-            <Search class="w-4 h-4 text-[#86868b]" />
-            <input ref="commandInputRef" v-model="commandQuery" type="text" :placeholder="L.command.placeholder" class="w-full text-sm outline-none bg-transparent" />
-          </div>
-          <div class="p-2 space-y-0.5 max-h-64 overflow-y-auto">
-            <button
-              v-for="cmd in filteredCommands"
-              :key="cmd.id"
-              @click="executeCommand(cmd)"
-              class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium text-[#1d1d1f] hover:bg-[#f5f5f7] cursor-pointer"
-            >
-              <span>{{ cmd.label }}</span>
-              <ChevronRight class="w-3.5 h-3.5 text-[#86868b]" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </Teleport>
-
-    <!-- ==================== 弹窗：历史版本 / 已知问题 / FAQ / 隐私 ==================== -->
+    <!-- ==================== 弹窗：历史版本（含完整平台切换与下载链接） ==================== -->
     <Teleport to="body">
       <div v-if="showHistoryModal" class="fixed inset-0 z-[110] bg-black/35 backdrop-blur-md flex items-center justify-center p-4" @click.self="showHistoryModal = false">
-        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[80vh] flex flex-col shadow-2xl overflow-hidden">
-          <header class="px-8 py-6 border-b border-black/[0.06] flex items-center justify-between">
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+          <header class="px-6 sm:px-8 py-5 border-b border-black/[0.06] flex flex-wrap items-center justify-between gap-3 shrink-0 bg-[#fbfbfd]">
             <h3 class="text-lg font-bold text-[#1d1d1f]">{{ L.download.history }}</h3>
-            <button @click="showHistoryModal = false" class="w-8 h-8 rounded-full bg-[#f5f5f7] flex items-center justify-center cursor-pointer"><X class="w-4 h-4" /></button>
-          </header>
-          <div class="p-8 overflow-y-auto space-y-8">
-            <div v-for="r in visibleReleaseHistory" :key="r.version" class="space-y-2">
-              <div class="flex items-baseline justify-between">
-                <h4 class="font-bold text-[#1d1d1f]">{{ r.version }}</h4>
-                <span class="text-xs text-[#86868b]">{{ r.date }}</span>
+            <div class="flex items-center gap-2">
+              <div class="p-0.5 bg-[#f5f5f7] rounded-full flex items-center text-[11px]">
+                <button
+                  v-for="plat in platforms"
+                  :key="plat.id"
+                  @click="selectedPlatform = plat.id"
+                  class="px-2.5 py-1 rounded-full font-medium transition-all cursor-pointer"
+                  :class="selectedPlatform === plat.id ? 'bg-white text-[#1d1d1f] shadow-2xs' : 'text-[#6e6e73]'"
+                >
+                  {{ plat.name }}
+                </button>
               </div>
-              <ul class="space-y-1.5 text-sm text-[#6e6e73]">
-                <li v-for="(n, i) in getReleaseFullNotes(r)" :key="i" v-html="n"></li>
+              <button @click="showHistoryModal = false" class="w-8 h-8 rounded-full bg-[#f5f5f7] flex items-center justify-center cursor-pointer"><X class="w-4 h-4" /></button>
+            </div>
+          </header>
+
+          <div class="p-6 sm:p-8 overflow-y-auto space-y-8 flex-1">
+            <div v-for="r in visibleReleaseHistory" :key="r.version" class="border-l-2 border-black/[0.08] pl-5 relative">
+              <div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full" :class="r.isLatest ? 'bg-indigo-600' : 'bg-black/20'"></div>
+
+              <div class="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <h4 class="font-bold text-[#1d1d1f] flex items-center gap-2">
+                    <span>{{ r.version }}</span>
+                    <span v-if="r.isLatest" class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-50 text-indigo-600">Latest</span>
+                  </h4>
+                  <span class="text-xs text-[#86868b]">{{ r.date }}</span>
+                </div>
+
+                <!-- 恢复每个历史版本的下载链接按钮 -->
+                <div>
+                  <template v-if="getDownloadUrl(r, selectedPlatform) && isReleaseAvailable(r)">
+                    <a
+                      :href="getDownloadUrl(r, selectedPlatform)"
+                      @click="recordDownload"
+                      target="_blank"
+                      class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d1d1f] hover:text-indigo-600 bg-[#f5f5f7] hover:bg-indigo-50 px-3.5 py-1.5 rounded-full transition-colors"
+                    >
+                      <Download class="w-3.5 h-3.5" />
+                      <span>{{ L.historyModal.downloadPkg }} ({{ getPlatformName(selectedPlatform) }})</span>
+                    </a>
+                  </template>
+                  <template v-else-if="getDownloadUrl(r, selectedPlatform) && !isReleaseAvailable(r)">
+                    <button
+                      @click="showToast(L.historyModal.stayTunedToast.replace('{version}', r.version))"
+                      class="text-xs font-medium text-[#86868b] bg-[#f5f5f7] px-3.5 py-1.5 rounded-full cursor-not-allowed"
+                    >
+                      {{ L.download.comingSoon }}
+                    </button>
+                  </template>
+                  <template v-else>
+                    <button
+                      @click="showToast(L.historyModal.archivedToast)"
+                      class="text-xs font-medium text-[#86868b] bg-[#f5f5f7] px-3.5 py-1.5 rounded-full cursor-pointer"
+                    >
+                      {{ selectedPlatform === 'windows' ? L.historyModal.archived : L.historyModal.noPkg }}
+                    </button>
+                  </template>
+                </div>
+              </div>
+
+              <ul class="space-y-1.5 text-xs sm:text-sm text-[#6e6e73] leading-relaxed">
+                <li v-for="(n, i) in getReleaseFullNotes(r)" :key="i" class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-black/20 mt-2 shrink-0"></span>
+                  <span v-html="n"></span>
+                </li>
               </ul>
             </div>
           </div>
@@ -684,49 +690,102 @@
       </div>
     </Teleport>
 
+    <!-- ==================== 弹窗：已知问题（含平台筛选与状态徽章） ==================== -->
     <Teleport to="body">
       <div v-if="showBugsModal" class="fixed inset-0 z-[110] bg-black/35 backdrop-blur-md flex items-center justify-center p-4" @click.self="showBugsModal = false">
-        <div class="bg-white rounded-[2rem] w-full max-w-xl max-h-[80vh] flex flex-col shadow-2xl overflow-hidden">
-          <header class="px-8 py-6 border-b border-black/[0.06] flex items-center justify-between">
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+          <header class="px-6 sm:px-8 py-5 border-b border-black/[0.06] flex flex-wrap items-center justify-between gap-3 bg-[#fbfbfd]">
             <h3 class="text-lg font-bold text-[#1d1d1f]">{{ L.download.knownBugs }}</h3>
-            <button @click="showBugsModal = false" class="w-8 h-8 rounded-full bg-[#f5f5f7] flex items-center justify-center cursor-pointer"><X class="w-4 h-4" /></button>
+            <div class="flex items-center gap-2">
+              <div class="p-0.5 bg-[#f5f5f7] rounded-full flex items-center text-[11px]">
+                <button
+                  v-for="plat in platforms"
+                  :key="plat.id"
+                  @click="selectedPlatform = plat.id"
+                  class="px-2.5 py-1 rounded-full font-medium transition-all cursor-pointer"
+                  :class="selectedPlatform === plat.id ? 'bg-white text-[#1d1d1f] shadow-2xs' : 'text-[#6e6e73]'"
+                >
+                  {{ plat.name }}
+                </button>
+              </div>
+              <button @click="showBugsModal = false" class="w-8 h-8 rounded-full bg-[#f5f5f7] flex items-center justify-center cursor-pointer"><X class="w-4 h-4" /></button>
+            </div>
           </header>
-          <div class="p-8 overflow-y-auto space-y-4">
-            <div v-if="filteredBugs.length === 0" class="text-center py-8 text-sm text-[#86868b]">{{ L.common.noBugs }}</div>
-            <div v-for="bug in filteredBugs" :key="bug.id" class="p-4 rounded-2xl bg-[#f5f5f7] space-y-1">
-              <div class="text-sm font-semibold text-[#1d1d1f]">#{{ bug.id }} {{ getBugTitle(bug) }}</div>
-              <div v-if="getBugWorkaround(bug)" class="text-xs text-[#6e6e73]">{{ getBugWorkaround(bug) }}</div>
+
+          <div class="p-6 sm:p-8 overflow-y-auto space-y-4 flex-1">
+            <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-[#f5f5f7] text-xs text-[#6e6e73]">
+              <span>{{ L.bugsModal.tip }} ({{ getPlatformName(selectedPlatform) }})</span>
+              <a
+                href="https://github.com/Tomoyo-Kusosawa/NexusOS/issues/new"
+                target="_blank"
+                class="shrink-0 px-3 py-1.5 rounded-full bg-[#1d1d1f] text-white font-medium hover:bg-[#333336]"
+              >
+                {{ L.bugsModal.submitIssue }}
+              </a>
+            </div>
+
+            <div v-if="filteredBugs.length === 0" class="text-center py-10 text-sm text-[#86868b]">{{ L.common.noBugs }}</div>
+
+            <div v-for="bug in filteredBugs" :key="bug.id" class="p-4 rounded-2xl border border-black/[0.06] bg-white space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs text-[#86868b]">#{{ bug.id }}</span>
+                  <span class="text-sm font-semibold text-[#1d1d1f]">{{ getBugTitle(bug) }}</span>
+                  <span class="text-[10px] font-mono text-[#86868b]">{{ bug.version }}</span>
+                </div>
+                <span :class="['px-2 py-0.5 rounded-full text-[10px] font-semibold border', getBugStatusColor(bug.status)]">
+                  {{ getBugStatusLabel(bug.status) }}
+                </span>
+              </div>
+              <div v-if="getBugWorkaround(bug)" class="text-xs text-amber-900 bg-amber-50/70 p-3 rounded-xl leading-relaxed">
+                <span class="font-semibold">{{ L.bugsModal.workaround }}：</span>{{ getBugWorkaround(bug) }}
+              </div>
             </div>
           </div>
         </div>
       </div>
     </Teleport>
 
+    <!-- ==================== 弹窗：完整 FAQ（5 条问答） ==================== -->
     <Teleport to="body">
       <div v-if="showFaqModal" class="fixed inset-0 z-[110] bg-black/35 backdrop-blur-md flex items-center justify-center p-4" @click.self="showFaqModal = false">
-        <div class="bg-white rounded-[2rem] w-full max-w-xl max-h-[80vh] flex flex-col shadow-2xl overflow-hidden">
-          <header class="px-8 py-6 border-b border-black/[0.06] flex items-center justify-between">
-            <h3 class="text-lg font-bold text-[#1d1d1f]">FAQ</h3>
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+          <header class="px-8 py-5 border-b border-black/[0.06] flex items-center justify-between bg-[#fbfbfd]">
+            <h3 class="text-lg font-bold text-[#1d1d1f]">{{ L.faqTitle }}</h3>
             <button @click="showFaqModal = false" class="w-8 h-8 rounded-full bg-[#f5f5f7] flex items-center justify-center cursor-pointer"><X class="w-4 h-4" /></button>
           </header>
-          <div class="p-8 overflow-y-auto space-y-6">
-            <div v-for="(f, i) in L.faq" :key="i">
-              <h4 class="text-sm font-semibold text-[#1d1d1f] mb-1.5">{{ f.q }}</h4>
-              <p class="text-sm text-[#6e6e73] leading-relaxed">{{ f.a }}</p>
+          <div class="p-8 overflow-y-auto space-y-6 flex-1">
+            <div v-for="(f, i) in L.faq" :key="i" class="space-y-1.5">
+              <h4 class="text-sm font-bold text-[#1d1d1f] flex items-start gap-2">
+                <span class="text-indigo-600 font-black">Q.</span>
+                <span>{{ f.q }}</span>
+              </h4>
+              <p class="text-sm text-[#6e6e73] leading-relaxed pl-6">{{ f.a }}</p>
             </div>
           </div>
         </div>
       </div>
     </Teleport>
 
+    <!-- ==================== 弹窗：完整隐私与本地安全声明 ==================== -->
     <Teleport to="body">
       <div v-if="showPrivacyModal" class="fixed inset-0 z-[110] bg-black/35 backdrop-blur-md flex items-center justify-center p-4" @click.self="showPrivacyModal = false">
-        <div class="bg-white rounded-[2rem] w-full max-w-xl p-8 sm:p-10 shadow-2xl relative">
-          <button @click="showPrivacyModal = false" class="absolute top-6 right-6 w-8 h-8 rounded-full bg-[#f5f5f7] flex items-center justify-center cursor-pointer"><X class="w-4 h-4" /></button>
-          <h3 class="text-2xl font-bold text-[#1d1d1f] mb-4">{{ L.footer.privacy }}</h3>
-          <div class="space-y-4 text-sm text-[#6e6e73] leading-relaxed">
-            <p v-for="(p, i) in L.privacy.paragraphs" :key="i">{{ p }}</p>
+        <div class="bg-white rounded-[2rem] w-full max-w-2xl max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+          <header class="px-8 py-5 border-b border-black/[0.06] flex items-center justify-between bg-[#fbfbfd]">
+            <h3 class="text-lg font-bold text-[#1d1d1f]">{{ L.footer.privacy }}</h3>
+            <button @click="showPrivacyModal = false" class="w-8 h-8 rounded-full bg-[#f5f5f7] flex items-center justify-center cursor-pointer"><X class="w-4 h-4" /></button>
+          </header>
+          <div class="p-8 overflow-y-auto space-y-5 text-sm text-[#6e6e73] leading-relaxed flex-1">
+            <div v-for="(sec, i) in L.privacy.sections" :key="i" class="space-y-1.5">
+              <h4 class="font-bold text-[#1d1d1f]">{{ sec.title }}</h4>
+              <p>{{ sec.body }}</p>
+            </div>
           </div>
+          <footer class="px-8 py-4 border-t border-black/[0.06] flex justify-end bg-[#fbfbfd]">
+            <button @click="showPrivacyModal = false" class="px-5 py-2 rounded-full bg-[#1d1d1f] text-white text-xs font-medium hover:bg-[#333336] cursor-pointer">
+              {{ L.common.gotIt }}
+            </button>
+          </footer>
         </div>
       </div>
     </Teleport>
@@ -742,16 +801,16 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import {
-  ArrowRight, ChevronRight, ChevronDown, Download, Globe, Check, Search, X, Plus,
+  ArrowRight, ChevronRight, ChevronDown, Download, Globe, Check, X, Plus,
   Monitor, Laptop, Terminal, LayoutGrid, FolderKanban, Radar, Activity,
   BookOpen, FileText, Bot, PackageCheck
 } from 'lucide-vue-next'
 import NexusLogo from './components/NexusLogo.vue'
 import { useI18n } from 'vue-i18n'
 import { releaseData } from './data/releases'
-import { knownBugsData } from './data/bugs'
+import { knownBugsData, bugStatusConfig } from './data/bugs'
 
 // ==================== 全屏单页翻页控制 ====================
 const totalSlides = 5
@@ -759,15 +818,8 @@ const currentSlide = ref(0)
 let isTransitioning = false
 let touchStartY = 0
 
-const navItems = [
-  { key: 'overview', slide: 1 },
-  { key: 'highlights', slide: 2 },
-  { key: 'privacy', slide: 3 },
-  { key: 'download', slide: 4 }
-]
-
 const anyModalOpen = computed(() =>
-  Boolean(activeFeatureModal.value || showCommandModal.value || showHistoryModal.value || showBugsModal.value || showFaqModal.value || showPrivacyModal.value)
+  Boolean(activeFeatureModal.value || showHistoryModal.value || showBugsModal.value || showFaqModal.value || showPrivacyModal.value)
 )
 
 function goToSlide(index) {
@@ -779,18 +831,12 @@ function handleWheel(e) {
   if (anyModalOpen.value || isTransitioning) return
   if (Math.abs(e.deltaY) < 20) return
   isTransitioning = true
-  if (e.deltaY > 0 && currentSlide.value < totalSlides - 1) {
-    currentSlide.value++
-  } else if (e.deltaY < 0 && currentSlide.value > 0) {
-    currentSlide.value--
-  }
+  if (e.deltaY > 0 && currentSlide.value < totalSlides - 1) currentSlide.value++
+  else if (e.deltaY < 0 && currentSlide.value > 0) currentSlide.value--
   setTimeout(() => { isTransitioning = false }, 720)
 }
 
-function handleTouchStart(e) {
-  touchStartY = e.touches[0].clientY
-}
-
+function handleTouchStart(e) { touchStartY = e.touches[0].clientY }
 function handleTouchEnd(e) {
   if (anyModalOpen.value || isTransitioning) return
   const diff = touchStartY - e.changedTouches[0].clientY
@@ -801,10 +847,10 @@ function handleTouchEnd(e) {
   setTimeout(() => { isTransitioning = false }, 720)
 }
 
-// ==================== 内置精炼三语文案 ====================
+// ==================== 内置完整三语文案 ====================
 const copyDict = {
   'zh-CN': {
-    nav: { overview: '工作台', highlights: '核心进化', privacy: '本地优先', download: '下载', quickSearch: '快捷跳转', getBtn: '获取 v1.1.0' },
+    nav: { getBtn: '获取 v1.1.0' },
     slides: ['首页', '工作台演示', '六大核心进化', '本地优先', '下载'],
     hero: {
       upcomingEyebrow: 'NexusOS v1.1.0 · 2026 年 12 月 20 日发布',
@@ -844,22 +890,29 @@ const copyDict = {
         { value: '3 平台', label: 'Win · Mac · Linux' }
       ],
       readMore: '阅读本地隐私与安全声明',
-      paragraphs: [
-        'NexusOS 严格遵循 Local-First 原则：您的所有 PDF 文献、批注笔记、实验日志与手稿均 100% 存储在您本机的 ~/.nexusos 目录中。',
-        '当您主动配置大模型 API 或查询 arXiv / OpenAlex 时，请求仅由本机直接发出，不经过 NexusOS 服务器中转或留存。'
+      sections: [
+        { title: '1. 100% 本地优先存储', body: '您的所有 PDF 文献、批注笔记、实验日志、代码与手稿均存储在您本机的 ~/.nexusos 目录中，NexusOS 不设立任何用于收集用户科研数据的云端数据库。' },
+        { title: '2. 大模型与外部接口直连', body: '当您主动配置第三方大模型 API（如 OpenAI、DeepSeek、Claude）或访问 arXiv / OpenAlex 公开学术接口时，所有网络请求均由本机客户端直接发出，不经过 NexusOS 服务器中转或留存。' },
+        { title: '3. 本地密钥与离线运行', body: 'API Key 等敏感配置均在本地加密保存。日常文献阅读、笔记管理、LaTeX 编译与本机实验监控均可完全离线使用。' },
+        { title: '4. 官网匿名统计', body: '本官网仅记录匿名的页面总访问量与安装包下载次数，不收集任何 Cookie、账号或个人身份信息。' }
       ]
     },
     download: { title: '准备就绪，即刻开始。', history: '历史版本', knownBugs: '已知问题', comingSoon: '敬请期待', upcomingToast: 'v1.1.0 将于 2026-12-20 正式开放下载。' },
+    historyModal: { downloadPkg: '下载安装包', stayTunedToast: '{version} 尚未开放下载，敬请期待。', archivedToast: '该历史版本安装包已归档或暂未提供此平台版本。', archived: '已归档', noPkg: '暂无此平台包' },
+    bugsModal: { tip: '当前筛选平台', submitIssue: '提交新问题', workaround: '临时方案' },
     footer: { privacy: '隐私声明' },
-    command: { placeholder: '跳转到页面或打开窗口...' },
-    common: { noBugs: '当前平台暂无已知问题。' },
+    common: { noBugs: '当前平台暂无已知问题。', gotIt: '我知道了' },
+    faqTitle: '常见问题 (FAQ)',
     faq: [
-      { q: '升级到 v1.1.0 会丢失旧数据吗？', a: '不会。覆盖安装会自动保留 ~/.nexusos 中的 SQLite 数据库、PDF 文献库与本地配置。' },
-      { q: '支持完全离线使用吗？', a: '日常阅读、笔记、LaTeX 编写与实验监控均可完全离线运行。' }
+      { q: '升级到 v1.1.0 会丢失之前的文献、实验记录和笔记吗？', a: '不会。覆盖安装默认保留您本机 ~/.nexusos 目录中的 SQLite 数据库、PDF 文献库、笔记与本地加密密钥，实现完全无损升级。' },
+      { q: 'NexusOS 需要联网才能使用吗？', a: '不需要。日常 PDF 阅读、批注、本地检索、LaTeX 编写编译与本机 GPU 实验监控均可完全离线运行；仅在主动检索 arXiv / OpenAlex 或调用在线大模型 API 时需要网络。' },
+      { q: '支持自定义 PDF 默认下载目录吗？', a: '支持。v1.1.0 在设置中心新增了「默认 PDF 下载目录」自定义项，您可以将文献库指定到大容量磁盘或同步盘目录中。' },
+      { q: '如何与我现有的 Zotero 或 Obsidian 配合使用？', a: '在设置中开启 Zotero / Obsidian 双向互通，或配置本地文件夹监听，系统会自动静默入库新下载的 PDF 并同步 Markdown 笔记。' },
+      { q: '是否支持接入本地离线大模型（如 Ollama）？', a: '支持。您可以在 AI 设置中填写本地 Ollama 或任意兼容 OpenAI 接口的本地服务地址，实现全流程断网 AI 科研辅助。' }
     ]
   },
   'zh-TW': {
-    nav: { overview: '工作台', highlights: '核心進化', privacy: '本地優先', download: '下載', quickSearch: '快捷跳轉', getBtn: '取得 v1.1.0' },
+    nav: { getBtn: '取得 v1.1.0' },
     slides: ['首頁', '工作台演示', '六大核心進化', '本地優先', '下載'],
     hero: {
       upcomingEyebrow: 'NexusOS v1.1.0 · 2026 年 12 月 20 日發布',
@@ -899,16 +952,28 @@ const copyDict = {
         { value: '3 平台', label: 'Win · Mac · Linux' }
       ],
       readMore: '閱讀本地隱私與安全聲明',
-      paragraphs: ['NexusOS 嚴格遵循 Local-First 原則，所有研究資料 100% 儲存在本機硬碟中。']
+      sections: [
+        { title: '1. 100% 本地優先儲存', body: '您的所有 PDF 文獻、批註筆記、實驗日誌與手稿均儲存在您本機的 ~/.nexusos 目錄中，不設立任何收集科研資料的雲端伺服器。' },
+        { title: '2. 大模型與外部介面直連', body: '所有 API 請求均由本機客戶端直接發往對應服務商，不經過 NexusOS 伺服器中轉或留存。' },
+        { title: '3. 本地密鑰與離線運行', body: 'API Key 於本地加密保存，日常閱讀、筆記、LaTeX 編寫與實驗監控皆可完全離線使用。' }
+      ]
     },
     download: { title: '準備就緒，即刻開始。', history: '歷史版本', knownBugs: '已知問題', comingSoon: '敬請期待', upcomingToast: 'v1.1.0 將於 2026-12-20 正式開放下載。' },
+    historyModal: { downloadPkg: '下載安裝包', stayTunedToast: '{version} 尚未開放下載，敬請期待。', archivedToast: '該歷史版本已歸檔或暫無此平台包。', archived: '已歸檔', noPkg: '暫無此平台包' },
+    bugsModal: { tip: '當前篩選平台', submitIssue: '提交新問題', workaround: '臨時方案' },
     footer: { privacy: '隱私聲明' },
-    command: { placeholder: '跳轉到頁面或開啟視窗...' },
-    common: { noBugs: '當前平台暫無已知問題。' },
-    faq: [{ q: '升級到 v1.1.0 會遺失舊資料嗎？', a: '不會，覆蓋安裝會自動保留 ~/.nexusos 中的所有資料。' }]
+    common: { noBugs: '當前平台暫無已知問題。', gotIt: '我知道了' },
+    faqTitle: '常見問題 (FAQ)',
+    faq: [
+      { q: '升級到 v1.1.0 會遺失舊資料嗎？', a: '不會。覆蓋安裝預設保留 ~/.nexusos 中的全部資料庫、PDF 文獻庫與本地設定。' },
+      { q: '需要聯網才能使用嗎？', a: '日常閱讀、筆記、LaTeX 編寫與本機實驗監控均可完全離線運行。' },
+      { q: '支援自訂 PDF 預設下載目錄嗎？', a: '支援，v1.1.0 可在設定中心自由指定下載與文獻存放目錄。' },
+      { q: '如何與 Zotero / Obsidian 配合？', a: '在設定中開啟雙向同步或資料夾監聽，即可自動同步文獻與筆記。' },
+      { q: '支援本地離線大模型嗎？', a: '支援接入 Ollama 或任何相容 OpenAI 介面的本地模型服務。' }
+    ]
   },
   'en-US': {
-    nav: { overview: 'Workspace', highlights: 'Features', privacy: 'Local-First', download: 'Download', quickSearch: 'Quick Jump', getBtn: 'Get v1.1.0' },
+    nav: { getBtn: 'Get v1.1.0' },
     slides: ['Home', 'Workspace', 'Features', 'Local-First', 'Download'],
     hero: {
       upcomingEyebrow: 'NexusOS v1.1.0 · Coming December 20, 2026',
@@ -948,28 +1013,40 @@ const copyDict = {
         { value: '3 OS', label: 'Win · Mac · Linux' }
       ],
       readMore: 'Read our Local Privacy Statement',
-      paragraphs: ['NexusOS is strictly Local-First. All PDFs, annotations, and experiment logs stay 100% inside ~/.nexusos on your machine.']
+      sections: [
+        { title: '1. 100% Local-First Storage', body: 'All PDFs, annotations, experiment logs, and manuscripts stay inside ~/.nexusos on your local drive. We do not operate cloud databases for user research data.' },
+        { title: '2. Direct API Connections', body: 'When you configure LLM APIs or query arXiv / OpenAlex, requests go directly from your machine without passing through NexusOS servers.' },
+        { title: '3. Offline Ready', body: 'Reading, notes, LaTeX editing, and local hardware monitoring work 100% offline.' }
+      ]
     },
     download: { title: 'Ready when you are.', history: 'Release History', knownBugs: 'Known Issues', comingSoon: 'Coming Soon', upcomingToast: 'v1.1.0 launches on Dec 20, 2026.' },
+    historyModal: { downloadPkg: 'Download', stayTunedToast: '{version} is not yet available.', archivedToast: 'This release is archived or unavailable for this platform.', archived: 'Archived', noPkg: 'Unavailable' },
+    bugsModal: { tip: 'Filtered platform', submitIssue: 'Report Issue', workaround: 'Workaround' },
     footer: { privacy: 'Privacy' },
-    command: { placeholder: 'Jump to slide or open modal...' },
-    common: { noBugs: 'No known issues on this platform.' },
-    faq: [{ q: 'Will upgrading overwrite my data?', a: 'No. Your ~/.nexusos directory is automatically preserved.' }]
+    common: { noBugs: 'No known issues on this platform.', gotIt: 'Got it' },
+    faqTitle: 'Frequently Asked Questions',
+    faq: [
+      { q: 'Will upgrading to v1.1.0 overwrite my existing data?', a: 'No. Overwriting installation preserves your entire ~/.nexusos directory including SQLite databases, PDFs, and local keys.' },
+      { q: 'Can NexusOS run completely offline?', a: 'Yes. Reading, notes, local search, LaTeX compilation, and local experiment monitoring work 100% offline.' },
+      { q: 'Can I customize the default PDF download folder?', a: 'Yes. v1.1.0 adds a custom default PDF download directory option in Settings.' },
+      { q: 'Does it work with Zotero and Obsidian?', a: 'Yes. Enable two-way Zotero / Obsidian sync or local folder watching in Settings.' },
+      { q: 'Can I use local LLMs like Ollama?', a: 'Yes. Point the AI endpoint to Ollama or any OpenAI-compatible local server for fully offline AI workflows.' }
+    ]
   }
 }
 
 // ==================== 语言状态 ====================
 const { locale } = useI18n()
 const languages = [
-  { code: 'zh-CN', name: '简体中文', short: '简' },
-  { code: 'zh-TW', name: '繁體中文', short: '繁' },
-  { code: 'en-US', name: 'English', short: 'EN' }
+  { code: 'zh-CN', name: '简体中文' },
+  { code: 'zh-TW', name: '繁體中文' },
+  { code: 'en-US', name: 'English' }
 ]
 const currentLang = ref(locale.value || 'zh-CN')
 const langDropdownOpen = ref(false)
 const L = computed(() => copyDict[currentLang.value] || copyDict['zh-CN'])
 const slideNames = computed(() => L.value.slides || [])
-const currentLangShort = computed(() => languages.find(l => l.code === currentLang.value)?.short || '简')
+const currentLangName = computed(() => languages.find(l => l.code === currentLang.value)?.name || '简体中文')
 
 function setLanguage(code) {
   currentLang.value = code
@@ -1056,35 +1133,18 @@ const demoMatrixPapers = [
   { id: 3, title: 'Local-First RAG for Scientific PDFs', venue: 'ACL 2026', fields: { method: 'Layout-Aware Chunking', dataset: 'SciBench', metric: 'F1 89.4', limit: 'OCR VRAM' } }
 ]
 
-// ==================== 弹窗、命令面板与统计 ====================
+// ==================== 弹窗、Bugs 与统计 ====================
 const activeFeatureModal = ref(null)
-const showCommandModal = ref(false)
 const showHistoryModal = ref(false)
 const showBugsModal = ref(false)
 const showFaqModal = ref(false)
 const showPrivacyModal = ref(false)
-const commandQuery = ref('')
-const commandInputRef = ref(null)
-
-const commands = computed(() => [
-  { id: 'home', label: L.value.slides[0], action: () => goToSlide(0) },
-  { id: 'stage', label: L.value.nav.overview, action: () => goToSlide(1) },
-  { id: 'highlights', label: L.value.nav.highlights, action: () => goToSlide(2) },
-  { id: 'privacy', label: L.value.nav.privacy, action: () => goToSlide(3) },
-  { id: 'download', label: L.value.nav.download, action: () => goToSlide(4) },
-  { id: 'history', label: L.value.download.history, action: () => { showHistoryModal.value = true } },
-  { id: 'faq', label: 'FAQ', action: () => { showFaqModal.value = true } }
-])
-const filteredCommands = computed(() => {
-  const q = commandQuery.value.trim().toLowerCase()
-  return q ? commands.value.filter(c => c.label.toLowerCase().includes(q)) : commands.value
-})
-function openCommandPalette() { showCommandModal.value = true; commandQuery.value = ''; nextTick(() => commandInputRef.value?.focus()) }
-function executeCommand(cmd) { showCommandModal.value = false; cmd.action() }
 
 const filteredBugs = computed(() => knownBugsData.filter(b => b.platforms.includes('all') || b.platforms.includes(selectedPlatform.value)))
 const getBugTitle = (b) => b.i18n?.[currentLang.value]?.title || b.i18n?.['zh-CN']?.title || b.title || ''
 const getBugWorkaround = (b) => b.i18n?.[currentLang.value]?.workaround || b.i18n?.['zh-CN']?.workaround || ''
+const getBugStatusLabel = (s) => bugStatusConfig[s]?.i18n?.[currentLang.value] || bugStatusConfig[s]?.i18n?.['zh-CN'] || s
+const getBugStatusColor = (s) => bugStatusConfig[s]?.color || 'bg-slate-50 text-slate-600 border-slate-200'
 
 const toastVisible = ref(false)
 const toastMsg = ref('')
@@ -1111,13 +1171,7 @@ async function recordDownload() {
 }
 
 function onKeydown(e) {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault()
-    openCommandPalette()
-    return
-  }
   if (e.key === 'Escape') {
-    showCommandModal.value = false
     activeFeatureModal.value = null
     showHistoryModal.value = false
     showBugsModal.value = false
